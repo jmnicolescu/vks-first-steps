@@ -1,0 +1,48 @@
+Script Report
+NSX VPC Networking with a Dedicated Centralized Transit Gateway
+
+11-create-vpc-ip-blocks.sh
+  Creates or updates the two NSX IP blocks used by the workflow, one external
+  and one private for the transit gateway.
+
+12-create-edge-uplink-port-groups.sh
+  Creates two VLAN trunk port groups on the selected vSphere Distributed Switch
+  with opposite active and standby uplinks. Waits for both creation tasks and
+  prints the network IDs.
+
+13-deploy-edge-cluster.sh
+  Deploys two Large NSX Edge nodes and their Edge cluster. Configures the uplink
+  profile, VLAN segment, active/standby Tier-0 gateway, and BGP peering. Creates
+  the dedicated transit gateway and attaches it to Tier-0.
+
+14-create-vpc-connectivity-profile.sh
+  Creates or updates the named VPC connectivity profile. Links it to the
+  dedicated transit gateway, the external and private IP blocks, and the Edge
+  cluster for service gateway and default outbound SNAT settings.
+
+15-check-vpc-centralized-connectivity.sh
+  Compares live NSX and vCenter settings with the saved payloads from scripts
+  11–14. Checks Edge readiness, tunnel endpoints, cluster health, BGP sessions
+  on both Edges, and gateway realization.
+
+21-remove-vpc-connectivity-profile.sh
+  Requires the project to have no VPCs. Deletes the named connectivity profile
+  and clears the two lab IP block references from the system default profile.
+
+22-remove-edge-cluster.sh
+  Requires the project to have no VPCs. Removes the dedicated transit gateway,
+  its attachment and Tier-0 connection, the Tier-0 routing resources, the uplink
+  segment, the Edge cluster and nodes, and the Edge uplink profile.
+
+23-remove-edge-uplink-port-groups.sh
+  Deletes the two Edge uplink port groups from the distributed switch after
+  confirming they have no VM consumers. Waits for the vCenter deletion tasks.
+
+24-remove-vpc-ip-blocks.sh
+  Deletes the two lab IP blocks created by script 11 and waits for NSX to
+  confirm their removal.
+
+25-verify-centralized-connectivity-reset.sh
+  Uses the saved deletion targets from scripts 21–24 to verify that the targeted
+  NSX resources, including the dedicated transit gateway, and the recorded
+  vCenter port groups are absent.

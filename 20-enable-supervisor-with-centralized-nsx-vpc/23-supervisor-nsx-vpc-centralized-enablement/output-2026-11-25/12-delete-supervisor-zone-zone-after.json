@@ -1,0 +1,1 @@
+{"error_type":"NOT_FOUND","messages":[{"args":["lab-zone-01"],"default_message":"Zone with ID lab-zone-01 does not exist.","id":"com.vmware.vcenter.consumption_domains.ZoneNotFound"}]}

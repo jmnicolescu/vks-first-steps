@@ -1,0 +1,29 @@
+Report: /Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/25-verify-centralized-connectivity-reset.txt
+Started: 2026-11-25-17-35-00
+Script 21 target list: /Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/21-remove-vpc-connectivity-profile-delete-targets.json (1 entries)
+Script 22 target list: /Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/22-remove-edge-cluster-delete-targets.json (14 entries)
+Script 23 target list: /Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/23-remove-edge-uplink-port-groups-delete-targets.json (2 entries)
+Script 24 target list: /Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/24-remove-vpc-ip-blocks-delete-targets.json (2 entries)
+PASS  [21] /orgs/default/projects/default/vpc-connectivity-profiles/mgmt-vpc-centralized (HTTP 404)
+PASS  [22] /orgs/default/projects/default/transit-gateways/mgmt-vpc-centralized-tgw/attachments/T0-MGMT (HTTP 404)
+PASS  [22] /orgs/default/projects/default/transit-gateways/mgmt-vpc-centralized-tgw/centralized-configs/default (HTTP 404)
+PASS  [22] /orgs/default/projects/default/transit-gateways/mgmt-vpc-centralized-tgw (HTTP 404)
+PASS  [22] /infra/gateway-connections/T0-MGMT (HTTP 404)
+PASS  [22] /infra/tier-0s/T0-MGMT/locale-services/default/bgp/neighbors/upstream-vlan206 (HTTP 404)
+PASS  [22] /infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge1-uplink (HTTP 404)
+PASS  [22] /infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge2-uplink (HTTP 404)
+PASS  [22] /infra/tier-0s/T0-MGMT/locale-services/default (HTTP 404)
+PASS  [22] /infra/tier-0s/T0-MGMT (HTTP 404)
+PASS  [22] /infra/segments/mgmt-nsx-eg-uplink-vlan206 (HTTP 404)
+PASS  [22] /infra/sites/default/enforcement-points/default/edge-clusters/mgmt-nsx-eg-cl01 (HTTP 404)
+PASS  [22] /infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg01 (HTTP 404)
+PASS  [22] /infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg02 (HTTP 404)
+PASS  [22] /infra/host-switch-profiles/mgmt-nsx-eg-cl01-uplinks (HTTP 404)
+PASS  [23] platformlab-cl01-vds01-pg-edge-uplink1 (HTTP 500)
+  ManagedObjectNotFound for the recorded port group.
+PASS  [23] platformlab-cl01-vds01-pg-edge-uplink2 (HTTP 500)
+  ManagedObjectNotFound for the recorded port group.
+PASS  [24] /infra/ip-blocks/mgmt-vpc-external (HTTP 404)
+PASS  [24] /infra/ip-blocks/mgmt-vpc-private-trgw (HTTP 404)
+Summary: PASS=19 FAIL=0 ERROR=0
+Saved report: /Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/25-verify-centralized-connectivity-reset.txt

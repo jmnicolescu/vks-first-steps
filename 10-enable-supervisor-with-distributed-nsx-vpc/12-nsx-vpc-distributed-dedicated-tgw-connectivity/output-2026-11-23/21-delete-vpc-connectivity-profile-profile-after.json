@@ -1,0 +1,6 @@
+{
+  "httpStatus" : "NOT_FOUND",
+  "error_code" : 600,
+  "module_name" : "common-services",
+  "error_message" : "The requested object : /orgs/default/projects/default/vpc-connectivity-profiles/6A4FB039-210E-4299-9CF7-6DD72A6A4628 could not be found. Object identifiers are case sensitive."
+}

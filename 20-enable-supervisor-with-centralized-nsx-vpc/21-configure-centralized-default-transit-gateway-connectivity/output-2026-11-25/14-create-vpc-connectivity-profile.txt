@@ -1,0 +1,48 @@
+{
+  "resource_type": "VpcConnectivityProfile",
+  "id": "mgmt-vpc-centralized",
+  "display_name": "mgmt-vpc-centralized",
+  "transit_gateway_path": "/orgs/default/projects/default/transit-gateways/default",
+  "external_ip_blocks": [
+    "/infra/ip-blocks/mgmt-vpc-external"
+  ],
+  "private_tgw_ip_blocks": [
+    "/infra/ip-blocks/mgmt-vpc-private-trgw"
+  ],
+  "service_gateway": {
+    "enable": true,
+    "edge_cluster_paths": [
+      "/infra/sites/default/enforcement-points/default/edge-clusters/mgmt-nsx-eg-cl01"
+    ],
+    "nat_config": {
+      "enable_default_snat": true,
+      "auto_snat_ip_block": "/infra/ip-blocks/mgmt-vpc-external"
+    }
+  }
+}
+
+https://mgmt-nsx.platformlab.vcf/policy/api/v1/orgs/default/projects/default/vpc-connectivity-profiles/mgmt-vpc-centralized HTTP 200
+{
+  "id": "mgmt-vpc-centralized",
+  "display_name": "mgmt-vpc-centralized",
+  "path": "/orgs/default/projects/default/vpc-connectivity-profiles/mgmt-vpc-centralized",
+  "transit_gateway_path": "/orgs/default/projects/default/transit-gateways/default",
+  "external_ip_blocks": [
+    "/infra/ip-blocks/mgmt-vpc-external"
+  ],
+  "private_tgw_ip_blocks": [
+    "/infra/ip-blocks/mgmt-vpc-private-trgw"
+  ],
+  "service_gateway": {
+    "enable": true,
+    "nat_config": {
+      "enable_default_snat": true,
+      "auto_snat_ip_block": "/infra/ip-blocks/mgmt-vpc-external"
+    },
+    "edge_cluster_paths": [
+      "/infra/sites/default/enforcement-points/default/edge-clusters/mgmt-nsx-eg-cl01"
+    ]
+  }
+}
+VPC connectivity profile accepted and read back. Run script 15 to check the configuration.
+Saved payload manifest: /Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/21-configure-centralized-default-transit-gateway-connectivity/output-2026-11-25/14-create-vpc-connectivity-profile-payloads.json

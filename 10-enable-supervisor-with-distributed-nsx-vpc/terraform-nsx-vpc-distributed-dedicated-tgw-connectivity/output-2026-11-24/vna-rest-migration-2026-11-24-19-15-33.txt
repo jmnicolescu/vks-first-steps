@@ -1,0 +1,44 @@
+
+['terraform', 'import', '-input=false', '-no-color', 'terraform_data.node_id["mgmt-nsx-vna01.platformlab.vcf"]', 'f04749e3-7e5e-46b8-8a10-012e1ee19741']
+terraform_data.node_id["mgmt-nsx-vna01.platformlab.vcf"]: Importing from ID "f04749e3-7e5e-46b8-8a10-012e1ee19741"...
+terraform_data.node_id["mgmt-nsx-vna01.platformlab.vcf"]: Import prepared!
+  Prepared terraform_data for import
+terraform_data.node_id["mgmt-nsx-vna01.platformlab.vcf"]: Refreshing state... [id=f04749e3-7e5e-46b8-8a10-012e1ee19741]
+data.vsphere_datacenter.placement: Reading...
+data.vsphere_datacenter.placement: Read complete after 0s [id=datacenter-3]
+data.vsphere_datastore.placement: Reading...
+data.vsphere_compute_cluster.placement: Reading...
+data.vsphere_network.management: Reading...
+data.vsphere_datastore.placement: Read complete after 0s [id=datastore-16]
+data.vsphere_network.management: Read complete after 0s [id=dvportgroup-25]
+data.vsphere_compute_cluster.placement: Read complete after 1s [id=domain-c9]
+data.nsxt_policy_transport_zone.overlay: Reading...
+data.nsxt_policy_network_span.gateway: Reading...
+data.nsxt_policy_project.gateway: Reading...
+data.nsxt_compute_manager.vcenter: Reading...
+data.nsxt_compute_manager.vcenter: Read complete after 0s [id=0824d935-5bbb-4f3d-8106-e168513ea707]
+data.nsxt_policy_transport_zone.overlay: Read complete after 0s [id=9525f7a4-3daf-40c1-89db-4b0663354c84]
+data.nsxt_policy_project.gateway: Read complete after 0s [id=default]
+data.nsxt_policy_edge_high_availability_profile.vna: Reading...
+data.nsxt_policy_edge_high_availability_profile.vna: Read complete after 0s [id=019a9fc9-f1ab-76b9-b515-d73348fdf2fe]
+data.nsxt_policy_network_span.gateway: Read complete after 0s [id=default--a146454b-56d7-448f-9ccf-3d623566693b]
+
+Error: Invalid for_each argument
+
+  on /Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/terraform-nsx-vpc-distributed-dedicated-tgw-connectivity/main.tf line 203, in data "nsxt_policy_virtual_network_appliance_realization" "node":
+ 203:   for_each = restapi_object.node
+    ├────────────────
+    │ restapi_object.node will be known only after apply
+
+The "for_each" map includes keys derived from resource attributes that cannot
+be determined until apply, and so Terraform cannot determine the full set of
+keys that will identify the instances of this resource.
+
+When working with unknown values in for_each, it's better to define the map
+keys statically in your configuration and place apply-time results only in
+the map values.
+
+Alternatively, you could use the -target planning option to first apply only
+the resources that the for_each value depends on, and then apply a second
+time to fully converge.
+

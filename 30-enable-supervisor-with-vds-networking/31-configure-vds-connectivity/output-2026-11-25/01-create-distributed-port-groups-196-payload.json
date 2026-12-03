@@ -1,0 +1,17 @@
+{
+  "spec": {
+    "_typeName": "DVPortgroupConfigSpec",
+    "name": "vlan196-vks-workload",
+    "type": "earlyBinding",
+    "autoExpand": true,
+    "numPorts": 8,
+    "defaultPortConfig": {
+      "_typeName": "VMwareDVSPortSetting",
+      "vlan": {
+        "_typeName": "VmwareDistributedVirtualSwitchVlanIdSpec",
+        "inherited": false,
+        "vlanId": 196
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "resource_type": "CentralizedConfig",
+  "ha_mode": "ACTIVE_STANDBY",
+  "edge_cluster_paths": [
+    "/infra/sites/default/enforcement-points/default/edge-clusters/mgmt-nsx-eg-cl01"
+  ]
+}

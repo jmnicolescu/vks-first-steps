@@ -1,0 +1,36 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: prometheus-gateway
+  namespace: istio-gateway
+spec:
+  gatewayClassName: istio
+  addresses:
+    - type: IPAddress
+      value: 192.168.208.112
+  listeners:
+    - name: http
+      hostname: dev-prometheus.platformlab.vcf
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: tanzu-system-monitoring
+    - name: https
+      hostname: dev-prometheus.platformlab.vcf
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: prometheus-tls
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: tanzu-system-monitoring

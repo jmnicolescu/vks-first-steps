@@ -1,0 +1,17 @@
+Already absent: /orgs/default/projects/default/transit-gateways/mgmt-vpc-centralized-tgw/attachments/T0-MGMT
+Already absent: /orgs/default/projects/default/transit-gateways/mgmt-vpc-centralized-tgw/centralized-configs/default
+DELETE /orgs/default/projects/default/transit-gateways/mgmt-vpc-centralized-tgw
+
+200
+Already absent: /infra/gateway-connections/T0-MGMT
+Already absent: /infra/tier-0s/T0-MGMT/locale-services/default/bgp/neighbors/upstream-vlan206
+Already absent: /infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge1-uplink
+Already absent: /infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge2-uplink
+Already absent: /infra/tier-0s/T0-MGMT/locale-services/default
+Already absent: /infra/tier-0s/T0-MGMT
+Already absent: /infra/segments/mgmt-nsx-eg-uplink-vlan206
+Already absent: /infra/sites/default/enforcement-points/default/edge-clusters/mgmt-nsx-eg-cl01
+Already absent: /infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg01
+Already absent: /infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg02
+Already absent: /infra/host-switch-profiles/mgmt-nsx-eg-cl01-uplinks
+Dedicated TGW and lab Edge Policy objects removed. Run 23 after Edge VM teardown completes.

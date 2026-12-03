@@ -1,0 +1,474 @@
+{
+  "resource_type": "PolicyUplinkHostSwitchProfile",
+  "id": "mgmt-nsx-eg-cl01-uplinks",
+  "display_name": "mgmt-nsx-eg-cl01-uplinks",
+  "mtu": 9000,
+  "transport_vlan": 204,
+  "teaming": {
+    "policy": "LOADBALANCE_SRCID",
+    "active_list": [
+      {
+        "uplink_name": "uplink-1",
+        "uplink_type": "PNIC"
+      },
+      {
+        "uplink_name": "uplink-2",
+        "uplink_type": "PNIC"
+      }
+    ]
+  }
+}
+{
+  "teaming" : {
+    "policy" : "LOADBALANCE_SRCID",
+    "active_list" : [ {
+      "uplink_name" : "uplink-1",
+      "uplink_type" : "PNIC"
+    }, {
+      "uplink_name" : "uplink-2",
+      "uplink_type" : "PNIC"
+    } ],
+    "rolling_order" : false
+  },
+  "transport_vlan" : 204,
+  "overlay_encap" : "GENEVE",
+  "mtu" : 9000,
+  "resource_type" : "PolicyUplinkHostSwitchProfile",
+  "id" : "mgmt-nsx-eg-cl01-uplinks",
+  "display_name" : "mgmt-nsx-eg-cl01-uplinks",
+  "path" : "/infra/host-switch-profiles/mgmt-nsx-eg-cl01-uplinks",
+  "relative_path" : "mgmt-nsx-eg-cl01-uplinks",
+  "parent_path" : "/infra",
+  "remote_path" : "",
+  "unique_id" : "c88ddfe2-ba77-4465-9a47-77c8d4083575",
+  "realization_id" : "c88ddfe2-ba77-4465-9a47-77c8d4083575",
+  "owner_id" : "a146454b-56d7-448f-9ccf-3d623566693b",
+  "marked_for_delete" : false,
+  "overridden" : false,
+  "_system_owned" : false,
+  "_protection" : "NOT_PROTECTED",
+  "_create_time" : 1795615228106,
+  "_create_user" : "admin",
+  "_last_modified_time" : 1795615228106,
+  "_last_modified_user" : "admin",
+  "_revision" : 0
+}
+https://mgmt-nsx.platformlab.vcf/policy/api/v1/infra/host-switch-profiles/mgmt-nsx-eg-cl01-uplinks HTTP 200
+{
+  "resource_type": "PolicyEdgeTransportNode",
+  "id": "mgmt-nsx-eg01",
+  "display_name": "mgmt-nsx-eg01",
+  "hostname": "mgmt-nsx-eg01.platformlab.vcf",
+  "node_type": "EDGE_NODE",
+  "form_factor": "LARGE",
+  "vm_deployment_config": {
+    "placement_type": "PolicyVsphereDeploymentConfig",
+    "vc_id": "0824d935-5bbb-4f3d-8106-e168513ea707",
+    "compute_id": "domain-c9",
+    "storage_id": "datastore-16"
+  },
+  "appliance_config": {
+    "dns_servers": [
+      "192.168.200.7",
+      "192.168.200.8"
+    ],
+    "ntp_servers": [
+      "192.168.200.7",
+      "192.168.200.8"
+    ],
+    "search_domains": [
+      "platformlab.vcf"
+    ]
+  },
+  "credentials": {
+    "cli_username": "admin",
+    "cli_password": "***",
+    "root_password": "***",
+    "audit_username": "audit",
+    "audit_password": "***"
+  },
+  "management_interface": {
+    "network_id": "dvportgroup-25",
+    "ip_assignment_specs": [
+      {
+        "ip_assignment_type": "StaticIpv4",
+        "default_gateway": [
+          "192.168.200.1"
+        ],
+        "management_port_subnets": [
+          {
+            "ip_addresses": [
+              "192.168.200.45"
+            ],
+            "prefix_length": 24
+          }
+        ]
+      }
+    ]
+  },
+  "switch_spec": {
+    "switches": [
+      {
+        "switch_name": "nsxHostSwitch",
+        "overlay_transport_zone_paths": [
+          "/infra/sites/default/enforcement-points/default/transport-zones/9525f7a4-3daf-40c1-89db-4b0663354c84"
+        ],
+        "vlan_transport_zone_paths": [
+          "/infra/sites/default/enforcement-points/default/transport-zones/a95c914d-748d-497c-94ab-10d4647daeba"
+        ],
+        "profile_paths": [
+          {
+            "key": "UplinkHostSwitchProfile",
+            "value": "/infra/host-switch-profiles/mgmt-nsx-eg-cl01-uplinks"
+          }
+        ],
+        "pnics": [
+          {
+            "device_name": "fp-eth0",
+            "uplink_name": "uplink-1",
+            "datapath_network_id": "dvportgroup-341"
+          },
+          {
+            "device_name": "fp-eth1",
+            "uplink_name": "uplink-2",
+            "datapath_network_id": "dvportgroup-342"
+          }
+        ],
+        "tunnel_endpoints": [
+          {
+            "vlan": 204,
+            "ip_assignment_specs": [
+              {
+                "ip_assignment_type": "StaticIpv4Pool",
+                "ip_pool": "/infra/ip-pools/platformlab-cl01-tep01"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+
+https://mgmt-nsx.platformlab.vcf/policy/api/v1/infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg01 HTTP 200
+{
+  "resource_type": "PolicyEdgeTransportNode",
+  "id": "mgmt-nsx-eg02",
+  "display_name": "mgmt-nsx-eg02",
+  "hostname": "mgmt-nsx-eg02.platformlab.vcf",
+  "node_type": "EDGE_NODE",
+  "form_factor": "LARGE",
+  "vm_deployment_config": {
+    "placement_type": "PolicyVsphereDeploymentConfig",
+    "vc_id": "0824d935-5bbb-4f3d-8106-e168513ea707",
+    "compute_id": "domain-c9",
+    "storage_id": "datastore-16"
+  },
+  "appliance_config": {
+    "dns_servers": [
+      "192.168.200.7",
+      "192.168.200.8"
+    ],
+    "ntp_servers": [
+      "192.168.200.7",
+      "192.168.200.8"
+    ],
+    "search_domains": [
+      "platformlab.vcf"
+    ]
+  },
+  "credentials": {
+    "cli_username": "admin",
+    "cli_password": "***",
+    "root_password": "***",
+    "audit_username": "audit",
+    "audit_password": "***"
+  },
+  "management_interface": {
+    "network_id": "dvportgroup-25",
+    "ip_assignment_specs": [
+      {
+        "ip_assignment_type": "StaticIpv4",
+        "default_gateway": [
+          "192.168.200.1"
+        ],
+        "management_port_subnets": [
+          {
+            "ip_addresses": [
+              "192.168.200.46"
+            ],
+            "prefix_length": 24
+          }
+        ]
+      }
+    ]
+  },
+  "switch_spec": {
+    "switches": [
+      {
+        "switch_name": "nsxHostSwitch",
+        "overlay_transport_zone_paths": [
+          "/infra/sites/default/enforcement-points/default/transport-zones/9525f7a4-3daf-40c1-89db-4b0663354c84"
+        ],
+        "vlan_transport_zone_paths": [
+          "/infra/sites/default/enforcement-points/default/transport-zones/a95c914d-748d-497c-94ab-10d4647daeba"
+        ],
+        "profile_paths": [
+          {
+            "key": "UplinkHostSwitchProfile",
+            "value": "/infra/host-switch-profiles/mgmt-nsx-eg-cl01-uplinks"
+          }
+        ],
+        "pnics": [
+          {
+            "device_name": "fp-eth0",
+            "uplink_name": "uplink-1",
+            "datapath_network_id": "dvportgroup-341"
+          },
+          {
+            "device_name": "fp-eth1",
+            "uplink_name": "uplink-2",
+            "datapath_network_id": "dvportgroup-342"
+          }
+        ],
+        "tunnel_endpoints": [
+          {
+            "vlan": 204,
+            "ip_assignment_specs": [
+              {
+                "ip_assignment_type": "StaticIpv4Pool",
+                "ip_pool": "/infra/ip-pools/platformlab-cl01-tep01"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+
+https://mgmt-nsx.platformlab.vcf/policy/api/v1/infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg02 HTTP 200
+{
+  "resource_type": "PolicyEdgeCluster",
+  "id": "mgmt-nsx-eg-cl01",
+  "display_name": "mgmt-nsx-eg-cl01",
+  "policy_edge_nodes": [
+    {
+      "id": "0",
+      "edge_transport_node_path": "/infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg01"
+    },
+    {
+      "id": "1",
+      "edge_transport_node_path": "/infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg02"
+    }
+  ]
+}
+
+https://mgmt-nsx.platformlab.vcf/policy/api/v1/infra/sites/default/enforcement-points/default/edge-clusters/mgmt-nsx-eg-cl01 HTTP 200
+{
+  "resource_type": "Segment",
+  "display_name": "mgmt-nsx-eg-uplink-vlan206",
+  "transport_zone_path": "/infra/sites/default/enforcement-points/default/transport-zones/a95c914d-748d-497c-94ab-10d4647daeba",
+  "vlan_ids": [
+    "206"
+  ]
+}
+
+https://mgmt-nsx.platformlab.vcf/policy/api/v1/infra/segments/mgmt-nsx-eg-uplink-vlan206 HTTP 200
+{
+  "resource_type": "Tier0",
+  "display_name": "T0-MGMT",
+  "ha_mode": "ACTIVE_STANDBY"
+}
+
+https://mgmt-nsx.platformlab.vcf/policy/api/v1/infra/tier-0s/T0-MGMT HTTP 200
+{
+  "resource_type": "LocaleServices",
+  "edge_cluster_path": "/infra/sites/default/enforcement-points/default/edge-clusters/mgmt-nsx-eg-cl01",
+  "route_redistribution_config": {
+    "bgp_enabled": true,
+    "redistribution_rules": [
+      {
+        "name": "Advertise transit gateway routes",
+        "route_redistribution_types": [
+          "TGW_STATIC"
+        ]
+      }
+    ]
+  }
+}
+
+https://mgmt-nsx.platformlab.vcf/policy/api/v1/infra/tier-0s/T0-MGMT/locale-services/default HTTP 200
+{
+  "resource_type": "Tier0Interface",
+  "display_name": "edge1-uplink",
+  "type": "EXTERNAL",
+  "segment_path": "/infra/segments/mgmt-nsx-eg-uplink-vlan206",
+  "edge_path": "/infra/sites/default/enforcement-points/default/edge-clusters/mgmt-nsx-eg-cl01/edge-nodes/0",
+  "mtu": 9000,
+  "subnets": [
+    {
+      "ip_addresses": [
+        "192.168.206.11"
+      ],
+      "prefix_len": 24
+    }
+  ]
+}
+
+https://mgmt-nsx.platformlab.vcf/policy/api/v1/infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge1-uplink HTTP 200
+{
+  "resource_type": "Tier0Interface",
+  "display_name": "edge2-uplink",
+  "type": "EXTERNAL",
+  "segment_path": "/infra/segments/mgmt-nsx-eg-uplink-vlan206",
+  "edge_path": "/infra/sites/default/enforcement-points/default/edge-clusters/mgmt-nsx-eg-cl01/edge-nodes/1",
+  "mtu": 9000,
+  "subnets": [
+    {
+      "ip_addresses": [
+        "192.168.206.12"
+      ],
+      "prefix_len": 24
+    }
+  ]
+}
+
+https://mgmt-nsx.platformlab.vcf/policy/api/v1/infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge2-uplink HTTP 200
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Waiting for uplink realization: edge1-uplink
+Uplink realized: edge1-uplink
+Uplink realized: edge2-uplink
+{
+  "resource_type": "BgpRoutingConfig",
+  "enabled": true,
+  "local_as_num": "65033",
+  "ecmp": false
+}
+
+https://mgmt-nsx.platformlab.vcf/policy/api/v1/infra/tier-0s/T0-MGMT/locale-services/default/bgp HTTP 200
+{
+  "resource_type": "BgpNeighborConfig",
+  "neighbor_address": "192.168.206.1",
+  "remote_as_num": "65035",
+  "source_addresses": [
+    "192.168.206.11",
+    "192.168.206.12"
+  ],
+  "password": "***",
+  "bfd": {
+    "enabled": true
+  },
+  "route_filtering": [
+    {
+      "address_family": "IPV4",
+      "enabled": true
+    }
+  ]
+}
+
+https://mgmt-nsx.platformlab.vcf/policy/api/v1/infra/tier-0s/T0-MGMT/locale-services/default/bgp/neighbors/upstream-vlan206 HTTP 200
+{
+  "resource_type": "GatewayConnection",
+  "display_name": "T0-MGMT",
+  "tier0_path": "/infra/tier-0s/T0-MGMT",
+  "advertise_outbound_networks": {
+    "allow_external_blocks": [
+      "/infra/ip-blocks/mgmt-vpc-external"
+    ],
+    "allow_private": false
+  }
+}
+
+https://mgmt-nsx.platformlab.vcf/policy/api/v1/infra/gateway-connections/T0-MGMT HTTP 200
+{
+  "resource_type": "TransitGateway",
+  "id": "mgmt-vpc-centralized-tgw",
+  "display_name": "Centralized TGW"
+}
+
+https://mgmt-nsx.platformlab.vcf/policy/api/v1/orgs/default/projects/default/transit-gateways/mgmt-vpc-centralized-tgw HTTP 200
+{
+  "resource_type": "CentralizedConfig",
+  "ha_mode": "ACTIVE_STANDBY",
+  "edge_cluster_paths": [
+    "/infra/sites/default/enforcement-points/default/edge-clusters/mgmt-nsx-eg-cl01"
+  ]
+}
+
+https://mgmt-nsx.platformlab.vcf/policy/api/v1/orgs/default/projects/default/transit-gateways/mgmt-vpc-centralized-tgw/centralized-configs/default HTTP 200
+{
+  "resource_type": "TransitGatewayAttachment",
+  "connection_path": "/infra/gateway-connections/T0-MGMT"
+}
+
+https://mgmt-nsx.platformlab.vcf/policy/api/v1/orgs/default/projects/default/transit-gateways/mgmt-vpc-centralized-tgw/attachments/T0-MGMT HTTP 200
+Run script 14 to create the connectivity profile for Centralized TGW.
+NSX accepted all resource requests; Edge deployment and routing realization remain asynchronous.
+Saved payload manifest: /Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/13-deploy-edge-cluster-payloads.json

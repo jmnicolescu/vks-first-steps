@@ -1,0 +1,18 @@
+{
+  "resource_type": "IpAddressBlock",
+  "display_name": "mgmt-vpc-external",
+  "visibility": "EXTERNAL",
+  "cidrs": [
+    "10.55.16.0/20"
+  ]
+}
+{
+  "resource_type": "IpAddressBlock",
+  "display_name": "mgmt-vpc-private-trgw",
+  "visibility": "PRIVATE",
+  "cidrs": [
+    "172.21.0.0/16"
+  ]
+}
+NSX accepted both IP address block requests.
+Saved payload manifest: /Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/21-configure-centralized-default-transit-gateway-connectivity/output-2026-11-25/11-create-vpc-ip-blocks-payloads.json

@@ -1,0 +1,9 @@
+[
+  "domain-c9"
+]
+{
+  "success": true,
+  "failed_clusters": {}
+}
+[]
+Zone lab-zone-01 deleted; absence verified (HTTP 404).

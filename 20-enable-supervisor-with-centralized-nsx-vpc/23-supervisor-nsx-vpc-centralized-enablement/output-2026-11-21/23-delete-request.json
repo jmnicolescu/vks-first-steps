@@ -1,0 +1,5 @@
+{
+  "method": "DELETE",
+  "url": "https://mgmt-vcsa.platformlab.vcf/api/vcenter/namespace-management/supervisors/b3dd430a-f8e8-4b9a-ad62-fbf56d6a0d43",
+  "supervisor_name": "lab-supervisor"
+}

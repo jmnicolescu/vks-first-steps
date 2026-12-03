@@ -1,0 +1,154 @@
+[
+  {
+    "script": "21",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/21-remove-vpc-connectivity-profile-delete-targets.json",
+    "target_path": "/orgs/default/projects/default/vpc-connectivity-profiles/mgmt-vpc-centralized",
+    "name": "/orgs/default/projects/default/vpc-connectivity-profiles/mgmt-vpc-centralized",
+    "service": "nsx",
+    "read_path": "/orgs/default/projects/default/vpc-connectivity-profiles/mgmt-vpc-centralized"
+  },
+  {
+    "script": "22",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/22-remove-edge-cluster-delete-targets.json",
+    "target_path": "/orgs/default/projects/default/transit-gateways/mgmt-vpc-centralized-tgw/attachments/T0-MGMT",
+    "name": "/orgs/default/projects/default/transit-gateways/mgmt-vpc-centralized-tgw/attachments/T0-MGMT",
+    "service": "nsx",
+    "read_path": "/orgs/default/projects/default/transit-gateways/mgmt-vpc-centralized-tgw/attachments/T0-MGMT"
+  },
+  {
+    "script": "22",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/22-remove-edge-cluster-delete-targets.json",
+    "target_path": "/orgs/default/projects/default/transit-gateways/mgmt-vpc-centralized-tgw/centralized-configs/default",
+    "name": "/orgs/default/projects/default/transit-gateways/mgmt-vpc-centralized-tgw/centralized-configs/default",
+    "service": "nsx",
+    "read_path": "/orgs/default/projects/default/transit-gateways/mgmt-vpc-centralized-tgw/centralized-configs/default"
+  },
+  {
+    "script": "22",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/22-remove-edge-cluster-delete-targets.json",
+    "target_path": "/orgs/default/projects/default/transit-gateways/mgmt-vpc-centralized-tgw",
+    "name": "/orgs/default/projects/default/transit-gateways/mgmt-vpc-centralized-tgw",
+    "service": "nsx",
+    "read_path": "/orgs/default/projects/default/transit-gateways/mgmt-vpc-centralized-tgw"
+  },
+  {
+    "script": "22",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/22-remove-edge-cluster-delete-targets.json",
+    "target_path": "/infra/gateway-connections/T0-MGMT",
+    "name": "/infra/gateway-connections/T0-MGMT",
+    "service": "nsx",
+    "read_path": "/infra/gateway-connections/T0-MGMT"
+  },
+  {
+    "script": "22",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/22-remove-edge-cluster-delete-targets.json",
+    "target_path": "/infra/tier-0s/T0-MGMT/locale-services/default/bgp/neighbors/upstream-vlan206",
+    "name": "/infra/tier-0s/T0-MGMT/locale-services/default/bgp/neighbors/upstream-vlan206",
+    "service": "nsx",
+    "read_path": "/infra/tier-0s/T0-MGMT/locale-services/default/bgp/neighbors/upstream-vlan206"
+  },
+  {
+    "script": "22",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/22-remove-edge-cluster-delete-targets.json",
+    "target_path": "/infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge1-uplink",
+    "name": "/infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge1-uplink",
+    "service": "nsx",
+    "read_path": "/infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge1-uplink"
+  },
+  {
+    "script": "22",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/22-remove-edge-cluster-delete-targets.json",
+    "target_path": "/infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge2-uplink",
+    "name": "/infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge2-uplink",
+    "service": "nsx",
+    "read_path": "/infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge2-uplink"
+  },
+  {
+    "script": "22",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/22-remove-edge-cluster-delete-targets.json",
+    "target_path": "/infra/tier-0s/T0-MGMT/locale-services/default",
+    "name": "/infra/tier-0s/T0-MGMT/locale-services/default",
+    "service": "nsx",
+    "read_path": "/infra/tier-0s/T0-MGMT/locale-services/default"
+  },
+  {
+    "script": "22",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/22-remove-edge-cluster-delete-targets.json",
+    "target_path": "/infra/tier-0s/T0-MGMT",
+    "name": "/infra/tier-0s/T0-MGMT",
+    "service": "nsx",
+    "read_path": "/infra/tier-0s/T0-MGMT"
+  },
+  {
+    "script": "22",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/22-remove-edge-cluster-delete-targets.json",
+    "target_path": "/infra/segments/mgmt-nsx-eg-uplink-vlan206",
+    "name": "/infra/segments/mgmt-nsx-eg-uplink-vlan206",
+    "service": "nsx",
+    "read_path": "/infra/segments/mgmt-nsx-eg-uplink-vlan206"
+  },
+  {
+    "script": "22",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/22-remove-edge-cluster-delete-targets.json",
+    "target_path": "/infra/sites/default/enforcement-points/default/edge-clusters/mgmt-nsx-eg-cl01",
+    "name": "/infra/sites/default/enforcement-points/default/edge-clusters/mgmt-nsx-eg-cl01",
+    "service": "nsx",
+    "read_path": "/infra/sites/default/enforcement-points/default/edge-clusters/mgmt-nsx-eg-cl01"
+  },
+  {
+    "script": "22",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/22-remove-edge-cluster-delete-targets.json",
+    "target_path": "/infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg01",
+    "name": "/infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg01",
+    "service": "nsx",
+    "read_path": "/infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg01"
+  },
+  {
+    "script": "22",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/22-remove-edge-cluster-delete-targets.json",
+    "target_path": "/infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg02",
+    "name": "/infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg02",
+    "service": "nsx",
+    "read_path": "/infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg02"
+  },
+  {
+    "script": "22",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/22-remove-edge-cluster-delete-targets.json",
+    "target_path": "/infra/host-switch-profiles/mgmt-nsx-eg-cl01-uplinks",
+    "name": "/infra/host-switch-profiles/mgmt-nsx-eg-cl01-uplinks",
+    "service": "nsx",
+    "read_path": "/infra/host-switch-profiles/mgmt-nsx-eg-cl01-uplinks"
+  },
+  {
+    "script": "23",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/23-remove-edge-uplink-port-groups-delete-targets.json",
+    "target_path": "/DistributedVirtualPortgroup/dvportgroup-341/Destroy_Task",
+    "name": "platformlab-cl01-vds01-pg-edge-uplink1",
+    "service": "vcenter",
+    "read_path": "/DistributedVirtualPortgroup/dvportgroup-341/config"
+  },
+  {
+    "script": "23",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/23-remove-edge-uplink-port-groups-delete-targets.json",
+    "target_path": "/DistributedVirtualPortgroup/dvportgroup-342/Destroy_Task",
+    "name": "platformlab-cl01-vds01-pg-edge-uplink2",
+    "service": "vcenter",
+    "read_path": "/DistributedVirtualPortgroup/dvportgroup-342/config"
+  },
+  {
+    "script": "24",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/24-remove-vpc-ip-blocks-delete-targets.json",
+    "target_path": "/infra/ip-blocks/mgmt-vpc-external",
+    "name": "/infra/ip-blocks/mgmt-vpc-external",
+    "service": "nsx",
+    "read_path": "/infra/ip-blocks/mgmt-vpc-external"
+  },
+  {
+    "script": "24",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/22-configure-centralized-dedicated-transit-gateway-connectivity/output-2026-11-25/24-remove-vpc-ip-blocks-delete-targets.json",
+    "target_path": "/infra/ip-blocks/mgmt-vpc-private-trgw",
+    "name": "/infra/ip-blocks/mgmt-vpc-private-trgw",
+    "service": "nsx",
+    "read_path": "/infra/ip-blocks/mgmt-vpc-private-trgw"
+  }
+]

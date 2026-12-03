@@ -1,0 +1,62 @@
+{
+  "specVersion": "1.0",
+  "supervisorSpec": {
+    "supervisorName": "lab-supervisor"
+  },
+  "envSpec": {
+    "vcenterDetails": {
+      "vcenterAddress": "mgmt-vcsa.platformlab.vcf",
+      "vcenterDatacenter": "platformlab-dc01",
+      "vSphereZones": [
+        "lab-zone-01"
+      ]
+    }
+  },
+  "componentSpec": {
+    "mgmtNetworkSpec": {
+      "mgmtIpAssignmentMode": "STATICRANGE",
+      "mgmtZoneNetworks": [
+        "SDDC-DPortGroup-VM-Mgmt"
+      ],
+      "mgmtNetworkGatewayCidr": "192.168.200.1/24",
+      "mgmtNetworkStartingIp": "192.168.200.111 - 192.168.200.115",
+      "mgmtNetworkDnsServers": [
+        "192.168.200.7",
+        "192.168.200.8"
+      ],
+      "mgmtNetworkSearchDomains": [
+        "platformlab.vcf"
+      ],
+      "mgmtNetworkNtpServers": [
+        "192.168.200.7",
+        "192.168.200.8"
+      ]
+    },
+    "storagePolicySpec": {
+      "masterStoragePolicy": "vSAN Default Storage Policy",
+      "ephemeralStoragePolicy": "vSAN Default Storage Policy",
+      "imageStoragePolicy": "vSAN Default Storage Policy"
+    },
+    "nsxVpcNetworkInfo": {
+      "nsxVpcProject": "Default",
+      "nsxVpcConnectivityProfile": "mgmt-vpc-centralized",
+      "workloadServiceCidr": "10.199.0.0/16",
+      "nsxVpcPrivateCidrs": [
+        "172.30.0.0/16"
+      ],
+      "nsxVpcDnsServers": [
+        "192.168.200.7",
+        "192.168.200.8"
+      ],
+      "nsxNtpDnsServers": [
+        "192.168.200.7",
+        "192.168.200.8"
+      ]
+    },
+    "controlPlaneSize": "MEDIUM",
+    "apiServerDnsNames": [
+      "supervisor.platformlab.vcf"
+    ],
+    "cpvmCount": 3
+  }
+}

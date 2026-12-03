@@ -1,0 +1,590 @@
+Application namespace: dev-assembly-contour | Cluster: dev-cluster-01 | Captured: 2026-12-02-19-35-53
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl config use-context dev-cluster-01:dev-cluster-01                                                                                               |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+Switched to context "dev-cluster-01:dev-cluster-01".
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get namespace dev-assembly-contour --show-labels                                                                                               |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME                   STATUS   AGE    LABELS
+dev-assembly-contour   Active   2m5s   kubernetes.io/metadata.name=dev-assembly-contour,pod-security.kubernetes.io/audit=privileged,pod-security.kubernetes.io/enforce=privileged,pod-security.kubernetes.io/warn=privileged
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get all -n dev-assembly-contour -o wide                                                                                                        |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME                                       READY   STATUS    RESTARTS   AGE    IP           NODE                                                   NOMINATED NODE   READINESS GATES
+pod/assembly-deployment-5bf58ff599-69v47   1/1     Running   0          2m5s   10.95.5.10   dev-cluster-01-dev-cluster-01-np01-2k4rv-s8vtp-49mtk   <none>           <none>
+pod/assembly-deployment-5bf58ff599-9jqdf   1/1     Running   0          2m5s   10.95.3.10   dev-cluster-01-dev-cluster-01-np01-2k4rv-s8vtp-9zwvt   <none>           <none>
+pod/assembly-deployment-5bf58ff599-lhr5z   1/1     Running   0          2m5s   10.95.4.7    dev-cluster-01-dev-cluster-01-np01-2k4rv-s8vtp-zd8mv   <none>           <none>
+
+NAME                       TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE    SELECTOR
+service/assembly-service   ClusterIP   10.102.157.7   <none>        8080/TCP   2m5s   app=assembly-webapp
+
+NAME                                  READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS        IMAGES                               SELECTOR
+deployment.apps/assembly-deployment   3/3     3            3           2m5s   assembly-webapp   jmnicolescu/assembly-webapp:latest   app=assembly-webapp
+
+NAME                                             DESIRED   CURRENT   READY   AGE    CONTAINERS        IMAGES                               SELECTOR
+replicaset.apps/assembly-deployment-5bf58ff599   3         3         3       2m5s   assembly-webapp   jmnicolescu/assembly-webapp:latest   app=assembly-webapp,pod-template-hash=5bf58ff599
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get pods -n dev-assembly-contour -o custom-columns='POD:.metadata.name,IMAGES:.spec.containers[*].image'                                       |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+POD                                    IMAGES
+assembly-deployment-5bf58ff599-69v47   jmnicolescu/assembly-webapp:latest
+assembly-deployment-5bf58ff599-9jqdf   jmnicolescu/assembly-webapp:latest
+assembly-deployment-5bf58ff599-lhr5z   jmnicolescu/assembly-webapp:latest
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get endpointslices -n dev-assembly-contour -o wide                                                                                             |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME                     ADDRESSTYPE   PORTS   ENDPOINTS                         AGE
+assembly-service-24npr   IPv4          8080    10.95.5.10,10.95.4.7,10.95.3.10   2m5s
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get gatewayclass                                                                                                                               |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME      CONTROLLER                             ACCEPTED   AGE
+contour   projectcontour.io/gateway-controller   Unknown    4m24s
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get gateways -A                                                                                                                                |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAMESPACE              NAME              CLASS     ADDRESS          PROGRAMMED   AGE
+tanzu-system-ingress   contour-gateway   contour   192.168.208.14   True         4m24s
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get gateways -A -o yaml                                                                                                                        |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+apiVersion: v1
+items:
+- apiVersion: gateway.networking.k8s.io/v1
+  kind: Gateway
+  metadata:
+    creationTimestamp: "2026-12-02T18:31:30Z"
+    generation: 2
+    name: contour-gateway
+    namespace: tanzu-system-ingress
+    resourceVersion: "599270"
+    uid: 875098d2-0ef2-41fb-a36c-714bdd082556
+  spec:
+    gatewayClassName: contour
+    listeners:
+    - allowedRoutes:
+        namespaces:
+          from: All
+      hostname: dev-assembly-contour.platformlab.vcf
+      name: http
+      port: 80
+      protocol: HTTP
+    - allowedRoutes:
+        namespaces:
+          from: All
+      hostname: dev-mongo-express-contour.platformlab.vcf
+      name: http-mongo-express
+      port: 80
+      protocol: HTTP
+    - allowedRoutes:
+        namespaces:
+          from: All
+      hostname: dev-assembly-contour.platformlab.vcf
+      name: https
+      port: 443
+      protocol: HTTPS
+      tls:
+        certificateRefs:
+        - group: ""
+          kind: Secret
+          name: assembly-tls
+        mode: Terminate
+    - allowedRoutes:
+        namespaces:
+          from: All
+      hostname: dev-mongo-express-contour.platformlab.vcf
+      name: https-mongo-express
+      port: 443
+      protocol: HTTPS
+      tls:
+        certificateRefs:
+        - group: ""
+          kind: Secret
+          name: mongo-express-tls
+        mode: Terminate
+  status:
+    addresses:
+    - type: IPAddress
+      value: 192.168.208.14
+    conditions:
+    - lastTransitionTime: "2026-12-02T18:35:49Z"
+      message: Gateway is accepted
+      observedGeneration: 2
+      reason: Accepted
+      status: "True"
+      type: Accepted
+    - lastTransitionTime: "2026-12-02T18:35:49Z"
+      message: Valid Gateway
+      observedGeneration: 2
+      reason: Programmed
+      status: "True"
+      type: Programmed
+    listeners:
+    - attachedRoutes: 0
+      conditions:
+      - lastTransitionTime: "2026-12-02T18:35:49Z"
+        message: Valid listener
+        observedGeneration: 2
+        reason: Programmed
+        status: "True"
+        type: Programmed
+      - lastTransitionTime: "2026-12-02T18:35:49Z"
+        message: Listener accepted
+        observedGeneration: 2
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      - lastTransitionTime: "2026-12-02T18:35:49Z"
+        message: Listener references resolved
+        observedGeneration: 2
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      name: https-mongo-express
+      supportedKinds:
+      - group: gateway.networking.k8s.io
+        kind: HTTPRoute
+      - group: gateway.networking.k8s.io
+        kind: GRPCRoute
+    - attachedRoutes: 1
+      conditions:
+      - lastTransitionTime: "2026-12-02T18:35:49Z"
+        message: Valid listener
+        observedGeneration: 2
+        reason: Programmed
+        status: "True"
+        type: Programmed
+      - lastTransitionTime: "2026-12-02T18:35:49Z"
+        message: Listener accepted
+        observedGeneration: 2
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      - lastTransitionTime: "2026-12-02T18:35:49Z"
+        message: Listener references resolved
+        observedGeneration: 2
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      name: http
+      supportedKinds:
+      - group: gateway.networking.k8s.io
+        kind: HTTPRoute
+      - group: gateway.networking.k8s.io
+        kind: GRPCRoute
+    - attachedRoutes: 0
+      conditions:
+      - lastTransitionTime: "2026-12-02T18:35:49Z"
+        message: Valid listener
+        observedGeneration: 2
+        reason: Programmed
+        status: "True"
+        type: Programmed
+      - lastTransitionTime: "2026-12-02T18:35:49Z"
+        message: Listener accepted
+        observedGeneration: 2
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      - lastTransitionTime: "2026-12-02T18:35:49Z"
+        message: Listener references resolved
+        observedGeneration: 2
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      name: http-mongo-express
+      supportedKinds:
+      - group: gateway.networking.k8s.io
+        kind: HTTPRoute
+      - group: gateway.networking.k8s.io
+        kind: GRPCRoute
+    - attachedRoutes: 1
+      conditions:
+      - lastTransitionTime: "2026-12-02T18:35:49Z"
+        message: Valid listener
+        observedGeneration: 2
+        reason: Programmed
+        status: "True"
+        type: Programmed
+      - lastTransitionTime: "2026-12-02T18:35:49Z"
+        message: Listener accepted
+        observedGeneration: 2
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      - lastTransitionTime: "2026-12-02T18:35:49Z"
+        message: Listener references resolved
+        observedGeneration: 2
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      name: https
+      supportedKinds:
+      - group: gateway.networking.k8s.io
+        kind: HTTPRoute
+      - group: gateway.networking.k8s.io
+        kind: GRPCRoute
+kind: List
+metadata:
+  resourceVersion: ""
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Gateway listener summary: tanzu-system-ingress/contour-gateway                                                                                         |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+LISTENER             PROTOCOL  PORT  HOSTNAME                                   CERTIFICATE_SECRET                      ACCEPTED  PROGRAMMED  RESOLVED_REFS
+http                 HTTP      80    dev-assembly-contour.platformlab.vcf       -                                       True      True        True
+http-mongo-express   HTTP      80    dev-mongo-express-contour.platformlab.vcf  -                                       True      True        True
+https                HTTPS     443   dev-assembly-contour.platformlab.vcf       tanzu-system-ingress/assembly-tls       True      True        True
+https-mongo-express  HTTPS     443   dev-mongo-express-contour.platformlab.vcf  tanzu-system-ingress/mongo-express-tls  True      True        True
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Gateway configuration: listener, hostname, protocol, port, TLS mode and certificate Secrets                                                            |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+{
+  "namespace": "tanzu-system-ingress",
+  "gateway": "contour-gateway",
+  "gatewayClass": "contour",
+  "listeners": [
+    {
+      "name": "http",
+      "hostname": "dev-assembly-contour.platformlab.vcf",
+      "protocol": "HTTP",
+      "port": 80,
+      "tlsMode": null,
+      "certificates": []
+    },
+    {
+      "name": "http-mongo-express",
+      "hostname": "dev-mongo-express-contour.platformlab.vcf",
+      "protocol": "HTTP",
+      "port": 80,
+      "tlsMode": null,
+      "certificates": []
+    },
+    {
+      "name": "https",
+      "hostname": "dev-assembly-contour.platformlab.vcf",
+      "protocol": "HTTPS",
+      "port": 443,
+      "tlsMode": "Terminate",
+      "certificates": [
+        {
+          "group": "",
+          "kind": "Secret",
+          "namespace": "tanzu-system-ingress",
+          "name": "assembly-tls"
+        }
+      ]
+    },
+    {
+      "name": "https-mongo-express",
+      "hostname": "dev-mongo-express-contour.platformlab.vcf",
+      "protocol": "HTTPS",
+      "port": 443,
+      "tlsMode": "Terminate",
+      "certificates": [
+        {
+          "group": "",
+          "kind": "Secret",
+          "namespace": "tanzu-system-ingress",
+          "name": "mongo-express-tls"
+        }
+      ]
+    }
+  ]
+}
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get secret assembly-tls -n tanzu-system-ingress                                                                                                |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME           TYPE                DATA   AGE
+assembly-tls   kubernetes.io/tls   2      5s
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Public TLS certificate: tanzu-system-ingress/assembly-tls (tls.crt)                                                                                    |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+subject=C=GB, ST=Greater London, L=London, O=PLATFORMLAB, OU=Digital Technology, CN=dev-assembly-contour.platformlab.vcf
+issuer=C=GB, ST=Greater London, L=London, O=PLATFORMLAB, OU=PRIVATE CA, CN=CA.platformlab.vcf
+notBefore=Nov 17 10:17:55 2026 GMT
+notAfter=Nov 14 10:17:55 2036 GMT
+X509v3 Subject Alternative Name: 
+    DNS:dev-assembly-contour.platformlab.vcf
+sha256 Fingerprint=21:43:B0:3A:C8:60:75:6C:CB:E4:72:E6:48:5B:3D:72:8F:97:16:F8:C1:77:20:87:3D:85:11:00:0A:80:E1:31
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get secret mongo-express-tls -n tanzu-system-ingress                                                                                           |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME                TYPE                DATA   AGE
+mongo-express-tls   kubernetes.io/tls   2      5s
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Public TLS certificate: tanzu-system-ingress/mongo-express-tls (tls.crt)                                                                               |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+subject=C=GB, ST=Greater London, L=London, O=PLATFORMLAB, OU=Digital Technology, CN=dev-mongo-express-contour.platformlab.vcf
+issuer=C=GB, ST=Greater London, L=London, O=PLATFORMLAB, OU=PRIVATE CA, CN=CA.platformlab.vcf
+notBefore=Nov 17 10:18:02 2026 GMT
+notAfter=Nov 14 10:18:02 2036 GMT
+X509v3 Subject Alternative Name: 
+    DNS:dev-mongo-express-contour.platformlab.vcf
+sha256 Fingerprint=66:6B:88:E4:13:B7:3C:89:3F:D0:99:05:D4:C4:D6:72:B3:C9:B8:CC:B7:F1:61:CF:07:78:33:A0:DD:C5:BE:FA
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get gateways -A -o json | jq (namespace, gateway, listeners and conditions)                                                                    |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+{
+  "namespace": "tanzu-system-ingress",
+  "gateway": "contour-gateway",
+  "listeners": [
+    {
+      "name": "https-mongo-express",
+      "attachedRoutes": 0,
+      "conditions": [
+        {
+          "type": "Programmed",
+          "status": "True",
+          "reason": "Programmed"
+        },
+        {
+          "type": "Accepted",
+          "status": "True",
+          "reason": "Accepted"
+        },
+        {
+          "type": "ResolvedRefs",
+          "status": "True",
+          "reason": "ResolvedRefs"
+        }
+      ]
+    },
+    {
+      "name": "http",
+      "attachedRoutes": 1,
+      "conditions": [
+        {
+          "type": "Programmed",
+          "status": "True",
+          "reason": "Programmed"
+        },
+        {
+          "type": "Accepted",
+          "status": "True",
+          "reason": "Accepted"
+        },
+        {
+          "type": "ResolvedRefs",
+          "status": "True",
+          "reason": "ResolvedRefs"
+        }
+      ]
+    },
+    {
+      "name": "http-mongo-express",
+      "attachedRoutes": 0,
+      "conditions": [
+        {
+          "type": "Programmed",
+          "status": "True",
+          "reason": "Programmed"
+        },
+        {
+          "type": "Accepted",
+          "status": "True",
+          "reason": "Accepted"
+        },
+        {
+          "type": "ResolvedRefs",
+          "status": "True",
+          "reason": "ResolvedRefs"
+        }
+      ]
+    },
+    {
+      "name": "https",
+      "attachedRoutes": 1,
+      "conditions": [
+        {
+          "type": "Programmed",
+          "status": "True",
+          "reason": "Programmed"
+        },
+        {
+          "type": "Accepted",
+          "status": "True",
+          "reason": "Accepted"
+        },
+        {
+          "type": "ResolvedRefs",
+          "status": "True",
+          "reason": "ResolvedRefs"
+        }
+      ]
+    }
+  ]
+}
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get httproutes -n dev-assembly-contour                                                                                                         |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME                     HOSTNAMES                                  AGE
+assembly-http-redirect   ["dev-assembly-contour.platformlab.vcf"]   2m5s
+assembly-httproute       ["dev-assembly-contour.platformlab.vcf"]   2m5s
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get httproutes -n dev-assembly-contour -o yaml                                                                                                 |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+apiVersion: v1
+items:
+- apiVersion: gateway.networking.k8s.io/v1
+  kind: HTTPRoute
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"gateway.networking.k8s.io/v1","kind":"HTTPRoute","metadata":{"annotations":{},"name":"assembly-http-redirect","namespace":"dev-assembly-contour"},"spec":{"hostnames":["dev-assembly-contour.platformlab.vcf"],"parentRefs":[{"name":"contour-gateway","namespace":"tanzu-system-ingress","sectionName":"http"}],"rules":[{"filters":[{"requestRedirect":{"scheme":"https","statusCode":301},"type":"RequestRedirect"}],"matches":[{"path":{"type":"PathPrefix","value":"/"}}]}]}}
+    creationTimestamp: "2026-12-02T18:33:50Z"
+    generation: 1
+    name: assembly-http-redirect
+    namespace: dev-assembly-contour
+    resourceVersion: "599269"
+    uid: 951411bc-43e2-415d-903b-caeeaee5835f
+  spec:
+    hostnames:
+    - dev-assembly-contour.platformlab.vcf
+    parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: contour-gateway
+      namespace: tanzu-system-ingress
+      sectionName: http
+    rules:
+    - filters:
+      - requestRedirect:
+          scheme: https
+          statusCode: 301
+        type: RequestRedirect
+      matches:
+      - path:
+          type: PathPrefix
+          value: /
+  status:
+    parents:
+    - conditions:
+      - lastTransitionTime: "2026-12-02T18:35:49Z"
+        message: References resolved
+        observedGeneration: 1
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      - lastTransitionTime: "2026-12-02T18:35:49Z"
+        message: Accepted HTTPRoute
+        observedGeneration: 1
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      controllerName: projectcontour.io/gateway-controller
+      parentRef:
+        group: gateway.networking.k8s.io
+        kind: Gateway
+        name: contour-gateway
+        namespace: tanzu-system-ingress
+        sectionName: http
+- apiVersion: gateway.networking.k8s.io/v1
+  kind: HTTPRoute
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"gateway.networking.k8s.io/v1","kind":"HTTPRoute","metadata":{"annotations":{},"name":"assembly-httproute","namespace":"dev-assembly-contour"},"spec":{"hostnames":["dev-assembly-contour.platformlab.vcf"],"parentRefs":[{"name":"contour-gateway","namespace":"tanzu-system-ingress","sectionName":"https"}],"rules":[{"backendRefs":[{"name":"assembly-service","port":8080}],"matches":[{"path":{"type":"PathPrefix","value":"/"}}]}]}}
+    creationTimestamp: "2026-12-02T18:33:50Z"
+    generation: 1
+    name: assembly-httproute
+    namespace: dev-assembly-contour
+    resourceVersion: "598708"
+    uid: 47eb4c5c-f88f-4f6d-9ff9-2ab7b029550d
+  spec:
+    hostnames:
+    - dev-assembly-contour.platformlab.vcf
+    parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: contour-gateway
+      namespace: tanzu-system-ingress
+      sectionName: https
+    rules:
+    - backendRefs:
+      - group: ""
+        kind: Service
+        name: assembly-service
+        port: 8080
+        weight: 1
+      matches:
+      - path:
+          type: PathPrefix
+          value: /
+  status:
+    parents:
+    - conditions:
+      - lastTransitionTime: "2026-12-02T18:33:50Z"
+        message: References resolved
+        observedGeneration: 1
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      - lastTransitionTime: "2026-12-02T18:33:50Z"
+        message: Accepted HTTPRoute
+        observedGeneration: 1
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      controllerName: projectcontour.io/gateway-controller
+      parentRef:
+        group: gateway.networking.k8s.io
+        kind: Gateway
+        name: contour-gateway
+        namespace: tanzu-system-ingress
+        sectionName: https
+kind: List
+metadata:
+  resourceVersion: ""
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get deployments,daemonsets,pods,services -n tanzu-system-ingress -o wide                                                                       |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS               IMAGES                                                                                                                                                                                                                                                                                                                                                SELECTOR
+deployment.apps/contour   2/2     2            2           4m52s   contour                  projects.packages.broadcom.com/vsphere/supervisor/vks-standard-packages/3.7.0-20260618/vks-addons@sha256:470dc8b03cee377a308a52429ea18cc77810b1d1b977863674c95b7d2a2a80ff                                                                                                                                                                             app=contour,kapp.k14s.io/app=1796236261514545828
+deployment.apps/envoy     2/2     2            2           4m52s   shutdown-manager,envoy   projects.packages.broadcom.com/vsphere/supervisor/vks-standard-packages/3.7.0-20260618/vks-addons@sha256:470dc8b03cee377a308a52429ea18cc77810b1d1b977863674c95b7d2a2a80ff,projects.packages.broadcom.com/vsphere/supervisor/vks-standard-packages/3.7.0-20260618/vks-addons@sha256:0931afa3ed8a012e66b28ed0af91ddbdfabe597a9baa099bf35c2989a71805ba   app=envoy,kapp.k14s.io/app=1796236261514545828
+
+NAME                          READY   STATUS    RESTARTS   AGE     IP          NODE                                                   NOMINATED NODE   READINESS GATES
+pod/contour-684d46549-m8kcw   1/1     Running   0          4m52s   10.95.4.6   dev-cluster-01-dev-cluster-01-np01-2k4rv-s8vtp-zd8mv   <none>           <none>
+pod/contour-684d46549-x84bc   1/1     Running   0          4m52s   10.95.3.8   dev-cluster-01-dev-cluster-01-np01-2k4rv-s8vtp-9zwvt   <none>           <none>
+pod/envoy-6c58dcf765-9skhj    2/2     Running   0          4m52s   10.95.5.9   dev-cluster-01-dev-cluster-01-np01-2k4rv-s8vtp-49mtk   <none>           <none>
+pod/envoy-6c58dcf765-l5tr7    2/2     Running   0          4m52s   10.95.3.9   dev-cluster-01-dev-cluster-01-np01-2k4rv-s8vtp-9zwvt   <none>           <none>
+
+NAME              TYPE           CLUSTER-IP      EXTERNAL-IP      PORT(S)                      AGE     SELECTOR
+service/contour   ClusterIP      10.103.126.83   <none>           8001/TCP                     4m52s   app=contour,kapp.k14s.io/app=1796236261514545828
+service/envoy     LoadBalancer   10.109.16.85    192.168.208.14   80:32109/TCP,443:30650/TCP   4m52s   app=envoy,kapp.k14s.io/app=1796236261514545828

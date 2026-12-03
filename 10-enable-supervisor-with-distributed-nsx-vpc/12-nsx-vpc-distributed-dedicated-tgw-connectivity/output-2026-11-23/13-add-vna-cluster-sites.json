@@ -1,0 +1,22 @@
+[
+  {
+    "site_connection_info": [],
+    "resource_type": "Site",
+    "id": "default",
+    "display_name": "default",
+    "path": "/infra/sites/default",
+    "relative_path": "default",
+    "parent_path": "/infra",
+    "remote_path": "",
+    "owner_id": "a146454b-56d7-448f-9ccf-3d623566693b",
+    "marked_for_delete": false,
+    "overridden": false,
+    "_system_owned": false,
+    "_protection": "NOT_PROTECTED",
+    "_create_time": 1795127019902,
+    "_create_user": "system",
+    "_last_modified_time": 1795127019902,
+    "_last_modified_user": "system",
+    "_revision": 0
+  }
+]

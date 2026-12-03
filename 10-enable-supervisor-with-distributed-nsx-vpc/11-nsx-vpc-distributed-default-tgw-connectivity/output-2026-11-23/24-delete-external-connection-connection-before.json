@@ -1,0 +1,27 @@
+{
+  "gateway_addresses": [
+    "192.168.208.1/24"
+  ],
+  "vlan_id": 208,
+  "subnet_extension_connection": "DISABLED",
+  "associated_ip_block_paths": [],
+  "resource_type": "DistributedVlanConnection",
+  "id": "962495B1-6E7B-4BFE-A083-6DC5F7823925",
+  "display_name": "distributed-vlan-connection-208",
+  "path": "/infra/distributed-vlan-connections/962495B1-6E7B-4BFE-A083-6DC5F7823925",
+  "relative_path": "962495B1-6E7B-4BFE-A083-6DC5F7823925",
+  "parent_path": "/infra",
+  "remote_path": "",
+  "unique_id": "295d46b1-f40c-42f4-8cd8-39089f988d26",
+  "realization_id": "295d46b1-f40c-42f4-8cd8-39089f988d26",
+  "owner_id": "a146454b-56d7-448f-9ccf-3d623566693b",
+  "marked_for_delete": false,
+  "overridden": false,
+  "_system_owned": false,
+  "_protection": "NOT_PROTECTED",
+  "_create_time": 1795468414119,
+  "_create_user": "admin",
+  "_last_modified_time": 1795468414119,
+  "_last_modified_user": "admin",
+  "_revision": 0
+}

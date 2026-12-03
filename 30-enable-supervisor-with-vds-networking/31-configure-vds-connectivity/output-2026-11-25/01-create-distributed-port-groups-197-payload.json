@@ -1,0 +1,17 @@
+{
+  "spec": {
+    "_typeName": "DVPortgroupConfigSpec",
+    "name": "vlan197-vks-virtualserver",
+    "type": "earlyBinding",
+    "autoExpand": true,
+    "numPorts": 8,
+    "defaultPortConfig": {
+      "_typeName": "VMwareDVSPortSetting",
+      "vlan": {
+        "_typeName": "VmwareDistributedVirtualSwitchVlanIdSpec",
+        "inherited": false,
+        "vlanId": 197
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "httpStatus" : "NOT_FOUND",
+  "error_code" : 600,
+  "module_name" : "common-services",
+  "error_message" : "The requested object : /orgs/default/projects/default/transit-gateways/2B15C87E-D851-468E-A72D-53631392CF33/attachments/D4525F2C-D3DB-4A36-AA10-4E465E88B36B could not be found. Object identifiers are case sensitive."
+}

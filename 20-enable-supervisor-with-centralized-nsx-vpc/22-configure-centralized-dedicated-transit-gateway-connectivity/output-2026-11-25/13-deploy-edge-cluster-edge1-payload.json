@@ -1,0 +1,95 @@
+{
+  "resource_type": "PolicyEdgeTransportNode",
+  "id": "mgmt-nsx-eg01",
+  "display_name": "mgmt-nsx-eg01",
+  "hostname": "mgmt-nsx-eg01.platformlab.vcf",
+  "node_type": "EDGE_NODE",
+  "form_factor": "LARGE",
+  "vm_deployment_config": {
+    "placement_type": "PolicyVsphereDeploymentConfig",
+    "vc_id": "0824d935-5bbb-4f3d-8106-e168513ea707",
+    "compute_id": "domain-c9",
+    "storage_id": "datastore-16"
+  },
+  "appliance_config": {
+    "dns_servers": [
+      "192.168.200.7",
+      "192.168.200.8"
+    ],
+    "ntp_servers": [
+      "192.168.200.7",
+      "192.168.200.8"
+    ],
+    "search_domains": [
+      "platformlab.vcf"
+    ]
+  },
+  "credentials": {
+    "cli_username": "admin",
+    "cli_password": "VMwar3!!VMwar3!!",
+    "root_password": "VMwar3!!VMwar3!!",
+    "audit_username": "audit",
+    "audit_password": "VMwar3!!VMwar3!!"
+  },
+  "management_interface": {
+    "network_id": "dvportgroup-25",
+    "ip_assignment_specs": [
+      {
+        "ip_assignment_type": "StaticIpv4",
+        "default_gateway": [
+          "192.168.200.1"
+        ],
+        "management_port_subnets": [
+          {
+            "ip_addresses": [
+              "192.168.200.45"
+            ],
+            "prefix_length": 24
+          }
+        ]
+      }
+    ]
+  },
+  "switch_spec": {
+    "switches": [
+      {
+        "switch_name": "nsxHostSwitch",
+        "overlay_transport_zone_paths": [
+          "/infra/sites/default/enforcement-points/default/transport-zones/9525f7a4-3daf-40c1-89db-4b0663354c84"
+        ],
+        "vlan_transport_zone_paths": [
+          "/infra/sites/default/enforcement-points/default/transport-zones/a95c914d-748d-497c-94ab-10d4647daeba"
+        ],
+        "profile_paths": [
+          {
+            "key": "UplinkHostSwitchProfile",
+            "value": "/infra/host-switch-profiles/mgmt-nsx-eg-cl01-uplinks"
+          }
+        ],
+        "pnics": [
+          {
+            "device_name": "fp-eth0",
+            "uplink_name": "uplink-1",
+            "datapath_network_id": "dvportgroup-341"
+          },
+          {
+            "device_name": "fp-eth1",
+            "uplink_name": "uplink-2",
+            "datapath_network_id": "dvportgroup-342"
+          }
+        ],
+        "tunnel_endpoints": [
+          {
+            "vlan": 204,
+            "ip_assignment_specs": [
+              {
+                "ip_assignment_type": "StaticIpv4Pool",
+                "ip_pool": "/infra/ip-pools/platformlab-cl01-tep01"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "display_name": "distributed-vlan-connection-208",
+  "resource_type": "DistributedVlanConnection",
+  "vlan_id": 208,
+  "gateway_addresses": [
+    "192.168.208.1/24"
+  ],
+  "subnet_extension_connection": "DISABLED",
+  "path": "/infra/distributed-vlan-connections/962495B1-6E7B-4BFE-A083-6DC5F7823925"
+}
+{
+  "display_name": "distributed-vlan-connection-208",
+  "path": "/orgs/default/projects/default/transit-gateways/default/attachments/64E27815-5214-4A2F-B89D-1E300400D485",
+  "connection_path": "/infra/distributed-vlan-connections/962495B1-6E7B-4BFE-A083-6DC5F7823925"
+}

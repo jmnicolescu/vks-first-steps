@@ -1,0 +1,330 @@
+NSX CONFIGURATION REPORT
+
+Started         : 2026-11-25 20:19:10 GMT
+NSX             : mgmt-nsx.platformlab.vcf
+vCenter         : mgmt-vcsa.platformlab.vcf
+NSX version     : 9.1.1.0.25691509
+vCenter version : 9.1.1 (build 25712839)
+
++-----------------------------------------------------------------------------------------+
+| 1. NSX MANAGER AND TRANSPORT ZONES                                                      |
++-----------------------------------------------------------------------------------------+
+MANAGER      VERSION           HOSTNAME
+NSX Manager  9.1.1.0.25691509  mgmt-nsx01
+
+Transport zones
+TRANSPORT-ZONE                                                                    TYPE     ID
+nsx-overlay-transportzone                                                         OVERLAY  1b3a2f36-bfd1-443e-a0f6-4de01abc963e
+nsx-vlan-transportzone                                                            VLAN     a95c914d-748d-497c-94ab-10d4647daeba
+LAB-TZ-OVERLAY                                                                    OVERLAY  2b5e2162-273b-4968-9793-0780f875f15d
+nsx.vlan-tz.security.0824d935-5bbb-4f3d-8106-e168513ea707.platformlab-cl01-vds01  VLAN     6636a38d-3d35-31c9-8e8d-133a9ba7125e
+
++-----------------------------------------------------------------------------------------+
+| 2. VNA CLUSTERS AND HEALTH                                                              |
++-----------------------------------------------------------------------------------------+
+
+VNA Configuration
+Not collected: no available parent objects were discovered.
+
+VNA Configuration
+Not collected: no available parent objects were discovered.
+
+Cluster realization and publication
+
+VNA State
+Not collected: no available parent objects were discovered.
+
+Member health
+
+VNA Health
+Not collected: no available parent objects were discovered.
+
++-----------------------------------------------------------------------------------------+
+| 3. VNA APPLIANCES AND SERVICE ALLOCATION                                                |
++-----------------------------------------------------------------------------------------+
+
+VNA Appliances
+Not collected: no available parent objects were discovered.
+
+VNA Appliances
+Not collected: no available parent objects were discovered.
+
+Realized placement
+
+VNA Appliance State
+Not collected: no available parent objects were discovered.
+
+Allocated services
+
+VNA Allocation
+Not collected: no available parent objects were discovered.
+
+Allocation capacity
+
+VNA Allocation
+Not collected: no available parent objects were discovered.
+
++-----------------------------------------------------------------------------------------+
+| 4. CLASSIC EDGE CLUSTERS AND TRANSPORT NODES                                            |
++-----------------------------------------------------------------------------------------+
+EDGE-CLUSTER      MEMBERS  TRANSPORT-NODE-IDs
+mgmt-nsx-eg-cl01  2        f55da487-67ae-4cab-bf30-a24061663a53, e737903a-6141-4e4f-bcf4-16c0da54283e
+CLUSTER           NODE           MAINTENANCE  HOST-SWITCHES  FAILURE-DOMAIN
+mgmt-nsx-eg-cl01  mgmt-nsx-eg01  DISABLED     1              4fc1e3b0-1cd4-4339-86c8-f76baddbaafb
+mgmt-nsx-eg-cl01  mgmt-nsx-eg02  DISABLED     1              4fc1e3b0-1cd4-4339-86c8-f76baddbaafb
+NODE                                                     DEPLOYMENT-STATE
+mgmt-nsx-eg-cl01 / f55da487-67ae-4cab-bf30-a24061663a53  NODE_READY
+mgmt-nsx-eg-cl01 / e737903a-6141-4e4f-bcf4-16c0da54283e  NODE_READY
+
++-----------------------------------------------------------------------------------------+
+| 5. TIER-0 GATEWAYS, INTERFACES, AND ROUTES                                              |
++-----------------------------------------------------------------------------------------+
+TIER-0   HA-MODE         FAILOVER        FIREWALL-DISABLED  TRANSIT-CIDRs
+T0-MGMT  ACTIVE_STANDBY  NON_PREEMPTIVE  true               100.64.0.0/16
+GATEWAY  LOCALE-SERVICE  EDGE-CLUSTER      HA-VIP-CONFIGURATION
+T0-MGMT  default         mgmt-nsx-eg-cl01  <none>
+GATEWAY / LOCALE   INTERFACE     TYPE      IPs/PREFIX         SEGMENT                     EDGE
+T0-MGMT / default  edge1-uplink  EXTERNAL  192.168.206.11/24  mgmt-nsx-eg-uplink-vlan206  0
+T0-MGMT / default  edge2-uplink  EXTERNAL  192.168.206.12/24  mgmt-nsx-eg-uplink-vlan206  1
+
+Tier-0 Routes
+Not configured: no matching objects were returned.
+
+Tier-0 BGP configuration and peers
+TIER-0 / LOCALE    ENABLED  LOCAL-AS  ECMP   INTER-SR-IBGP  MULTIPATH-RELAX  GR-MODE      EBGP-DISTANCE  IBGP-DISTANCE
+T0-MGMT / default  true     65033     false  <none>         true             HELPER_ONLY  20             200
+TIER-0 / LOCALE    NEIGHBOR          PEER-IP        REMOTE-AS  ENABLED  SOURCE-IPs                      HOLD-s  KEEPALIVE-s  MAX-HOPS  BFD   BFD-ms  BFD-MULTIPLIER
+T0-MGMT / default  upstream-vlan206  192.168.206.1  65035      true     192.168.206.11, 192.168.206.12  180     60           1         true  500     3
+TIER-0 / LOCALE    EDGE  SOURCE-IP       PEER-IP        REMOTE-AS  SESSION-STATE  PREFIXES-IN  PREFIXES-OUT  UPTIME-s
+T0-MGMT / default  1     192.168.206.12  192.168.206.1  65035      ESTABLISHED    1            6             3592
+T0-MGMT / default  0     192.168.206.11  192.168.206.1  65035      ESTABLISHED    1            6             3596
+
++-----------------------------------------------------------------------------------------+
+| 6. SEGMENTS                                                                             |
++-----------------------------------------------------------------------------------------+
+SEGMENT                     TYPE          VLANs  TRANSPORT-ZONE                        GATEWAY-CIDRs  CONNECTIVITY
+mgmt-nsx-eg-uplink-vlan206  DISCONNECTED  206    a95c914d-748d-497c-94ab-10d4647daeba  <none>         <none>
+
++-----------------------------------------------------------------------------------------+
+| 7. EXTERNAL NETWORK CONNECTIONS                                                         |
++-----------------------------------------------------------------------------------------+
+CONNECTION  TYPE               VLAN    GATEWAYS  UPSTREAM-TIER0  REMOTE-NETWORKS  SUBNET-EXTENSION
+T0-MGMT     GatewayConnection  <none>  <none>    T0-MGMT         <none>           <none>
+
++-----------------------------------------------------------------------------------------+
+| 8. IP ADDRESS BLOCKS                                                                    |
++-----------------------------------------------------------------------------------------+
+SCOPE           IP-BLOCK                                                              VISIBILITY  CIDRs            RANGES  EXCLUDED-IPs
+Infrastructure  Day0 Private Tgw Ip Block                                             PRIVATE     172.31.0.0/16    <none>  <none>
+Infrastructure  default--kube-system_34sif (172.30.0.0/16)                            PRIVATE     172.30.0.0/16    <none>  <none>
+Infrastructure  default--vmware-system-supervisor-services-vpc_7mmcx (172.30.0.0/16)  PRIVATE     172.30.0.0/16    <none>  <none>
+Infrastructure  global-tgw-transit-subnet-block                                       <none>      169.254.64.0/18  <none>  <none>
+Infrastructure  mgmt-vpc-external                                                     EXTERNAL    10.55.16.0/20    <none>  <none>
+Infrastructure  mgmt-vpc-private-trgw                                                 PRIVATE     172.21.0.0/16    <none>  <none>
+
++-----------------------------------------------------------------------------------------+
+| 9. VPC CONNECTIVITY AND SERVICE PROFILES                                                |
++-----------------------------------------------------------------------------------------+
+PROJECT            PROFILE               TRANSIT-GATEWAY          EXTERNAL-BLOCKS    PRIVATE-TGW-BLOCKS     SERVICE-GATEWAY  DEFAULT-SNAT
+default / Default  default               Default Transit Gateway  <none>             <none>                 <none>           <none>
+default / Default  mgmt-vpc-centralized  Centralized TGW          mgmt-vpc-external  mgmt-vpc-private-trgw  true             true
+PROFILE               VNA-CLUSTERS      DEFAULT-SNAT-BLOCK
+default               <none>            <none>
+mgmt-vpc-centralized  mgmt-nsx-eg-cl01  mgmt-vpc-external
+PROJECT            PROFILE                      SERVICE-CIDRs   DISTRIBUTED-DHCP  LEASE-SECONDS
+default / Default  Default VPC Service Profile  100.64.32.0/24  true              86400
+
++-----------------------------------------------------------------------------------------+
+| 10. TRANSIT GATEWAYS AND ATTACHMENTS                                                    |
++-----------------------------------------------------------------------------------------+
+PROJECT            GATEWAY                  TRANSIT-CIDRs  EXTERNAL-SIGNALING  SPAN
+default / Default  Centralized TGW          100.64.0.0/21  NONE                Default Span
+default / Default  Default Transit Gateway  100.64.0.0/21  NONE                Default Span
+GATEWAY                              ATTACHMENT  EXTERNAL-CONNECTION  REVERSE-PATH-FILTER
+default / Default / Centralized TGW  T0-MGMT     T0-MGMT              STRICT
+GATEWAY                              CONFIGURATION  HA-MODE         APPLIANCE-CLUSTERS
+default / Default / Centralized TGW  default        ACTIVE_STANDBY  mgmt-nsx-eg-cl01
+
++-----------------------------------------------------------------------------------------+
+| 11. VIRTUAL PRIVATE CLOUDS                                                              |
++-----------------------------------------------------------------------------------------+
+PROJECT            VPC                                          PRIVATE-CIDRs  SERVICE-PROFILE              AUTO-SNAT-OVERRIDE
+default / Default  kube-system_34sif                            172.30.0.0/16  Default VPC Service Profile  <none>
+default / Default  vmware-system-supervisor-services-vpc_7mmcx  172.30.0.0/16  Default VPC Service Profile  <none>
+VPC                                                              ATTACHMENT  CONNECTIVITY-PROFILE
+default / Default / kube-system_34sif                            default     mgmt-vpc-centralized
+default / Default / vmware-system-supervisor-services-vpc_7mmcx  default     mgmt-vpc-centralized
+OBJECT                                                           NETWORK-STACK   APPLIANCE  HA-ROLE  SERVICE-IP/PREFIX
+default / Default / Centralized TGW                              FULL_STACK_VPC  0          STANDBY  <none>
+default / Default / Centralized TGW                              FULL_STACK_VPC  1          ACTIVE   <none>
+default / Default / kube-system_34sif                            FULL_STACK_VPC  1          STANDBY  <none>
+default / Default / kube-system_34sif                            FULL_STACK_VPC  0          ACTIVE   <none>
+default / Default / vmware-system-supervisor-services-vpc_7mmcx  FULL_STACK_VPC  1          STANDBY  <none>
+default / Default / vmware-system-supervisor-services-vpc_7mmcx  FULL_STACK_VPC  0          ACTIVE   <none>
+
++-----------------------------------------------------------------------------------------+
+| 12. VPC SUBNETS AND REALIZED ADDRESSES                                                  |
++-----------------------------------------------------------------------------------------+
+VPC                                                              SUBNET                      ACCESS       CIDRs          DHCP-MODE         CONNECTIVITY
+default / Default / kube-system_34sif                            vm-default-f0ac295e_34sif   Private      172.30.0.0/29  DHCP_DEACTIVATED  CONNECTED
+default / Default / vmware-system-supervisor-services-vpc_7mmcx  pod-default-22bfab77_cus4f  Private_TGW  172.21.0.0/28  DHCP_DEACTIVATED  CONNECTED
+SUBNET                                                                                        STATUS   NETWORK        GATEWAY        DHCP-SERVER  DHCP-RANGE  STATIC-RANGE
+default / Default / kube-system_34sif / vm-default-f0ac295e_34sif                             SUCCESS  172.30.0.0/29  172.30.0.1/29  <none>       <none>      <none>
+default / Default / vmware-system-supervisor-services-vpc_7mmcx / pod-default-22bfab77_cus4f  SUCCESS  172.21.0.0/28  172.21.0.1/28  <none>       <none>      <none>
+
++-----------------------------------------------------------------------------------------+
+| 13. SUBNET PORTS AND IP ALLOCATIONS                                                     |
++-----------------------------------------------------------------------------------------+
+SUBNET                                                                                        PORT                                        ADMIN-STATE  ATTACHMENT-TYPE
+default / Default / kube-system_34sif / vm-default-f0ac295e_34sif                             vm-360                                      UP           INDEPENDENT
+default / Default / kube-system_34sif / vm-default-f0ac295e_34sif                             vm-361                                      UP           INDEPENDENT
+default / Default / kube-system_34sif / vm-default-f0ac295e_34sif                             vm-362                                      UP           INDEPENDENT
+default / Default / vmware-system-supervisor-services-vpc_7mmcx / pod-default-22bfab77_cus4f  cci-ns-controller-manager-768b5c5b6c-rlpsz  UP           INDEPENDENT
+VPC                                                              ALLOCATION                 IPs / CIDRs  VISIBILITY  IP-BLOCK
+default / Default / kube-system_34sif                            79h9f                      10.55.16.3   EXTERNAL    <none>
+default / Default / kube-system_34sif                            96wns                      10.55.16.2   EXTERNAL    <none>
+default / Default / kube-system_34sif                            _DEFAULT--SNAT_TRANSLATED  10.55.16.0   EXTERNAL    mgmt-vpc-external
+default / Default / kube-system_34sif                            kl9kw                      10.55.16.5   EXTERNAL    <none>
+default / Default / kube-system_34sif                            p1xah                      10.55.16.4   EXTERNAL    <none>
+default / Default / vmware-system-supervisor-services-vpc_7mmcx  _DEFAULT--SNAT_TRANSLATED  10.55.16.1   EXTERNAL    mgmt-vpc-external
+
++-----------------------------------------------------------------------------------------+
+| 14. NAT RULES AND CONFIGURED STATIC ROUTES                                              |
++-----------------------------------------------------------------------------------------+
+SCOPE / SECTION                                                            RULE                                                                                          ACTION  SOURCE         DESTINATION  TRANSLATED  PORTS   ENABLED  PRIORITY
+default / Default / Centralized TGW / DEFAULT                              default-vmware-system-supervisor-services-vpc_7mmcx-pod-default-22bfab77_cus4f-172_21_0_0_28  SNAT    172.21.0.0/28  ANY          10.55.16.1  <none>  true     512
+default / Default / kube-system_34sif / DEFAULT                            default-kube-system_34sif-172_30_0_0_16                                                       SNAT    172.30.0.0/16  ANY          10.55.16.0  <none>  true     512
+default / Default / vmware-system-supervisor-services-vpc_7mmcx / DEFAULT  default-vmware-system-supervisor-services-vpc_7mmcx-172_30_0_0_16                             SNAT    172.30.0.0/16  ANY          10.55.16.1  <none>  true     512
+
+Static Routes
+Not configured: no matching objects were returned.
+
++-----------------------------------------------------------------------------------------+
+| 15. LOAD BALANCERS, LISTENERS, AND BACKENDS                                             |
++-----------------------------------------------------------------------------------------+
+VPC                                                              LB-SERVICE  SIZE   ENABLED
+default / Default / kube-system_34sif                            default     SMALL  true
+default / Default / vmware-system-supervisor-services-vpc_7mmcx  default     SMALL  true
+VPC                                    VIRTUAL-SERVER                  VIP         PORTS  ENABLED  POOL
+default / Default / kube-system_34sif  docker-registry_5000_TCP        10.55.16.2  5000   true     docker-registry_5000
+default / Default / kube-system_34sif  kube-apiserver-lb-svc_443_TCP   10.55.16.4  443    true     kube-apiserver-lb-svc_443
+default / Default / kube-system_34sif  kube-apiserver-lb-svc_6443_TCP  10.55.16.4  6443   true     kube-apiserver-lb-svc_6443
+default / Default / kube-system_34sif  kube-dns-lb_53_TCP              10.55.16.3  53     true     kube-dns-lb_53
+default / Default / kube-system_34sif  kube-dns-lb_53_UDP              10.55.16.3  53     true     kube-dns-lb_53
+default / Default / kube-system_34sif  mgmt-image-proxy_443_TCP        10.55.16.5  443    true     mgmt-image-proxy_443
+VPC                                    POOL                        ALGORITHM    SNAT-MODE      BACKEND-IP:PORT                                    ADMIN-STATES
+default / Default / kube-system_34sif  docker-registry_5000        ROUND_ROBIN  LBSnatAutoMap  172.30.0.2:5000, 172.30.0.3:5000, 172.30.0.4:5000  ENABLED, ENABLED, ENABLED
+default / Default / kube-system_34sif  kube-apiserver-lb-svc_443   ROUND_ROBIN  LBSnatAutoMap  172.30.0.2:443, 172.30.0.3:443, 172.30.0.4:443     ENABLED, ENABLED, ENABLED
+default / Default / kube-system_34sif  kube-apiserver-lb-svc_6443  ROUND_ROBIN  LBSnatAutoMap  172.30.0.2:6443, 172.30.0.3:6443, 172.30.0.4:6443  ENABLED, ENABLED, ENABLED
+default / Default / kube-system_34sif  kube-dns-lb_53              ROUND_ROBIN  LBSnatAutoMap  172.30.0.2:53, 172.30.0.3:53, 172.30.0.4:53        ENABLED, ENABLED, ENABLED
+default / Default / kube-system_34sif  kube-dns-lb_53              ROUND_ROBIN  LBSnatAutoMap  172.30.0.2:53, 172.30.0.3:53, 172.30.0.4:53        ENABLED, ENABLED, ENABLED
+default / Default / kube-system_34sif  mgmt-image-proxy_443        ROUND_ROBIN  LBSnatAutoMap  172.30.0.2:5000, 172.30.0.3:5000, 172.30.0.4:5000  ENABLED, ENABLED, ENABLED
+
++-----------------------------------------------------------------------------------------+
+| 16. FIREWALL AND CONNECTIVITY POLICIES                                                  |
++-----------------------------------------------------------------------------------------+
+
+Gateway Policies Rules, Security Policies Rules
+Not collected: no available parent objects were discovered.
+
+TGW Connectivity Policies
+Not configured: no matching objects were returned.
+
++-----------------------------------------------------------------------------------------+
+| 17. VPN CONFIGURATION                                                                   |
++-----------------------------------------------------------------------------------------+
+
+VPN Services
+Not configured: no matching objects were returned.
+
+VPN Endpoints
+Not collected: no available parent objects were discovered.
+
+VPN Sessions
+Not collected: no available parent objects were discovered.
+
++-----------------------------------------------------------------------------------------+
+| 18. COLLECTION SUMMARY                                                                  |
++-----------------------------------------------------------------------------------------+
+OBJECT-TYPE                    COLLECTED
+Connectivity Profiles          2
+Edge Clusters                  1
+Edge Configuration             1
+Edge Node State                2
+Edge Nodes                     2
+Enforcement Points             1
+External Connections           1
+Groups                         4
+IP Allocations                 6
+IP Blocks                      6
+Manager                        1
+NAT Rules                      3
+NAT Sections                   8
+Organizations                  1
+Projects                       1
+Referenced Profiles            8
+Segments                       1
+Service Profiles               1
+Sites                          1
+Subnet Addresses               2
+Subnet ip-pools                2
+Subnet ports                   4
+Subnets                        2
+TGW Centralized Configuration  1
+Tier-0 BGP                     1
+Tier-0 BGP Neighbors           1
+Tier-0 BGP Status              2
+Tier-0 Gateways                1
+Tier-0 Interfaces              2
+Tier-0 Locale Services         1
+Transit Gateways               2
+Transit Gateways Attachments   1
+Transit Gateways State         2
+Transport Zones                4
+VPCs                           2
+VPCs Attachments               2
+VPCs State                     2
+vpc-lb-pools                   6
+vpc-lb-virtual-servers         6
+vpc-lbs                        2
+Additional profiles, subnet settings, and full collected fields are in the JSON inventory.
+
++-----------------------------------------------------------------------------------------+
+| 19. MISSING NETWORK OBJECTS                                                             |
++-----------------------------------------------------------------------------------------+
+OBJECT-TYPE                            EMPTY-SCOPES
+External Connections                   2
+Gateway Policies                       2
+NAT Rules                              5
+Security Policies                      2
+Static Routes                          4
+Subnet bridge-connections              2
+Subnet dhcp-static-binding-configs     2
+Subnet subnet-connection-binding-maps  2
+TGW Centralized Configuration          1
+TGW Connectivity Policies              2
+Tier-0 Routes                          1
+Transit Gateways Attachments           1
+VNA Clusters                           1
+VPN Services                           2
+vpc-lb-app-profiles                    2
+vpc-lb-client-ssl-profiles             2
+vpc-lb-monitor-profiles                2
+vpc-lb-persistence-profiles            2
+vpc-lb-pools                           1
+vpc-lb-server-ssl-profiles             2
+vpc-lb-virtual-servers                 1
+These counts describe successful empty API lists, not failed reads.
+The JSON inventory identifies every empty scope; absence alone is not a deployment failure.
+
++-----------------------------------------------------------------------------------------+
+| 20. REALIZATION AND HEALTH ISSUES                                                       |
++-----------------------------------------------------------------------------------------+
+No failure or degraded state was found in the collected health fields.
+
++-----------------------------------------------------------------------------------------+
+| REPORT STATUS                                                                           |
++-----------------------------------------------------------------------------------------+
+Completed.
+
+Network inventory: /Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/24-supervisor-nsx-vpc-networking-documentation/output-2026-11-25/01-nsx-network-inventory-2026-11-25-21-19-10.json

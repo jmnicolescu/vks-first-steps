@@ -1,0 +1,5 @@
+{
+  "method": "DELETE",
+  "path": "/orgs/default/projects/default/vpc-connectivity-profiles/66773936-D597-47D4-BB17-E4A398D7B367",
+  "url": "https://mgmt-nsx.platformlab.vcf/policy/api/v1/orgs/default/projects/default/vpc-connectivity-profiles/66773936-D597-47D4-BB17-E4A398D7B367"
+}

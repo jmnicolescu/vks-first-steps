@@ -1,0 +1,36 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: prometheus-https
+  namespace: tanzu-system-monitoring
+spec:
+  parentRefs:
+    - name: prometheus-gateway
+      namespace: istio-gateway
+      sectionName: https
+  hostnames:
+    - dev-prometheus.platformlab.vcf
+  rules:
+    - backendRefs:
+        - name: prometheus-server
+          port: 80
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: prometheus-http-redirect
+  namespace: tanzu-system-monitoring
+spec:
+  parentRefs:
+    - name: prometheus-gateway
+      namespace: istio-gateway
+      sectionName: http
+  hostnames:
+    - dev-prometheus.platformlab.vcf
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            port: 443
+            statusCode: 301

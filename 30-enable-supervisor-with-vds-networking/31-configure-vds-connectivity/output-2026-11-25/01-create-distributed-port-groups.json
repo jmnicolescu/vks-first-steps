@@ -1,0 +1,764 @@
+[
+  {
+    "name": "vlan195-vks-management",
+    "vlan_id": 195,
+    "observed": [
+      {
+        "_typeName": "DVPortgroupConfigInfo",
+        "key": "dvportgroup-382",
+        "name": "vlan195-vks-management",
+        "numPorts": 8,
+        "distributedVirtualSwitch": {
+          "_typeName": "ManagedObjectReference",
+          "value": "dvs-20",
+          "type": "VmwareDistributedVirtualSwitch"
+        },
+        "defaultPortConfig": {
+          "_typeName": "VMwareDVSPortSetting",
+          "blocked": {
+            "_typeName": "BoolPolicy",
+            "inherited": true,
+            "value": false
+          },
+          "vmDirectPathGen2Allowed": {
+            "_typeName": "BoolPolicy",
+            "inherited": true,
+            "value": false
+          },
+          "inShapingPolicy": {
+            "_typeName": "DVSTrafficShapingPolicy",
+            "inherited": true,
+            "enabled": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            },
+            "averageBandwidth": {
+              "_typeName": "LongPolicy",
+              "inherited": true,
+              "value": 100000000
+            },
+            "peakBandwidth": {
+              "_typeName": "LongPolicy",
+              "inherited": true,
+              "value": 100000000
+            },
+            "burstSize": {
+              "_typeName": "LongPolicy",
+              "inherited": true,
+              "value": 104857600
+            }
+          },
+          "outShapingPolicy": {
+            "_typeName": "DVSTrafficShapingPolicy",
+            "inherited": true,
+            "enabled": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            },
+            "averageBandwidth": {
+              "_typeName": "LongPolicy",
+              "inherited": true,
+              "value": 100000000
+            },
+            "peakBandwidth": {
+              "_typeName": "LongPolicy",
+              "inherited": true,
+              "value": 100000000
+            },
+            "burstSize": {
+              "_typeName": "LongPolicy",
+              "inherited": true,
+              "value": 104857600
+            }
+          },
+          "vendorSpecificConfig": {
+            "_typeName": "DVSVendorSpecificConfig",
+            "inherited": true
+          },
+          "networkResourcePoolKey": {
+            "_typeName": "StringPolicy",
+            "inherited": true,
+            "value": "-1"
+          },
+          "filterPolicy": {
+            "_typeName": "DvsFilterPolicy",
+            "inherited": true
+          },
+          "vlan": {
+            "_typeName": "VmwareDistributedVirtualSwitchVlanIdSpec",
+            "inherited": false,
+            "vlanId": 195
+          },
+          "qosTag": {
+            "_typeName": "IntPolicy",
+            "inherited": true,
+            "value": -1
+          },
+          "uplinkTeamingPolicy": {
+            "_typeName": "VmwareUplinkPortTeamingPolicy",
+            "inherited": true,
+            "policy": {
+              "_typeName": "StringPolicy",
+              "inherited": true,
+              "value": "loadbalance_srcid"
+            },
+            "reversePolicy": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": true
+            },
+            "notifySwitches": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": true
+            },
+            "rollingOrder": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            },
+            "failureCriteria": {
+              "_typeName": "DVSFailureCriteria",
+              "inherited": true,
+              "checkSpeed": {
+                "_typeName": "StringPolicy",
+                "inherited": true,
+                "value": "minimum"
+              },
+              "speed": {
+                "_typeName": "IntPolicy",
+                "inherited": true,
+                "value": 10
+              },
+              "checkDuplex": {
+                "_typeName": "BoolPolicy",
+                "inherited": true,
+                "value": false
+              },
+              "fullDuplex": {
+                "_typeName": "BoolPolicy",
+                "inherited": true,
+                "value": false
+              },
+              "checkErrorPercent": {
+                "_typeName": "BoolPolicy",
+                "inherited": true,
+                "value": false
+              },
+              "percentage": {
+                "_typeName": "IntPolicy",
+                "inherited": true,
+                "value": 0
+              },
+              "checkBeacon": {
+                "_typeName": "BoolPolicy",
+                "inherited": true,
+                "value": false
+              }
+            },
+            "uplinkPortOrder": {
+              "_typeName": "VMwareUplinkPortOrderPolicy",
+              "inherited": true,
+              "activeUplinkPort": [
+                "uplink0",
+                "uplink1"
+              ]
+            }
+          },
+          "securityPolicy": {
+            "_typeName": "DVSSecurityPolicy",
+            "inherited": true,
+            "allowPromiscuous": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            },
+            "macChanges": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            },
+            "forgedTransmits": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            }
+          },
+          "ipfixEnabled": {
+            "_typeName": "BoolPolicy",
+            "inherited": true,
+            "value": false
+          },
+          "txUplink": {
+            "_typeName": "BoolPolicy",
+            "inherited": true,
+            "value": false
+          },
+          "lacpPolicy": {
+            "_typeName": "VMwareUplinkLacpPolicy",
+            "inherited": true,
+            "enable": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            },
+            "mode": {
+              "_typeName": "StringPolicy",
+              "inherited": true,
+              "value": "passive"
+            }
+          },
+          "macManagementPolicy": {
+            "_typeName": "DVSMacManagementPolicy",
+            "inherited": true,
+            "allowPromiscuous": false,
+            "macChanges": false,
+            "forgedTransmits": false,
+            "macLearningPolicy": {
+              "_typeName": "DVSMacLearningPolicy",
+              "inherited": true,
+              "enabled": false
+            }
+          },
+          "VNI": {
+            "_typeName": "IntPolicy",
+            "inherited": true,
+            "value": 0
+          }
+        },
+        "type": "earlyBinding",
+        "backingType": "standard",
+        "policy": {
+          "_typeName": "VMwareDVSPortgroupPolicy",
+          "blockOverrideAllowed": true,
+          "shapingOverrideAllowed": false,
+          "vendorConfigOverrideAllowed": false,
+          "livePortMovingAllowed": false,
+          "portConfigResetAtDisconnect": true,
+          "networkResourcePoolOverrideAllowed": false,
+          "trafficFilterOverrideAllowed": false,
+          "vlanOverrideAllowed": false,
+          "uplinkTeamingOverrideAllowed": false,
+          "securityPolicyOverrideAllowed": false,
+          "ipfixOverrideAllowed": false,
+          "macManagementOverrideAllowed": false
+        },
+        "configVersion": "1",
+        "autoExpand": true,
+        "uplink": false,
+        "object_id": "dvportgroup-382"
+      }
+    ],
+    "status": "MATCH"
+  },
+  {
+    "name": "vlan196-vks-workload",
+    "vlan_id": 196,
+    "observed": [
+      {
+        "_typeName": "DVPortgroupConfigInfo",
+        "key": "dvportgroup-383",
+        "name": "vlan196-vks-workload",
+        "numPorts": 8,
+        "distributedVirtualSwitch": {
+          "_typeName": "ManagedObjectReference",
+          "value": "dvs-20",
+          "type": "VmwareDistributedVirtualSwitch"
+        },
+        "defaultPortConfig": {
+          "_typeName": "VMwareDVSPortSetting",
+          "blocked": {
+            "_typeName": "BoolPolicy",
+            "inherited": true,
+            "value": false
+          },
+          "vmDirectPathGen2Allowed": {
+            "_typeName": "BoolPolicy",
+            "inherited": true,
+            "value": false
+          },
+          "inShapingPolicy": {
+            "_typeName": "DVSTrafficShapingPolicy",
+            "inherited": true,
+            "enabled": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            },
+            "averageBandwidth": {
+              "_typeName": "LongPolicy",
+              "inherited": true,
+              "value": 100000000
+            },
+            "peakBandwidth": {
+              "_typeName": "LongPolicy",
+              "inherited": true,
+              "value": 100000000
+            },
+            "burstSize": {
+              "_typeName": "LongPolicy",
+              "inherited": true,
+              "value": 104857600
+            }
+          },
+          "outShapingPolicy": {
+            "_typeName": "DVSTrafficShapingPolicy",
+            "inherited": true,
+            "enabled": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            },
+            "averageBandwidth": {
+              "_typeName": "LongPolicy",
+              "inherited": true,
+              "value": 100000000
+            },
+            "peakBandwidth": {
+              "_typeName": "LongPolicy",
+              "inherited": true,
+              "value": 100000000
+            },
+            "burstSize": {
+              "_typeName": "LongPolicy",
+              "inherited": true,
+              "value": 104857600
+            }
+          },
+          "vendorSpecificConfig": {
+            "_typeName": "DVSVendorSpecificConfig",
+            "inherited": true
+          },
+          "networkResourcePoolKey": {
+            "_typeName": "StringPolicy",
+            "inherited": true,
+            "value": "-1"
+          },
+          "filterPolicy": {
+            "_typeName": "DvsFilterPolicy",
+            "inherited": true
+          },
+          "vlan": {
+            "_typeName": "VmwareDistributedVirtualSwitchVlanIdSpec",
+            "inherited": false,
+            "vlanId": 196
+          },
+          "qosTag": {
+            "_typeName": "IntPolicy",
+            "inherited": true,
+            "value": -1
+          },
+          "uplinkTeamingPolicy": {
+            "_typeName": "VmwareUplinkPortTeamingPolicy",
+            "inherited": true,
+            "policy": {
+              "_typeName": "StringPolicy",
+              "inherited": true,
+              "value": "loadbalance_srcid"
+            },
+            "reversePolicy": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": true
+            },
+            "notifySwitches": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": true
+            },
+            "rollingOrder": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            },
+            "failureCriteria": {
+              "_typeName": "DVSFailureCriteria",
+              "inherited": true,
+              "checkSpeed": {
+                "_typeName": "StringPolicy",
+                "inherited": true,
+                "value": "minimum"
+              },
+              "speed": {
+                "_typeName": "IntPolicy",
+                "inherited": true,
+                "value": 10
+              },
+              "checkDuplex": {
+                "_typeName": "BoolPolicy",
+                "inherited": true,
+                "value": false
+              },
+              "fullDuplex": {
+                "_typeName": "BoolPolicy",
+                "inherited": true,
+                "value": false
+              },
+              "checkErrorPercent": {
+                "_typeName": "BoolPolicy",
+                "inherited": true,
+                "value": false
+              },
+              "percentage": {
+                "_typeName": "IntPolicy",
+                "inherited": true,
+                "value": 0
+              },
+              "checkBeacon": {
+                "_typeName": "BoolPolicy",
+                "inherited": true,
+                "value": false
+              }
+            },
+            "uplinkPortOrder": {
+              "_typeName": "VMwareUplinkPortOrderPolicy",
+              "inherited": true,
+              "activeUplinkPort": [
+                "uplink0",
+                "uplink1"
+              ]
+            }
+          },
+          "securityPolicy": {
+            "_typeName": "DVSSecurityPolicy",
+            "inherited": true,
+            "allowPromiscuous": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            },
+            "macChanges": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            },
+            "forgedTransmits": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            }
+          },
+          "ipfixEnabled": {
+            "_typeName": "BoolPolicy",
+            "inherited": true,
+            "value": false
+          },
+          "txUplink": {
+            "_typeName": "BoolPolicy",
+            "inherited": true,
+            "value": false
+          },
+          "lacpPolicy": {
+            "_typeName": "VMwareUplinkLacpPolicy",
+            "inherited": true,
+            "enable": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            },
+            "mode": {
+              "_typeName": "StringPolicy",
+              "inherited": true,
+              "value": "passive"
+            }
+          },
+          "macManagementPolicy": {
+            "_typeName": "DVSMacManagementPolicy",
+            "inherited": true,
+            "allowPromiscuous": false,
+            "macChanges": false,
+            "forgedTransmits": false,
+            "macLearningPolicy": {
+              "_typeName": "DVSMacLearningPolicy",
+              "inherited": true,
+              "enabled": false
+            }
+          },
+          "VNI": {
+            "_typeName": "IntPolicy",
+            "inherited": true,
+            "value": 0
+          }
+        },
+        "type": "earlyBinding",
+        "backingType": "standard",
+        "policy": {
+          "_typeName": "VMwareDVSPortgroupPolicy",
+          "blockOverrideAllowed": true,
+          "shapingOverrideAllowed": false,
+          "vendorConfigOverrideAllowed": false,
+          "livePortMovingAllowed": false,
+          "portConfigResetAtDisconnect": true,
+          "networkResourcePoolOverrideAllowed": false,
+          "trafficFilterOverrideAllowed": false,
+          "vlanOverrideAllowed": false,
+          "uplinkTeamingOverrideAllowed": false,
+          "securityPolicyOverrideAllowed": false,
+          "ipfixOverrideAllowed": false,
+          "macManagementOverrideAllowed": false
+        },
+        "configVersion": "1",
+        "autoExpand": true,
+        "uplink": false,
+        "object_id": "dvportgroup-383"
+      }
+    ],
+    "status": "MATCH"
+  },
+  {
+    "name": "vlan197-vks-virtualserver",
+    "vlan_id": 197,
+    "observed": [
+      {
+        "_typeName": "DVPortgroupConfigInfo",
+        "key": "dvportgroup-384",
+        "name": "vlan197-vks-virtualserver",
+        "numPorts": 8,
+        "distributedVirtualSwitch": {
+          "_typeName": "ManagedObjectReference",
+          "value": "dvs-20",
+          "type": "VmwareDistributedVirtualSwitch"
+        },
+        "defaultPortConfig": {
+          "_typeName": "VMwareDVSPortSetting",
+          "blocked": {
+            "_typeName": "BoolPolicy",
+            "inherited": true,
+            "value": false
+          },
+          "vmDirectPathGen2Allowed": {
+            "_typeName": "BoolPolicy",
+            "inherited": true,
+            "value": false
+          },
+          "inShapingPolicy": {
+            "_typeName": "DVSTrafficShapingPolicy",
+            "inherited": true,
+            "enabled": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            },
+            "averageBandwidth": {
+              "_typeName": "LongPolicy",
+              "inherited": true,
+              "value": 100000000
+            },
+            "peakBandwidth": {
+              "_typeName": "LongPolicy",
+              "inherited": true,
+              "value": 100000000
+            },
+            "burstSize": {
+              "_typeName": "LongPolicy",
+              "inherited": true,
+              "value": 104857600
+            }
+          },
+          "outShapingPolicy": {
+            "_typeName": "DVSTrafficShapingPolicy",
+            "inherited": true,
+            "enabled": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            },
+            "averageBandwidth": {
+              "_typeName": "LongPolicy",
+              "inherited": true,
+              "value": 100000000
+            },
+            "peakBandwidth": {
+              "_typeName": "LongPolicy",
+              "inherited": true,
+              "value": 100000000
+            },
+            "burstSize": {
+              "_typeName": "LongPolicy",
+              "inherited": true,
+              "value": 104857600
+            }
+          },
+          "vendorSpecificConfig": {
+            "_typeName": "DVSVendorSpecificConfig",
+            "inherited": true
+          },
+          "networkResourcePoolKey": {
+            "_typeName": "StringPolicy",
+            "inherited": true,
+            "value": "-1"
+          },
+          "filterPolicy": {
+            "_typeName": "DvsFilterPolicy",
+            "inherited": true
+          },
+          "vlan": {
+            "_typeName": "VmwareDistributedVirtualSwitchVlanIdSpec",
+            "inherited": false,
+            "vlanId": 197
+          },
+          "qosTag": {
+            "_typeName": "IntPolicy",
+            "inherited": true,
+            "value": -1
+          },
+          "uplinkTeamingPolicy": {
+            "_typeName": "VmwareUplinkPortTeamingPolicy",
+            "inherited": true,
+            "policy": {
+              "_typeName": "StringPolicy",
+              "inherited": true,
+              "value": "loadbalance_srcid"
+            },
+            "reversePolicy": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": true
+            },
+            "notifySwitches": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": true
+            },
+            "rollingOrder": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            },
+            "failureCriteria": {
+              "_typeName": "DVSFailureCriteria",
+              "inherited": true,
+              "checkSpeed": {
+                "_typeName": "StringPolicy",
+                "inherited": true,
+                "value": "minimum"
+              },
+              "speed": {
+                "_typeName": "IntPolicy",
+                "inherited": true,
+                "value": 10
+              },
+              "checkDuplex": {
+                "_typeName": "BoolPolicy",
+                "inherited": true,
+                "value": false
+              },
+              "fullDuplex": {
+                "_typeName": "BoolPolicy",
+                "inherited": true,
+                "value": false
+              },
+              "checkErrorPercent": {
+                "_typeName": "BoolPolicy",
+                "inherited": true,
+                "value": false
+              },
+              "percentage": {
+                "_typeName": "IntPolicy",
+                "inherited": true,
+                "value": 0
+              },
+              "checkBeacon": {
+                "_typeName": "BoolPolicy",
+                "inherited": true,
+                "value": false
+              }
+            },
+            "uplinkPortOrder": {
+              "_typeName": "VMwareUplinkPortOrderPolicy",
+              "inherited": true,
+              "activeUplinkPort": [
+                "uplink0",
+                "uplink1"
+              ]
+            }
+          },
+          "securityPolicy": {
+            "_typeName": "DVSSecurityPolicy",
+            "inherited": true,
+            "allowPromiscuous": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            },
+            "macChanges": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            },
+            "forgedTransmits": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            }
+          },
+          "ipfixEnabled": {
+            "_typeName": "BoolPolicy",
+            "inherited": true,
+            "value": false
+          },
+          "txUplink": {
+            "_typeName": "BoolPolicy",
+            "inherited": true,
+            "value": false
+          },
+          "lacpPolicy": {
+            "_typeName": "VMwareUplinkLacpPolicy",
+            "inherited": true,
+            "enable": {
+              "_typeName": "BoolPolicy",
+              "inherited": true,
+              "value": false
+            },
+            "mode": {
+              "_typeName": "StringPolicy",
+              "inherited": true,
+              "value": "passive"
+            }
+          },
+          "macManagementPolicy": {
+            "_typeName": "DVSMacManagementPolicy",
+            "inherited": true,
+            "allowPromiscuous": false,
+            "macChanges": false,
+            "forgedTransmits": false,
+            "macLearningPolicy": {
+              "_typeName": "DVSMacLearningPolicy",
+              "inherited": true,
+              "enabled": false
+            }
+          },
+          "VNI": {
+            "_typeName": "IntPolicy",
+            "inherited": true,
+            "value": 0
+          }
+        },
+        "type": "earlyBinding",
+        "backingType": "standard",
+        "policy": {
+          "_typeName": "VMwareDVSPortgroupPolicy",
+          "blockOverrideAllowed": true,
+          "shapingOverrideAllowed": false,
+          "vendorConfigOverrideAllowed": false,
+          "livePortMovingAllowed": false,
+          "portConfigResetAtDisconnect": true,
+          "networkResourcePoolOverrideAllowed": false,
+          "trafficFilterOverrideAllowed": false,
+          "vlanOverrideAllowed": false,
+          "uplinkTeamingOverrideAllowed": false,
+          "securityPolicyOverrideAllowed": false,
+          "ipfixOverrideAllowed": false,
+          "macManagementOverrideAllowed": false
+        },
+        "configVersion": "1",
+        "autoExpand": true,
+        "uplink": false,
+        "object_id": "dvportgroup-384"
+      }
+    ],
+    "status": "MATCH"
+  }
+]

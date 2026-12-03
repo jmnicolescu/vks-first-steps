@@ -1,0 +1,124 @@
+SUPERVISOR SERVICES REPORT
+vCenter: mgmt-vcsa.platformlab.vcf
+Generated: 2026-12-01 15:27:29 CET
+
+REGISTERED SUPERVISOR SERVICES
+SERVICE ID	NAME	STATE
+tkg.vsphere.vmware.com	Kubernetes Service	ACTIVATED
+cci-ns.vmware.com	Local Consumption Interface	ACTIVATED
+velero.vsphere.vmware.com	Velero vSphere Operator	ACTIVATED
+
+SERVICE: tkg.vsphere.vmware.com
+{
+  "display_name": "Kubernetes Service",
+  "state": "ACTIVATED",
+  "description": "Cluster management",
+  "has_default_versions_registered": true,
+  "must_be_installed": true
+}
+VERSION	NAME	STATE
+3.7.0-embedded+v1.36	Kubernetes Service	ACTIVATED
+3.8.0+v1.37	Kubernetes Service	ACTIVATED
+
+VERSION: 3.7.0-embedded%2Bv1.36
+{
+  "display_name": "Kubernetes Service",
+  "state": "ACTIVATED",
+  "description": "Cluster management",
+  "content_type": "CARVEL_APPS_YAML",
+  "trust_verified": false,
+  "registered_by_default": true,
+  "definition_available": true,
+  "eula_available": false
+}
+
+VERSION: 3.8.0%2Bv1.37
+{
+  "display_name": "Kubernetes Service",
+  "state": "ACTIVATED",
+  "description": "Cluster management",
+  "content_type": "CARVEL_APPS_YAML",
+  "trust_verified": false,
+  "registered_by_default": false,
+  "definition_available": true,
+  "eula_available": false
+}
+
+SERVICE: velero.vsphere.vmware.com
+{
+  "display_name": "Velero vSphere Operator",
+  "state": "ACTIVATED",
+  "description": "Helps users install Velero and the vSphere plugin on Supervisor clusters",
+  "has_default_versions_registered": true,
+  "must_be_installed": true
+}
+VERSION	NAME	STATE
+1.9.0-embedded+25647146	Velero vSphere Operator	ACTIVATED
+
+VERSION: 1.9.0-embedded%2B25647146
+{
+  "display_name": "Velero vSphere Operator",
+  "state": "ACTIVATED",
+  "description": "Helps users install Velero and the vSphere plugin on Supervisor clusters",
+  "content_type": "CARVEL_APPS_YAML",
+  "trust_verified": false,
+  "registered_by_default": true,
+  "definition_available": true,
+  "eula_available": false
+}
+
+SERVICE: cci-ns.vmware.com
+{
+  "display_name": "Local Consumption Interface",
+  "state": "ACTIVATED",
+  "description": "Provides the Local Consumption Interface for Namespaces within vSphere Client.",
+  "has_default_versions_registered": true,
+  "must_be_installed": true
+}
+VERSION	NAME	STATE
+9.1.2-embedded+fe6ddfd1	Local Consumption Interface	ACTIVATED
+
+VERSION: 9.1.2-embedded%2Bfe6ddfd1
+{
+  "display_name": "Local Consumption Interface",
+  "state": "ACTIVATED",
+  "description": "Provides the Local Consumption Interface for Namespaces within vSphere Client.",
+  "content_type": "CARVEL_APPS_YAML",
+  "trust_verified": false,
+  "registered_by_default": true,
+  "definition_available": true,
+  "eula_available": false
+}
+
+SUPERVISORS
+{
+  "supervisor": "c56b32c0-1519-4140-8770-e622948e5971",
+  "name": "lab-supervisor",
+  "config_status": "RUNNING",
+  "kubernetes_status": "READY",
+  "api_endpoint": null
+}
+
+SUPERVISOR: lab-supervisor (c56b32c0-1519-4140-8770-e622948e5971)
+SERVICE ID	CURRENT VERSION	DESIRED VERSION	STATUS
+velero.vsphere.vmware.com	1.9.0-embedded+25647146	1.9.0-embedded+25647146	CONFIGURED
+cci-ns.vmware.com	9.1.2-embedded+fe6ddfd1	9.1.2-embedded+fe6ddfd1	CONFIGURED
+tkg.vsphere.vmware.com	3.8.0+v1.37	3.8.0+v1.37	CONFIGURED
+
+INSTALLATION: velero.vsphere.vmware.com
+{
+  "display_name": "Velero vSphere Operator",
+  "config_status": "CONFIGURED",
+  "current_version": "1.9.0-embedded+25647146",
+  "desired_version": "1.9.0-embedded+25647146",
+  "service_namespace": "svc-velero-b5rz6",
+  "prefix": null,
+  "configuration_supplied": true,
+  "messages": [
+    {
+      "severity": "WARNING",
+      "type": "COMPATIBILITY",
+      "id": "vcenter.wcp.appplatform.clustersupervisorservice.message"
+    }
+  ]
+}

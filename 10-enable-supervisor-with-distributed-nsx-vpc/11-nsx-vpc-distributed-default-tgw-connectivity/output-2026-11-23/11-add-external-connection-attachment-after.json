@@ -1,0 +1,23 @@
+{
+  "connection_path" : "/infra/distributed-vlan-connections/962495B1-6E7B-4BFE-A083-6DC5F7823925",
+  "urpf_mode" : "STRICT",
+  "resource_type" : "TransitGatewayAttachment",
+  "id" : "64E27815-5214-4A2F-B89D-1E300400D485",
+  "display_name" : "distributed-vlan-connection-208",
+  "path" : "/orgs/default/projects/default/transit-gateways/default/attachments/64E27815-5214-4A2F-B89D-1E300400D485",
+  "relative_path" : "64E27815-5214-4A2F-B89D-1E300400D485",
+  "parent_path" : "/orgs/default/projects/default/transit-gateways/default",
+  "remote_path" : "",
+  "unique_id" : "37fccc62-0586-4cbe-9308-9db461d543fe",
+  "realization_id" : "37fccc62-0586-4cbe-9308-9db461d543fe",
+  "owner_id" : "a146454b-56d7-448f-9ccf-3d623566693b",
+  "marked_for_delete" : false,
+  "overridden" : false,
+  "_system_owned" : false,
+  "_protection" : "NOT_PROTECTED",
+  "_create_time" : 1795468414192,
+  "_create_user" : "admin",
+  "_last_modified_time" : 1795468414192,
+  "_last_modified_user" : "admin",
+  "_revision" : 0
+}

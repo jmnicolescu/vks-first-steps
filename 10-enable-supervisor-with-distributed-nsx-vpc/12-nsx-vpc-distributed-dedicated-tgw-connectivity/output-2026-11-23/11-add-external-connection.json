@@ -1,0 +1,10 @@
+{
+  "display_name": "distributed-vlan-connection-208",
+  "resource_type": "DistributedVlanConnection",
+  "vlan_id": 208,
+  "gateway_addresses": [
+    "192.168.208.1/24"
+  ],
+  "subnet_extension_connection": "DISABLED",
+  "path": "/infra/distributed-vlan-connections/A8775CE5-8096-4441-AA0F-BFE6EE7203DF"
+}

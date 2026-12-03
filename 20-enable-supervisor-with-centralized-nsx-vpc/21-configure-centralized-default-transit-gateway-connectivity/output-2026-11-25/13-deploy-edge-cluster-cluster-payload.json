@@ -1,0 +1,15 @@
+{
+  "resource_type": "PolicyEdgeCluster",
+  "id": "mgmt-nsx-eg-cl01",
+  "display_name": "mgmt-nsx-eg-cl01",
+  "policy_edge_nodes": [
+    {
+      "id": "0",
+      "edge_transport_node_path": "/infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg01"
+    },
+    {
+      "id": "1",
+      "edge_transport_node_path": "/infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg02"
+    }
+  ]
+}

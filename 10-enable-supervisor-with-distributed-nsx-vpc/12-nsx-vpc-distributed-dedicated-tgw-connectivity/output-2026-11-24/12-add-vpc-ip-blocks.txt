@@ -1,0 +1,18 @@
+{
+  "resource_type": "IpAddressBlock",
+  "display_name": "mgmt-vpc-external",
+  "visibility": "EXTERNAL",
+  "cidrs": [
+    "192.168.208.0/24"
+  ]
+}
+{
+  "resource_type": "IpAddressBlock",
+  "display_name": "mgmt-vpc-private-trgw",
+  "visibility": "PRIVATE",
+  "cidrs": [
+    "172.21.0.0/16"
+  ]
+}
+NSX accepted both IP address block requests.
+Saved payload manifest: /Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-nsx-vpc-distributed-dedicated-tgw-connectivity/output-2026-11-24/12-add-vpc-ip-blocks-payloads.json

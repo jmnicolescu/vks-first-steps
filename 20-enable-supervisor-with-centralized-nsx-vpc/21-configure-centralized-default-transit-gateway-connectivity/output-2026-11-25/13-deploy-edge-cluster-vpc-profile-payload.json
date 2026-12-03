@@ -1,0 +1,10 @@
+{
+  "resource_type": "VpcConnectivityProfile",
+  "transit_gateway_path": "/orgs/default/projects/default/transit-gateways/default",
+  "external_ip_blocks": [
+    "/infra/ip-blocks/mgmt-vpc-external"
+  ],
+  "private_tgw_ip_blocks": [
+    "/infra/ip-blocks/mgmt-vpc-private-trgw"
+  ]
+}

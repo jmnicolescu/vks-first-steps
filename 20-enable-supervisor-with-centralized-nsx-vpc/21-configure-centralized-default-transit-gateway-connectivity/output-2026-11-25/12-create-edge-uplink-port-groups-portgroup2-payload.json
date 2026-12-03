@@ -1,0 +1,57 @@
+{
+  "spec": {
+    "_typeName": "DVPortgroupConfigSpec",
+    "name": "platformlab-cl01-vds01-pg-edge-uplink2",
+    "type": "earlyBinding",
+    "numPorts": 8,
+    "autoExpand": true,
+    "defaultPortConfig": {
+      "_typeName": "VMwareDVSPortSetting",
+      "vlan": {
+        "_typeName": "VmwareDistributedVirtualSwitchTrunkVlanSpec",
+        "inherited": false,
+        "vlanId": [
+          {
+            "_typeName": "NumericRange",
+            "start": 204,
+            "end": 204
+          },
+          {
+            "_typeName": "NumericRange",
+            "start": 206,
+            "end": 206
+          }
+        ]
+      },
+      "uplinkTeamingPolicy": {
+        "_typeName": "VmwareUplinkPortTeamingPolicy",
+        "inherited": false,
+        "policy": {
+          "_typeName": "StringPolicy",
+          "inherited": false,
+          "value": "failover_explicit"
+        },
+        "notifySwitches": {
+          "_typeName": "BoolPolicy",
+          "inherited": false,
+          "value": true
+        },
+        "rollingOrder": {
+          "_typeName": "BoolPolicy",
+          "inherited": false,
+          "value": false
+        },
+        "uplinkPortOrder": {
+          "_typeName": "VMwareUplinkPortOrderPolicy",
+          "inherited": false,
+          "activeUplinkPort": [
+            "uplink1"
+          ],
+          "standbyUplinkPort": [
+            "uplink0"
+          ]
+        }
+      }
+    }
+  }
+}

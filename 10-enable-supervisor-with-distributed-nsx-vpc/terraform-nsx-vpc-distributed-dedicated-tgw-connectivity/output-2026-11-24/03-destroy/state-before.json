@@ -1,0 +1,35 @@
+{
+  "version": 4,
+  "terraform_version": "1.16.6",
+  "serial": 34,
+  "lineage": "892a2f60-cd96-3ab5-2302-ed79b8124180",
+  "outputs": {},
+  "resources": [],
+  "check_results": [
+    {
+      "object_kind": "resource",
+      "config_addr": "data.nsxt_policy_project.gateway",
+      "status": "unknown",
+      "objects": null
+    },
+    {
+      "object_kind": "resource",
+      "config_addr": "data.nsxt_policy_edge_high_availability_profile.vna",
+      "status": "unknown",
+      "objects": null
+    },
+    {
+      "object_kind": "resource",
+      "config_addr": "data.nsxt_policy_network_span.gateway",
+      "status": "unknown",
+      "objects": null
+    },
+    {
+      "object_kind": "resource",
+      "config_addr": "data.nsxt_compute_manager.vcenter",
+      "status": "unknown",
+      "objects": null
+    }
+  ]
+}
+

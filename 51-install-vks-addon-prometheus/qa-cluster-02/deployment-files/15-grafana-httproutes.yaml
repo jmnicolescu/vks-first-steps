@@ -1,0 +1,36 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: grafana-https
+  namespace: grafana
+spec:
+  parentRefs:
+    - name: grafana-gateway
+      namespace: istio-gateway
+      sectionName: https
+  hostnames:
+    - qa-grafana.platformlab.vcf
+  rules:
+    - backendRefs:
+        - name: grafana
+          port: 80
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: grafana-http-redirect
+  namespace: grafana
+spec:
+  parentRefs:
+    - name: grafana-gateway
+      namespace: istio-gateway
+      sectionName: http
+  hostnames:
+    - qa-grafana.platformlab.vcf
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            port: 443
+            statusCode: 301

@@ -1,0 +1,6 @@
+Reusing zone: lab-zone-01
+Zone lab-zone-01 is already attached to cluster domain-c9.
+[
+  "domain-c9"
+]
+Zone lab-zone-01 is associated with cluster platformlab-cl01 (domain-c9).

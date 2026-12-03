@@ -1,0 +1,485 @@
+NSX CONFIGURATION REPORT
+
+Started         : 2026-11-25 20:19:23 GMT
+NSX             : mgmt-nsx.platformlab.vcf
+vCenter         : mgmt-vcsa.platformlab.vcf
+NSX version     : 9.1.1.0.25691509
+vCenter version : 9.1.1 (build 25712839)
+
++-----------------------------------------------------------------------------------------+
+| VPC SUMMARY                                                                             |
++-----------------------------------------------------------------------------------------+
+
+VPC 1                        : kube-system_34sif
+Organization / Project       : default / Default
+Configured private CIDRs     : 172.30.0.0/16
+
+VPC 2                        : vmware-system-supervisor-services-vpc_7mmcx
+Organization / Project       : default / Default
+Configured private CIDRs     : 172.30.0.0/16
+
+Sections follow each VPC: networks, gateway services, then upstream transit details.
+
++-----------------------------------------------------------------------------------------+
+| 1.1 VPC OVERVIEW - kube-system_34sif                                                    |
++-----------------------------------------------------------------------------------------+
+VPC name                     : kube-system_34sif
+Organization / Project       : default / Default
+Namespace                    : kube-system
+Configured VPC CIDRs         : 172.30.0.0/16
+VPC subnet CIDRs used        : 172.30.0.0/29
+VPC networks                 : 1
+Realization                  : SUCCESS
+
++-----------------------------------------------------------------------------------------+
+| 1.2 VPC NETWORKS AND SUBNET SERVICES - kube-system_34sif                                |
++-----------------------------------------------------------------------------------------+
+VPC service profile          : Default VPC Service Profile
+Distributed DHCP             : true
+DHCP lease (seconds)         : 86400
+Service subnet ranges        : 100.64.32.0/24
+
++-----------------------------------------------------------------------------------------+
+| 1.3 VPC WORKLOAD NETWORKS - kube-system_34sif                                           |
++-----------------------------------------------------------------------------------------+
+
+Subnet                       : vm-default-f0ac295e_34sif
+Access mode                  : Private
+Configured networks          : 172.30.0.0/29
+Connectivity                 : CONNECTED
+DHCP mode                    : DHCP_DEACTIVATED
+Static IP allocation         : true
+Realization                  : SUCCESS
+Realized network             : 172.30.0.0/29
+Gateway                      : 172.30.0.1/29
+Connected ports              : 3
+vm-360  admin=UP
+vm-361  admin=UP
+vm-362  admin=UP
+
++-----------------------------------------------------------------------------------------+
+| 1.4 SERVICE SUBNET - kube-system_34sif                                                  |
++-----------------------------------------------------------------------------------------+
+Subnets                      : None returned
+
++-----------------------------------------------------------------------------------------+
+| 1.5 PRIVATE GATEWAY SUBNETS (PRIVATE_TGW) - kube-system_34sif                           |
++-----------------------------------------------------------------------------------------+
+Subnets                      : None returned
+
++-----------------------------------------------------------------------------------------+
+| 1.6 VPC GATEWAY - kube-system_34sif                                                     |
++-----------------------------------------------------------------------------------------+
+VPC gateway                  : kube-system_34sif
+Gateway scope                : Logical gateway belonging to this VPC
+Network stack                : FULL_STACK_VPC
+VPC realization              : SUCCESS
+Attachment                   : default
+Connectivity profile         : mgmt-vpc-centralized
+Transit gateway              : Centralized TGW
+Profile service gateway      : Enabled
+Profile default SNAT         : true
+Service appliance clusters   : mgmt-nsx-eg-cl01
+1  STANDBY
+0  ACTIVE
+Address block                : mgmt-vpc-external
+Visibility / CIDRs           : EXTERNAL / 10.55.16.0/20
+Address block                : mgmt-vpc-private-trgw
+Visibility / CIDRs           : PRIVATE / 172.21.0.0/16
+
++-----------------------------------------------------------------------------------------+
+| 1.7 SERVICES FOR VPC GATEWAY - kube-system_34sif                                        |
++-----------------------------------------------------------------------------------------+
+Gateway                      : kube-system_34sif
+NAT rules                    : 1
+Load balancers               : 1
+Virtual servers              : 6
+Backend pools                : 6
+Gateway firewall rules       : 0
+Static routes                : 0
+
++-----------------------------------------------------------------------------------------+
+| 1.8 GATEWAY NAT RULES - kube-system_34sif                                               |
++-----------------------------------------------------------------------------------------+
+
+Rule                         : default-kube-system_34sif-172_30_0_0_16
+NAT section                  : DEFAULT
+Action                       : SNAT
+Enabled                      : true
+Priority / sequence          : 512
+Source                       : 172.30.0.0/16
+Destination                  : Any
+Service match                : Any
+Translated address           : 10.55.16.0
+Translated ports             : Not returned
+Firewall match               : MATCH_INTERNAL_ADDRESS
+
++-----------------------------------------------------------------------------------------+
+| 1.9 GATEWAY LOAD BALANCERS - kube-system_34sif                                          |
++-----------------------------------------------------------------------------------------+
+Load balancer services       : 1
+
+Load balancer                : default
+Size                         : SMALL
+Enabled                      : true
+Connectivity path            : /orgs/default/projects/default/vpcs/kube-system_34sif
+Virtual servers              : 6
+
+Virtual server               : docker-registry_5000_TCP
+Load balancer                : default
+VIP address                  : 10.55.16.2
+Listener ports               : 5000
+Enabled                      : true
+Backend pool                 : docker-registry_5000
+
+Virtual server               : kube-apiserver-lb-svc_443_TCP
+Load balancer                : default
+VIP address                  : 10.55.16.4
+Listener ports               : 443
+Enabled                      : true
+Backend pool                 : kube-apiserver-lb-svc_443
+
+Virtual server               : kube-apiserver-lb-svc_6443_TCP
+Load balancer                : default
+VIP address                  : 10.55.16.4
+Listener ports               : 6443
+Enabled                      : true
+Backend pool                 : kube-apiserver-lb-svc_6443
+
+Virtual server               : kube-dns-lb_53_TCP
+Load balancer                : default
+VIP address                  : 10.55.16.3
+Listener ports               : 53
+Enabled                      : true
+Backend pool                 : kube-dns-lb_53
+
+Virtual server               : kube-dns-lb_53_UDP
+Load balancer                : default
+VIP address                  : 10.55.16.3
+Listener ports               : 53
+Enabled                      : true
+Backend pool                 : kube-dns-lb_53
+
+Virtual server               : mgmt-image-proxy_443_TCP
+Load balancer                : default
+VIP address                  : 10.55.16.5
+Listener ports               : 443
+Enabled                      : true
+Backend pool                 : mgmt-image-proxy_443
+Backend pools                : 6
+
+Pool                         : docker-registry_5000
+Algorithm                    : ROUND_ROBIN
+Member group                 : Not returned
+Static members               : 3
+Backend                      : 172.30.0.2:5000 / ENABLED
+Backend                      : 172.30.0.3:5000 / ENABLED
+Backend                      : 172.30.0.4:5000 / ENABLED
+
+Pool                         : kube-apiserver-lb-svc_443
+Algorithm                    : ROUND_ROBIN
+Member group                 : Not returned
+Static members               : 3
+Backend                      : 172.30.0.2:443 / ENABLED
+Backend                      : 172.30.0.3:443 / ENABLED
+Backend                      : 172.30.0.4:443 / ENABLED
+
+Pool                         : kube-apiserver-lb-svc_6443
+Algorithm                    : ROUND_ROBIN
+Member group                 : Not returned
+Static members               : 3
+Backend                      : 172.30.0.2:6443 / ENABLED
+Backend                      : 172.30.0.3:6443 / ENABLED
+Backend                      : 172.30.0.4:6443 / ENABLED
+
+Pool                         : kube-dns-lb_53
+Algorithm                    : ROUND_ROBIN
+Member group                 : Not returned
+Static members               : 3
+Backend                      : 172.30.0.2:53 / ENABLED
+Backend                      : 172.30.0.3:53 / ENABLED
+Backend                      : 172.30.0.4:53 / ENABLED
+
+Pool                         : kube-dns-lb_53
+Algorithm                    : ROUND_ROBIN
+Member group                 : Not returned
+Static members               : 3
+Backend                      : 172.30.0.2:53 / ENABLED
+Backend                      : 172.30.0.3:53 / ENABLED
+Backend                      : 172.30.0.4:53 / ENABLED
+
+Pool                         : mgmt-image-proxy_443
+Algorithm                    : ROUND_ROBIN
+Member group                 : Not returned
+Static members               : 3
+Backend                      : 172.30.0.2:5000 / ENABLED
+Backend                      : 172.30.0.3:5000 / ENABLED
+Backend                      : 172.30.0.4:5000 / ENABLED
+
+Configured objects and member settings do not establish runtime service health.
+
++-----------------------------------------------------------------------------------------+
+| 1.10 VPC STATIC ROUTES - kube-system_34sif                                              |
++-----------------------------------------------------------------------------------------+
+Not configured: no matching objects were returned.
+Advice: No explicit static routes were returned for this VPC.
+
++-----------------------------------------------------------------------------------------+
+| 1.11 GATEWAY FIREWALL - kube-system_34sif                                               |
++-----------------------------------------------------------------------------------------+
+Not configured: no matching objects were returned.
+Advice: Check gateway policy requirements; an empty rule list does not establish effective access.
+Gateway firewall rules       : 0
+
++-----------------------------------------------------------------------------------------+
+| 1.12 DISTRIBUTED SECURITY - kube-system_34sif                                           |
++-----------------------------------------------------------------------------------------+
+Distributed firewall rules   : 0
+Not configured: no matching objects were returned.
+Advice: Check distributed policy requirements and inherited rules.
+
++-----------------------------------------------------------------------------------------+
+| 1.13 TRANSIT GATEWAY: CENTRALIZED TGW - kube-system_34sif                               |
++-----------------------------------------------------------------------------------------+
+TGW realization              : SUCCESS
+TGW network stack            : FULL_STACK_VPC
+Default TGW                  : false
+Transit networks             : 100.64.0.0/21
+External IP signaling        : NONE
+Span type                    : ClusterBasedSpan
+Centralized HA=ACTIVE_STANDBY  clusters=mgmt-nsx-eg-cl01
+Connectivity policies        : 0
+Span name                    : Default Span
+
++-----------------------------------------------------------------------------------------+
+| 1.14 TRANSIT GATEWAY ROUTING - kube-system_34sif                                        |
++-----------------------------------------------------------------------------------------+
+Configured TGW static routes : 0
+TGW DR routing table         : 18 unique entries
+0.0.0.0/0 -> 169.254.0.2  type=NSX_CONNECTED  distance=250
+10.55.16.0/32 -> 100.64.0.1  type=T1_NAT  distance=3
+10.55.16.1/32 -> 100.64.0.3  type=T1_NAT  distance=3
+10.55.16.2/32 -> 100.64.0.1  type=T1_LB_VIP  distance=3
+10.55.16.3/32 -> 100.64.0.1  type=T1_LB_VIP  distance=3
+10.55.16.4/32 -> 100.64.0.1  type=T1_LB_VIP  distance=3
+10.55.16.5/32 -> 100.64.0.1  type=T1_LB_VIP  distance=3
+100.64.0.0/31 -> directly connected  type=CONNECTED  distance=0
+100.64.0.2/31 -> directly connected  type=CONNECTED  distance=0
+169.254.0.0/24 -> directly connected  type=CONNECTED  distance=0
+169.254.64.0/23 -> 169.254.0.2  type=NSX_CONNECTED  distance=0
+169.254.64.1/32 -> 169.254.0.2  type=NSX_CONNECTED  distance=0
+169.254.64.2/32 -> 169.254.0.2  type=NSX_CONNECTED  distance=0
+172.21.0.0/28 -> 100.64.0.3  type=T1_DOWNLINK  distance=3
+::/0 -> fe80::50:56ff:fe56:5300  type=NSX_CONNECTED  distance=250
+fc8b:4e77:15d:8800::/64 -> directly connected  type=CONNECTED  distance=0
+fc8b:4e77:15d:9000::/64 -> directly connected  type=CONNECTED  distance=0
+fe80::/64 -> directly connected  type=CONNECTED  distance=0
+TGW DR forwarding table      : Matches routing table above
+TGW NAT rules                : 1
+SNAT  172.21.0.0/28 -> 10.55.16.1  enabled=true
+
++-----------------------------------------------------------------------------------------+
+| 1.15 TRANSIT GATEWAY EXTERNAL CONNECTIVITY - kube-system_34sif                          |
++-----------------------------------------------------------------------------------------+
+External attachments         : 1
+External attachment          : T0-MGMT
+External connection          : T0-MGMT
+Reverse-path filtering       : STRICT
+Route advertisements         : PUBLIC
+Connection type              : GatewayConnection
+Upstream Tier-0              : /infra/tier-0s/T0-MGMT
+advertise outbound networks / allow external blocks / 0: /infra/ip-blocks/mgmt-vpc-external
+
++-----------------------------------------------------------------------------------------+
+| 2.1 VPC OVERVIEW - vmware-system-supervisor-services-vpc_7mmcx                          |
++-----------------------------------------------------------------------------------------+
+VPC name                     : vmware-system-supervisor-services-vpc_7mmcx
+Organization / Project       : default / Default
+Namespace                    : vmware-system-supervisor-services-vpc
+Configured VPC CIDRs         : 172.30.0.0/16
+VPC subnet CIDRs used        : 172.21.0.0/28
+VPC networks                 : 1
+Realization                  : SUCCESS
+
++-----------------------------------------------------------------------------------------+
+| 2.2 VPC NETWORKS AND SUBNET SERVICES - vmware-system-supervisor-services-vpc_7mmcx      |
++-----------------------------------------------------------------------------------------+
+VPC service profile          : Default VPC Service Profile
+Distributed DHCP             : true
+DHCP lease (seconds)         : 86400
+Service subnet ranges        : 100.64.32.0/24
+
++-----------------------------------------------------------------------------------------+
+| 2.3 VPC WORKLOAD NETWORKS - vmware-system-supervisor-services-vpc_7mmcx                 |
++-----------------------------------------------------------------------------------------+
+Subnets                      : None returned
+
++-----------------------------------------------------------------------------------------+
+| 2.4 SERVICE SUBNET - vmware-system-supervisor-services-vpc_7mmcx                        |
++-----------------------------------------------------------------------------------------+
+Subnets                      : None returned
+
++-----------------------------------------------------------------------------------------+
+| 2.5 PRIVATE GATEWAY SUBNETS (PRIVATE_TGW) - vmware-system-supervisor-services-vpc_7mmcx |
++-----------------------------------------------------------------------------------------+
+
+Subnet                       : pod-default-22bfab77_cus4f
+Access mode                  : Private_TGW
+Configured networks          : 172.21.0.0/28
+Connectivity                 : CONNECTED
+DHCP mode                    : DHCP_DEACTIVATED
+Static IP allocation         : true
+Realization                  : SUCCESS
+Realized network             : 172.21.0.0/28
+Gateway                      : 172.21.0.1/28
+Connected ports              : 1
+cci-ns-controller-manager-768b5c5b6c-rlpsz  admin=UP
+
++-----------------------------------------------------------------------------------------+
+| 2.6 VPC GATEWAY - vmware-system-supervisor-services-vpc_7mmcx                           |
++-----------------------------------------------------------------------------------------+
+VPC gateway                  : vmware-system-supervisor-services-vpc_7mmcx
+Gateway scope                : Logical gateway belonging to this VPC
+Network stack                : FULL_STACK_VPC
+VPC realization              : SUCCESS
+Attachment                   : default
+Connectivity profile         : mgmt-vpc-centralized
+Transit gateway              : Centralized TGW
+Profile service gateway      : Enabled
+Profile default SNAT         : true
+Service appliance clusters   : mgmt-nsx-eg-cl01
+1  STANDBY
+0  ACTIVE
+Address block                : mgmt-vpc-external
+Visibility / CIDRs           : EXTERNAL / 10.55.16.0/20
+Address block                : mgmt-vpc-private-trgw
+Visibility / CIDRs           : PRIVATE / 172.21.0.0/16
+
++-----------------------------------------------------------------------------------------+
+| 2.7 SERVICES FOR VPC GATEWAY - vmware-system-supervisor-services-vpc_7mmcx              |
++-----------------------------------------------------------------------------------------+
+Gateway                      : vmware-system-supervisor-services-vpc_7mmcx
+NAT rules                    : 1
+Load balancers               : 1
+Virtual servers              : 0
+Backend pools                : 0
+Gateway firewall rules       : 0
+Static routes                : 0
+
++-----------------------------------------------------------------------------------------+
+| 2.8 GATEWAY NAT RULES - vmware-system-supervisor-services-vpc_7mmcx                     |
++-----------------------------------------------------------------------------------------+
+
+Rule                         : default-vmware-system-supervisor-services-vpc_7mmcx-172_30_0
+                               _0_16
+NAT section                  : DEFAULT
+Action                       : SNAT
+Enabled                      : true
+Priority / sequence          : 512
+Source                       : 172.30.0.0/16
+Destination                  : Any
+Service match                : Any
+Translated address           : 10.55.16.1
+Translated ports             : Not returned
+Firewall match               : MATCH_INTERNAL_ADDRESS
+
++-----------------------------------------------------------------------------------------+
+| 2.9 GATEWAY LOAD BALANCERS - vmware-system-supervisor-services-vpc_7mmcx                |
++-----------------------------------------------------------------------------------------+
+Load balancer services       : 1
+
+Load balancer                : default
+Size                         : SMALL
+Enabled                      : true
+Connectivity path            : /orgs/default/projects/default/vpcs/vmware-system-supervisor
+                               -services-vpc_7mmcx
+Virtual servers              : 0
+Backend pools                : 0
+
+Configured objects and member settings do not establish runtime service health.
+
++-----------------------------------------------------------------------------------------+
+| 2.10 VPC STATIC ROUTES - vmware-system-supervisor-services-vpc_7mmcx                    |
++-----------------------------------------------------------------------------------------+
+Not configured: no matching objects were returned.
+Advice: No explicit static routes were returned for this VPC.
+
++-----------------------------------------------------------------------------------------+
+| 2.11 GATEWAY FIREWALL - vmware-system-supervisor-services-vpc_7mmcx                     |
++-----------------------------------------------------------------------------------------+
+Not configured: no matching objects were returned.
+Advice: Check gateway policy requirements; an empty rule list does not establish effective access.
+Gateway firewall rules       : 0
+
++-----------------------------------------------------------------------------------------+
+| 2.12 DISTRIBUTED SECURITY - vmware-system-supervisor-services-vpc_7mmcx                 |
++-----------------------------------------------------------------------------------------+
+Distributed firewall rules   : 0
+Not configured: no matching objects were returned.
+Advice: Check distributed policy requirements and inherited rules.
+
++-----------------------------------------------------------------------------------------+
+| 2.13 TRANSIT GATEWAY: CENTRALIZED TGW - vmware-system-supervisor-services-vpc_7mmcx     |
++-----------------------------------------------------------------------------------------+
+TGW realization              : SUCCESS
+TGW network stack            : FULL_STACK_VPC
+Default TGW                  : false
+Transit networks             : 100.64.0.0/21
+External IP signaling        : NONE
+Span type                    : ClusterBasedSpan
+Centralized HA=ACTIVE_STANDBY  clusters=mgmt-nsx-eg-cl01
+Connectivity policies        : 0
+Span name                    : Default Span
+
++-----------------------------------------------------------------------------------------+
+| 2.14 TRANSIT GATEWAY ROUTING - vmware-system-supervisor-services-vpc_7mmcx              |
++-----------------------------------------------------------------------------------------+
+Configured TGW static routes : 0
+TGW DR routing table         : 18 unique entries
+0.0.0.0/0 -> 169.254.0.2  type=NSX_CONNECTED  distance=250
+10.55.16.0/32 -> 100.64.0.1  type=T1_NAT  distance=3
+10.55.16.1/32 -> 100.64.0.3  type=T1_NAT  distance=3
+10.55.16.2/32 -> 100.64.0.1  type=T1_LB_VIP  distance=3
+10.55.16.3/32 -> 100.64.0.1  type=T1_LB_VIP  distance=3
+10.55.16.4/32 -> 100.64.0.1  type=T1_LB_VIP  distance=3
+10.55.16.5/32 -> 100.64.0.1  type=T1_LB_VIP  distance=3
+100.64.0.0/31 -> directly connected  type=CONNECTED  distance=0
+100.64.0.2/31 -> directly connected  type=CONNECTED  distance=0
+169.254.0.0/24 -> directly connected  type=CONNECTED  distance=0
+169.254.64.0/23 -> 169.254.0.2  type=NSX_CONNECTED  distance=0
+169.254.64.1/32 -> 169.254.0.2  type=NSX_CONNECTED  distance=0
+169.254.64.2/32 -> 169.254.0.2  type=NSX_CONNECTED  distance=0
+172.21.0.0/28 -> 100.64.0.3  type=T1_DOWNLINK  distance=3
+::/0 -> fe80::50:56ff:fe56:5300  type=NSX_CONNECTED  distance=250
+fc8b:4e77:15d:8800::/64 -> directly connected  type=CONNECTED  distance=0
+fc8b:4e77:15d:9000::/64 -> directly connected  type=CONNECTED  distance=0
+fe80::/64 -> directly connected  type=CONNECTED  distance=0
+TGW DR forwarding table      : Matches routing table above
+TGW NAT rules                : 1
+SNAT  172.21.0.0/28 -> 10.55.16.1  enabled=true
+
++-----------------------------------------------------------------------------------------+
+| 2.15 TRANSIT GATEWAY EXTERNAL CONNECTIVITY -                                            |
+| vmware-system-supervisor-services-vpc_7mmcx                                             |
++-----------------------------------------------------------------------------------------+
+External attachments         : 1
+External attachment          : T0-MGMT
+External connection          : T0-MGMT
+Reverse-path filtering       : STRICT
+Route advertisements         : PUBLIC
+Connection type              : GatewayConnection
+Upstream Tier-0              : /infra/tier-0s/T0-MGMT
+advertise outbound networks / allow external blocks / 0: /infra/ip-blocks/mgmt-vpc-external
+
++-----------------------------------------------------------------------------------------+
+| COLLECTION SUMMARY                                                                      |
++-----------------------------------------------------------------------------------------+
+VPCs                         : 2
+Service subnets              : 0
+Private gateway subnets      : 1
+Other workload subnets       : 1
+
++-----------------------------------------------------------------------------------------+
+| REPORT STATUS                                                                           |
++-----------------------------------------------------------------------------------------+
+Completed.

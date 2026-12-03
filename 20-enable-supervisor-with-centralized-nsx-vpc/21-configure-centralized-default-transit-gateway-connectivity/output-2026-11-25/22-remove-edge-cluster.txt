@@ -1,0 +1,133 @@
+DELETE /orgs/default/projects/default/transit-gateways/default/attachments/T0-MGMT
+
+200
+DELETE /orgs/default/projects/default/transit-gateways/default/centralized-configs/default
+
+200
+{
+  "resource_type": "TransitGateway",
+  "id": "default",
+  "display_name": "Default Transit Gateway",
+  "_revision": 12,
+  "span": {
+    "span_path": "/infra/network-spans/default--a146454b-56d7-448f-9ccf-3d623566693b",
+    "type": "ClusterBasedSpan"
+  },
+  "transit_subnets": [
+    "100.64.0.0/21"
+  ],
+  "external_ip_signaling_mode": "NONE"
+}
+{
+  "transit_subnets" : [ "100.64.0.0/21" ],
+  "is_default" : true,
+  "span" : {
+    "span_path" : "/infra/network-spans/default--a146454b-56d7-448f-9ccf-3d623566693b",
+    "type" : "ClusterBasedSpan"
+  },
+  "external_ip_signaling_mode" : "NONE",
+  "resource_type" : "TransitGateway",
+  "id" : "default",
+  "display_name" : "Default Transit Gateway",
+  "path" : "/orgs/default/projects/default/transit-gateways/default",
+  "relative_path" : "default",
+  "parent_path" : "/orgs/default/projects/default",
+  "remote_path" : "",
+  "unique_id" : "8daa86a3-6362-427e-89e8-01f0c4bc54c5",
+  "realization_id" : "8daa86a3-6362-427e-89e8-01f0c4bc54c5",
+  "owner_id" : "a146454b-56d7-448f-9ccf-3d623566693b",
+  "marked_for_delete" : false,
+  "overridden" : false,
+  "_system_owned" : false,
+  "_protection" : "NOT_PROTECTED",
+  "_create_time" : 1795127020166,
+  "_create_user" : "system",
+  "_last_modified_time" : 1795614350867,
+  "_last_modified_user" : "admin",
+  "_revision" : 13
+}
+TGW reconciliation HTTP 200
+DELETE /infra/gateway-connections/T0-MGMT
+
+200
+DELETE /infra/tier-0s/T0-MGMT/locale-services/default/bgp/neighbors/upstream-vlan206
+
+200
+DELETE /infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge1-uplink
+
+200
+DELETE /infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge2-uplink
+
+200
+DELETE /infra/tier-0s/T0-MGMT/locale-services/default
+
+200
+DELETE /infra/tier-0s/T0-MGMT
+
+200
+DELETE /infra/segments/mgmt-nsx-eg-uplink-vlan206
+
+200
+DELETE /infra/sites/default/enforcement-points/default/edge-clusters/mgmt-nsx-eg-cl01
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+Waiting for deleted routing resources and the TGW to release their Edge references.
+
+200
+DELETE /infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg01
+
+200
+DELETE /infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg02
+
+200
+DELETE /infra/host-switch-profiles/mgmt-nsx-eg-cl01-uplinks
+
+200
+Lab Edge Policy objects removed. Run 23 after Edge VM teardown completes.

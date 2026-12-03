@@ -1,0 +1,70 @@
+config:
+  extraArgs: []
+  pluginsDir: /headlamp-plugins
+  watchPlugins: false
+  
+
+# Pre-create the namespace to stage the TLS Secret before Headlamp is deployed.
+createNamespace: false
+
+gatewayApi:
+  enabled: true
+  gateway:
+    className: istio
+    create: false
+    name: headlamp-istio-gateway
+
+hostname: dev-headlamp.platformlab.vcf
+
+# Package-managed image; do not override the repository or tag.
+image:
+  pullPolicy: IfNotPresent
+  repository: ""
+  tag: ""
+
+installedAddons: []
+
+namespace: headlamp
+
+nodeSelector:
+  kubernetes.io/os: linux
+
+nsLimitRange:
+  defaultRequests:
+    cpu: 100m
+    memory: 128Mi
+
+# Token login for lab validation. Use an identity provider and least-privilege RBAC in production.
+oidc:
+  enabled: false
+  useCookie: false
+  usePKCE: false
+
+pluginsManager:
+  enabled: false
+
+priorityClassName: ""
+
+replicaCount: 2
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+# Request a ClusterIP Service for the Headlamp Gateway backend.
+service:
+  port: 443
+  targetPort: 443
+  type: ClusterIP
+
+# Use the pre-created enterprise TLS Secret in the headlamp namespace.
+tls:
+  certManager:
+    enabled: false
+  existingSecret: headlamp-gateway-tls
+
+tolerations: []

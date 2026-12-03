@@ -1,0 +1,58 @@
+[
+  {
+    "bfd_probe_interval": 500,
+    "bfd_allowed_hops": 255,
+    "bfd_declare_dead_multiple": 6,
+    "standby_relocation_config": {
+      "standby_relocation_threshold": 30
+    },
+    "vip_max_hold_timer": 210,
+    "resource_type": "PolicyEdgeHighAvailabilityProfile",
+    "id": "019a9fc9-f1ab-76b9-b515-d73348fdf2fe",
+    "display_name": "default-vna-cluster-high-availability-profile",
+    "path": "/infra/sites/default/enforcement-points/default/edge-cluster-high-availability-profiles/019a9fc9-f1ab-76b9-b515-d73348fdf2fe",
+    "relative_path": "019a9fc9-f1ab-76b9-b515-d73348fdf2fe",
+    "parent_path": "/infra/sites/default/enforcement-points/default",
+    "remote_path": "",
+    "unique_id": "019a9fc9-f1ab-76b9-b515-d73348fdf2fe",
+    "realization_id": "019a9fc9-f1ab-76b9-b515-d73348fdf2fe",
+    "owner_id": "a146454b-56d7-448f-9ccf-3d623566693b",
+    "marked_for_delete": false,
+    "overridden": false,
+    "_system_owned": true,
+    "_protection": "NOT_PROTECTED",
+    "_create_time": 1795127024781,
+    "_create_user": "system",
+    "_last_modified_time": 1795127024781,
+    "_last_modified_user": "system",
+    "_revision": 0
+  },
+  {
+    "bfd_probe_interval": 1000,
+    "bfd_allowed_hops": 255,
+    "bfd_declare_dead_multiple": 3,
+    "standby_relocation_config": {
+      "standby_relocation_threshold": 30
+    },
+    "vip_max_hold_timer": 210,
+    "resource_type": "PolicyEdgeHighAvailabilityProfile",
+    "id": "91bcaa06-47a1-11e4-8316-17ffc770799b",
+    "display_name": "nsx-default-edge-high-availability-profile",
+    "path": "/infra/sites/default/enforcement-points/default/edge-cluster-high-availability-profiles/91bcaa06-47a1-11e4-8316-17ffc770799b",
+    "relative_path": "91bcaa06-47a1-11e4-8316-17ffc770799b",
+    "parent_path": "/infra/sites/default/enforcement-points/default",
+    "remote_path": "",
+    "unique_id": "91bcaa06-47a1-11e4-8316-17ffc770799b",
+    "realization_id": "91bcaa06-47a1-11e4-8316-17ffc770799b",
+    "owner_id": "a146454b-56d7-448f-9ccf-3d623566693b",
+    "marked_for_delete": false,
+    "overridden": false,
+    "_system_owned": true,
+    "_protection": "NOT_PROTECTED",
+    "_create_time": 1795127024741,
+    "_create_user": "system",
+    "_last_modified_time": 1795127024741,
+    "_last_modified_user": "system",
+    "_revision": 0
+  }
+]

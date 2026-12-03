@@ -1,0 +1,97 @@
+[
+  {
+    "server": "mgmt-vcsa.platformlab.vcf",
+    "origin_type": "vCenter",
+    "credential": {
+      "credential_type": "UsernamePasswordLoginCredential"
+    },
+    "origin_properties": [
+      {
+        "key": "fullName",
+        "value": "VMware vCenter Server 9.1.1.0.25712839"
+      },
+      {
+        "key": "localeVersion",
+        "value": "INTL"
+      },
+      {
+        "key": "version",
+        "value": "9.1.1"
+      },
+      {
+        "key": "originComputeManagerDescription",
+        "value": ""
+      },
+      {
+        "key": "apiVersion",
+        "value": "9.1.1.0"
+      },
+      {
+        "key": "build",
+        "value": "25712839"
+      },
+      {
+        "key": "vendor",
+        "value": "VMware, Inc."
+      },
+      {
+        "key": "licenseProductName",
+        "value": "VMware VirtualCenter Server"
+      },
+      {
+        "key": "name",
+        "value": "VMware vCenter Server"
+      },
+      {
+        "key": "osType",
+        "value": "linux-x64"
+      },
+      {
+        "key": "instanceUuid",
+        "value": "2bdced91-bdc6-47db-b690-df54c101fd28"
+      },
+      {
+        "key": "originComputeManagerName",
+        "value": "VMware vCenter Server"
+      },
+      {
+        "key": "localeBuild",
+        "value": "000"
+      },
+      {
+        "key": "licenseProductVersion",
+        "value": "9.1"
+      },
+      {
+        "key": "apiType",
+        "value": "VirtualCenter"
+      },
+      {
+        "key": "productLineId",
+        "value": "vpx"
+      }
+    ],
+    "create_service_account": true,
+    "set_as_oidc_provider": true,
+    "access_level_for_oidc": "FULL",
+    "vpc_access_level": "FULL",
+    "reverse_proxy_https_port": 443,
+    "multi_nsx": false,
+    "certificate": {
+      "type": "CA_CERTIFICATE",
+      "issued_by": "CA",
+      "issued_to": "CA",
+      "not_after": 2110225645000
+    },
+    "resource_type": "ComputeManager",
+    "id": "0824d935-5bbb-4f3d-8106-e168513ea707",
+    "display_name": "mgmt-vcsa.platformlab.vcf",
+    "description": "",
+    "_create_time": 1795127282616,
+    "_create_user": "svc-sddc-mgmt-nsx-9871",
+    "_last_modified_time": 1795127282616,
+    "_last_modified_user": "svc-sddc-mgmt-nsx-9871",
+    "_protection": "NOT_PROTECTED",
+    "_revision": 0
+  }
+]

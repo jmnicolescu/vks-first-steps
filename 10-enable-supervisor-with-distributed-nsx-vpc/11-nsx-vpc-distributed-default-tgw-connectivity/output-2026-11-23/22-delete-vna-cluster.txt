@@ -1,0 +1,4 @@
+DELETE /infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/14C7555A-1967-4087-9592-501191B1D1A9/virtual-network-appliances/73EF67F5-FCCC-4B43-A98A-0A2EF811DC42
+DELETE /infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/14C7555A-1967-4087-9592-501191B1D1A9/virtual-network-appliances/0BB57A25-5E55-4315-A65E-9B8750C7C604
+DELETE /infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/14C7555A-1967-4087-9592-501191B1D1A9
+VNA cluster vna-cl01 and its appliance objects are absent from NSX.

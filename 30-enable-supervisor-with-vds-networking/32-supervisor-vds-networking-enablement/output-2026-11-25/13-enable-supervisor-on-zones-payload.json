@@ -1,0 +1,204 @@
+{
+  "zones": [
+    "lab-zone-01"
+  ],
+  "name": "lab-supervisor",
+  "control_plane": {
+    "size_v2": "MEDIUM",
+    "count": 3,
+    "storage_policy": "aa6d5a82-1c88-45da-85d3-3d74b91a5bad",
+    "network": {
+      "backing": {
+        "backing": "NETWORK_SEGMENT",
+        "network_segment": {
+          "networks": [
+            "dvportgroup-382"
+          ]
+        }
+      },
+      "services": {
+        "dns": {
+          "servers": [
+            "192.168.200.7",
+            "192.168.200.8"
+          ],
+          "search_domains": [
+            "platformlab.vcf"
+          ]
+        },
+        "ntp": {
+          "servers": [
+            "192.168.200.7",
+            "192.168.200.8"
+          ]
+        }
+      },
+      "ip_management": {
+        "dhcp_enabled": false,
+        "gateway_address": "192.168.195.1/24",
+        "ip_assignments": [
+          {
+            "assignee": "NODE",
+            "ranges": [
+              {
+                "address": "192.168.195.11",
+                "count": 9
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "workloads": {
+    "network": {
+      "network_type": "VSPHERE",
+      "vsphere": {
+        "dvpg": "dvportgroup-383"
+      },
+      "services": {
+        "dns": {
+          "servers": [
+            "192.168.200.7",
+            "192.168.200.8"
+          ],
+          "search_domains": [
+            "platformlab.vcf"
+          ]
+        },
+        "ntp": {
+          "servers": [
+            "192.168.200.7",
+            "192.168.200.8"
+          ]
+        }
+      },
+      "ip_management": {
+        "dhcp_enabled": false,
+        "gateway_address": "192.168.196.1/24",
+        "ip_assignments": [
+          {
+            "assignee": "NODE",
+            "ranges": [
+              {
+                "address": "192.168.196.11",
+                "count": 189
+              }
+            ]
+          },
+          {
+            "assignee": "SERVICE",
+            "ranges": [
+              {
+                "address": "10.199.0.0",
+                "count": 65536
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "edge": {
+      "id": "flb-lab-supervisor",
+      "provider": "VSPHERE_FOUNDATION",
+      "load_balancer_address_ranges": [
+        {
+          "address": "192.168.197.30",
+          "count": 170
+        }
+      ],
+      "foundation": {
+        "deployment_target": {
+          "zones": [
+            "lab-zone-01"
+          ],
+          "storage_policy": "aa6d5a82-1c88-45da-85d3-3d74b91a5bad",
+          "deployment_size": "MEDIUM",
+          "availability": "ACTIVE_PASSIVE"
+        },
+        "interfaces": [
+          {
+            "personas": [
+              "MANAGEMENT"
+            ],
+            "network": {
+              "network_type": "DVPG",
+              "dvpg_network": {
+                "name": "flb-vlan195-vks-management",
+                "network": "dvportgroup-382",
+                "ipam": "STATIC",
+                "ip_config": {
+                  "gateway": "192.168.195.1/24",
+                  "ip_ranges": [
+                    {
+                      "address": "192.168.195.20",
+                      "count": 10
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "personas": [
+              "FRONTEND"
+            ],
+            "network": {
+              "network_type": "DVPG",
+              "dvpg_network": {
+                "name": "flb-vlan197-vks-virtualserver",
+                "network": "dvportgroup-384",
+                "ipam": "STATIC",
+                "ip_config": {
+                  "gateway": "192.168.197.1/24",
+                  "ip_ranges": [
+                    {
+                      "address": "192.168.197.20",
+                      "count": 10
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "personas": [
+              "WORKLOAD"
+            ],
+            "network": {
+              "network_type": "PRIMARY_WORKLOAD"
+            }
+          }
+        ],
+        "network_services": {
+          "dns": {
+            "servers": [
+              "192.168.200.7",
+              "192.168.200.8"
+            ],
+            "search_domains": [
+              "platformlab.vcf"
+            ]
+          },
+          "ntp": {
+            "servers": [
+              "192.168.200.7",
+              "192.168.200.8"
+            ]
+          }
+        }
+      }
+    },
+    "kube_api_server_options": {
+      "security": {
+        "certificate_dns_names": [
+          "supervisor.platformlab.vcf"
+        ]
+      }
+    },
+    "storage": {
+      "ephemeral_storage_policy": "aa6d5a82-1c88-45da-85d3-3d74b91a5bad",
+      "image_storage_policy": "aa6d5a82-1c88-45da-85d3-3d74b91a5bad"
+    }
+  }
+}

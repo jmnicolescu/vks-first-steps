@@ -1,0 +1,12 @@
+[
+  {
+    "kind": "attachment",
+    "method": "DELETE",
+    "path": "/orgs/default/projects/default/transit-gateways/2B15C87E-D851-468E-A72D-53631392CF33/attachments/D4525F2C-D3DB-4A36-AA10-4E465E88B36B"
+  },
+  {
+    "kind": "gateway",
+    "method": "DELETE",
+    "path": "/orgs/default/projects/default/transit-gateways/2B15C87E-D851-468E-A72D-53631392CF33"
+  }
+]

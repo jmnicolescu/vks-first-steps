@@ -1,0 +1,489 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vmware.com/schemas/wcp-config-schema.json",
+  "title": "Enable WCP workflow model schema",
+  "description": "A schema used for the validation of the export model in the Enable WCP workflow",
+  "type": "object",
+  "properties": {
+    "specVersion": {
+      "type": "string"
+    },
+    "supervisorSpec": {
+      "type": "object",
+      "properties": {
+        "supervisorName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "supervisorName"
+      ]
+    },
+    "envSpec": {
+      "type": "object",
+      "properties": {
+        "vcenterDetails": {
+          "type": "object",
+          "properties": {
+            "vcenterAddress": {
+              "type": "string"
+            },
+            "vcenterDatacenter": {
+              "type": "string"
+            },
+            "vcenterCluster": {
+              "type": "string"
+            },
+            "vSphereZones": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "vcenterAddress"
+          ]
+        }
+      },
+      "required": [
+        "vcenterDetails"
+      ]
+    },
+    "componentSpec": {
+      "type": "object",
+      "properties": {
+        "aviComponents": {
+          "type": "object",
+          "properties": {
+            "aviName": {
+              "type": "string"
+            },
+            "aviUsername": {
+              "type": "string"
+            },
+            "aviController01Ip": {
+              "type": "string"
+            },
+            "aviCertAuthorityChain": {
+              "type": "string"
+            },
+            "aviPasswordBase64": {
+              "type": "string"
+            },
+            "aviCloudName": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "aviName",
+            "aviUsername",
+            "aviController01Ip",
+            "aviCertAuthorityChain",
+            "aviPasswordBase64"
+          ]
+        },
+        "haProxyComponents": {
+          "type": "object",
+          "properties": {
+            "haProxyName": {
+              "type": "string"
+            },
+            "haProxyUsername": {
+              "type": "string"
+            },
+            "haProxyControllerEndpoint": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "haProxyVirtualIpAddressRanges": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "haProxyCertAuthorityChain": {
+              "type": "string"
+            },
+            "haProxyPassword": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "haProxyName",
+            "haProxyUsername",
+            "haProxyControllerEndpoint",
+            "haProxyVirtualIpAddressRanges",
+            "haProxyCertAuthorityChain",
+            "haProxyPassword"
+          ]
+        },
+        "foundationLoadBalancerComponents": {
+          "type": "object",
+          "properties": {
+            "flbName": {
+              "type": "string"
+            },
+            "flbSize": {
+              "type": "string"
+            },
+            "flbAvailability": {
+              "type": "string"
+            },
+            "flbVipRanges": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "flbDnsServers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "flbNtpServers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "flbSyslogEndpoint": {
+              "type": "string"
+            },
+            "flbSyslogCertificateAuthorityPem": {
+              "type": "string"
+            },
+            "flbZoneId": {
+              "type": "string"
+            },
+            "flbManagementNetwork": {
+              "type": "object",
+              "properties": {
+                "flbNetworkIpAssignmentMode": {
+                  "type": "string"
+                },
+                "flbNetworkName": {
+                  "type": "string"
+                },
+                "flbNetworkPortgroupId": {
+                  "type": "string"
+                },
+                "flbNetworkIpAddressRanges": {
+                  "type": "string"
+                },
+                "flbNetworkGateway": {
+                  "type": "string"
+                },
+                "flbNetworkSubnet": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "flbNetworkIpAssignmentMode",
+                "flbNetworkName"
+              ]
+            },
+            "flbVirtualServerNetwork": {
+              "type": "object",
+              "properties": {
+                "flbNetworkIpAssignmentMode": {
+                  "type": "string"
+                },
+                "flbNetworkName": {
+                  "type": "string"
+                },
+                "flbNetworkPortgroupId": {
+                  "type": "string"
+                },
+                "flbNetworkIpAddressRanges": {
+                  "type": "string"
+                },
+                "flbNetworkGateway": {
+                  "type": "string"
+                },
+                "flbNetworkSubnet": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "flbNetworkIpAssignmentMode",
+                "flbNetworkName"
+              ]
+            },
+            "flbTransitNetwork": {
+              "type": "object",
+              "properties": {
+                "flbNetworkIpAssignmentMode": {
+                  "type": "string"
+                },
+                "flbNetworkName": {
+                  "type": "string"
+                },
+                "flbNetworkPortgroupId": {
+                  "type": "string"
+                },
+                "flbNetworkIpAddressRanges": {
+                  "type": "string"
+                },
+                "flbNetworkGateway": {
+                  "type": "string"
+                },
+                "flbNetworkSubnet": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "flbNetworkIpAssignmentMode",
+                "flbNetworkName"
+              ]
+            }
+          },
+          "required": [
+            "flbName",
+            "flbSize",
+            "flbAvailability",
+            "flbVipRanges",
+            "flbManagementNetwork",
+            "flbVirtualServerNetwork"
+          ]
+        },
+        "mgmtNetworkSpec": {
+          "type": "object",
+          "properties": {
+            "mgmtIpAssignmentMode": {
+              "type": "string"
+            },
+            "mgmtFloatingIp": {
+              "type": "string"
+            },
+            "mgmtNetworkName": {
+              "type": "string"
+            },
+            "mgmtZoneNetworks": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "mgmtNetworkGatewayCidr": {
+              "type": "string"
+            },
+            "mgmtNetworkStartingIp": {
+              "type": "string"
+            },
+            "mgmtNetworkDnsServers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "mgmtNetworkSearchDomains": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "mgmtNetworkNtpServers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "mgmtIpAssignmentMode"
+          ]
+        },
+        "storagePolicySpec": {
+          "type": "object",
+          "properties": {
+            "masterStoragePolicy": {
+              "type": "string"
+            },
+            "ephemeralStoragePolicy": {
+              "type": "string"
+            },
+            "imageStoragePolicy": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "masterStoragePolicy",
+            "ephemeralStoragePolicy",
+            "imageStoragePolicy"
+          ]
+        },
+        "primaryWorkloadNetwork": {
+          "type": "object",
+          "properties": {
+            "primaryWorkloadIpAssignmentMode": {
+              "type": "string"
+            },
+            "primaryWorkloadPortgroupName": {
+              "type": "string"
+            },
+            "primaryWorkloadNetworkName": {
+              "type": "string"
+            },
+            "primaryWorkloadNetworkGatewayCidr": {
+              "type": "string"
+            },
+            "primaryWorkloadNetworkStartRange": {
+              "type": "string"
+            },
+            "primaryWorkloadNetworkEndRange": {
+              "type": "string"
+            },
+            "workloadDnsServers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "workloadNtpServers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "workloadServiceCidr": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "primaryWorkloadIpAssignmentMode",
+            "primaryWorkloadPortgroupName",
+            "primaryWorkloadNetworkName",
+            "workloadServiceCidr"
+          ]
+        },
+        "ncpClusterNetworkInfo": {
+          "type": "object",
+          "properties": {
+            "clusterDistributedSwitch": {
+              "type": "string"
+            },
+            "nsxEdgeCluster": {
+              "type": "string"
+            },
+            "nsxTier0Gateway": {
+              "type": "string"
+            },
+            "routedMode": {
+              "type": "boolean"
+            },
+            "namespaceSubnetPrefix": {
+              "type": "string"
+            },
+            "namespaceNetworkCidrs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ingressCidrs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "egressCidrs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "workloadDnsServers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "workloadServiceCidr": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "clusterDistributedSwitch",
+            "nsxEdgeCluster",
+            "nsxTier0Gateway",
+            "routedMode",
+            "namespaceSubnetPrefix",
+            "namespaceNetworkCidrs",
+            "ingressCidrs",
+            "egressCidrs",
+            "workloadServiceCidr"
+          ]
+        },
+        "nsxVpcNetworkInfo": {
+          "type": "object",
+          "properties": {
+            "nsxVpcProject": {
+              "type": "string"
+            },
+            "nsxVpcConnectivityProfile": {
+              "type": "string"
+            },
+            "workloadServiceCidr": {
+              "type": "string"
+            },
+            "nsxVpcPrivateCidrs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "nsxVpcDnsServers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "nsxNtpDnsServers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "nsxVpcProject",
+            "nsxVpcConnectivityProfile",
+            "workloadServiceCidr",
+            "nsxVpcPrivateCidrs",
+            "nsxVpcDnsServers"
+          ]
+        },
+        "controlPlaneSize": {
+          "type": "string"
+        },
+        "defaultServiceContentLibrary": {
+          "type": "string"
+        },
+        "apiServerDnsNames": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cpvmCount": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "mgmtNetworkSpec",
+        "storagePolicySpec",
+        "controlPlaneSize"
+      ]
+    }
+  },
+  "required": [
+    "specVersion",
+    "supervisorSpec",
+    "envSpec",
+    "componentSpec"
+  ]
+}

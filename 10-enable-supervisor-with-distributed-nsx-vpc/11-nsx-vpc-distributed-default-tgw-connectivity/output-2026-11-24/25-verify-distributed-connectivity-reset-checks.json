@@ -1,0 +1,93 @@
+[
+  {
+    "script": "21",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/11-configure-distributed-default-transit-gateway-connectivity/output-2026-11-24/21-delete-vpc-connectivity-profile-before.json",
+    "target_path": "/orgs/default/projects/default/vpc-connectivity-profiles/default",
+    "read_path": "/orgs/default/projects/default/vpc-connectivity-profiles/default",
+    "name": "Default profile reset",
+    "service": "nsx",
+    "mode": "profile",
+    "expected_tgw": "/orgs/default/projects/default/transit-gateways/default"
+  },
+  {
+    "script": "22",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/11-configure-distributed-default-transit-gateway-connectivity/output-2026-11-24/22-delete-vna-cluster-delete-targets.json",
+    "target_path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/DA56E4A7-58C4-4E37-BDED-01B1D0FC6C3E/virtual-network-appliances/C72CC12A-8767-4929-8475-229DDB2F4675",
+    "read_path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/DA56E4A7-58C4-4E37-BDED-01B1D0FC6C3E/virtual-network-appliances/C72CC12A-8767-4929-8475-229DDB2F4675",
+    "name": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/DA56E4A7-58C4-4E37-BDED-01B1D0FC6C3E/virtual-network-appliances/C72CC12A-8767-4929-8475-229DDB2F4675",
+    "service": "nsx",
+    "mode": "absent"
+  },
+  {
+    "script": "22",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/11-configure-distributed-default-transit-gateway-connectivity/output-2026-11-24/22-delete-vna-cluster-delete-targets.json",
+    "target_path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/DA56E4A7-58C4-4E37-BDED-01B1D0FC6C3E/virtual-network-appliances/965B4D69-DA45-4B8C-B7B8-8915141DAEF0",
+    "read_path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/DA56E4A7-58C4-4E37-BDED-01B1D0FC6C3E/virtual-network-appliances/965B4D69-DA45-4B8C-B7B8-8915141DAEF0",
+    "name": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/DA56E4A7-58C4-4E37-BDED-01B1D0FC6C3E/virtual-network-appliances/965B4D69-DA45-4B8C-B7B8-8915141DAEF0",
+    "service": "nsx",
+    "mode": "absent"
+  },
+  {
+    "script": "22",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/11-configure-distributed-default-transit-gateway-connectivity/output-2026-11-24/22-delete-vna-cluster-delete-targets.json",
+    "target_path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/DA56E4A7-58C4-4E37-BDED-01B1D0FC6C3E",
+    "read_path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/DA56E4A7-58C4-4E37-BDED-01B1D0FC6C3E",
+    "name": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/DA56E4A7-58C4-4E37-BDED-01B1D0FC6C3E",
+    "service": "nsx",
+    "mode": "absent"
+  },
+  {
+    "script": "23",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/11-configure-distributed-default-transit-gateway-connectivity/output-2026-11-24/23-delete-vpc-ip-blocks-delete-targets.json",
+    "target_path": "/infra/ip-blocks/mgmt-vpc-external",
+    "read_path": "/infra/ip-blocks/mgmt-vpc-external",
+    "name": "/infra/ip-blocks/mgmt-vpc-external",
+    "service": "nsx",
+    "mode": "absent"
+  },
+  {
+    "script": "23",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/11-configure-distributed-default-transit-gateway-connectivity/output-2026-11-24/23-delete-vpc-ip-blocks-delete-targets.json",
+    "target_path": "/infra/ip-blocks/mgmt-vpc-private-trgw",
+    "read_path": "/infra/ip-blocks/mgmt-vpc-private-trgw",
+    "name": "/infra/ip-blocks/mgmt-vpc-private-trgw",
+    "service": "nsx",
+    "mode": "absent"
+  },
+  {
+    "script": "24",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/11-configure-distributed-default-transit-gateway-connectivity/output-2026-11-24/24-delete-external-connection-delete-targets.json",
+    "target_path": "/orgs/default/projects/default/transit-gateways/default/attachments/5B4EEA32-BCE4-4601-8C55-617F9A0B1704",
+    "read_path": "/orgs/default/projects/default/transit-gateways/default/attachments/5B4EEA32-BCE4-4601-8C55-617F9A0B1704",
+    "name": "/orgs/default/projects/default/transit-gateways/default/attachments/5B4EEA32-BCE4-4601-8C55-617F9A0B1704",
+    "service": "nsx",
+    "mode": "absent"
+  },
+  {
+    "script": "24",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/11-configure-distributed-default-transit-gateway-connectivity/output-2026-11-24/24-delete-external-connection-delete-targets.json",
+    "target_path": "/infra/distributed-vlan-connections/8C4B01D1-EAFE-4674-8E73-7ACA91B341A0",
+    "read_path": "/infra/distributed-vlan-connections/8C4B01D1-EAFE-4674-8E73-7ACA91B341A0",
+    "name": "/infra/distributed-vlan-connections/8C4B01D1-EAFE-4674-8E73-7ACA91B341A0",
+    "service": "nsx",
+    "mode": "absent"
+  },
+  {
+    "script": "22",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/11-configure-distributed-default-transit-gateway-connectivity/output-2026-11-24/22-delete-vna-cluster-nodes-before.json",
+    "target_path": "mgmt-nsx-vna01.platformlab.vcf",
+    "name": "VNA VM mgmt-nsx-vna01",
+    "service": "vcenter",
+    "mode": "vm",
+    "read_path": "/api/vcenter/vm?names=mgmt-nsx-vna01"
+  },
+  {
+    "script": "22",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/11-configure-distributed-default-transit-gateway-connectivity/output-2026-11-24/22-delete-vna-cluster-nodes-before.json",
+    "target_path": "mgmt-nsx-vna02.platformlab.vcf",
+    "name": "VNA VM mgmt-nsx-vna02",
+    "service": "vcenter",
+    "mode": "vm",
+    "read_path": "/api/vcenter/vm?names=mgmt-nsx-vna02"
+  }
+]

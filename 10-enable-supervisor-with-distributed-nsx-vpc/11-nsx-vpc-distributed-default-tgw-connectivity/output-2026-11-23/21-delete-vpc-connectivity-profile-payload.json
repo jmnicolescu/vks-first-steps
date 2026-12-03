@@ -1,0 +1,16 @@
+{
+  "resource_type": "VpcConnectivityProfile",
+  "id": "default",
+  "display_name": "default",
+  "_revision": 19,
+  "transit_gateway_path": "/orgs/default/projects/default/transit-gateways/default",
+  "external_ip_blocks": [],
+  "private_tgw_ip_blocks": [],
+  "service_gateway": {
+    "enable": false,
+    "nat_config": {
+      "enable_default_snat": false
+    },
+    "edge_cluster_paths": []
+  }
+}

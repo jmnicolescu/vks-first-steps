@@ -1,0 +1,23 @@
+{
+  "port_group_ids": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "vlan195-vks-management": "string",
+        "vlan196-vks-workload": "string",
+        "vlan197-vks-virtualserver": "string"
+      }
+    ],
+    "value": {
+      "vlan195-vks-management": "dvportgroup-419",
+      "vlan196-vks-workload": "dvportgroup-421",
+      "vlan197-vks-virtualserver": "dvportgroup-420"
+    }
+  },
+  "vds_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "50 1f 8e 84 b5 bd fe f0-19 31 58 3a 70 41 a6 3f"
+  }
+}

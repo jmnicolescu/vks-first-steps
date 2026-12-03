@@ -1,0 +1,8 @@
+{
+  "resource_type": "TransitGateway",
+  "display_name": "Distributed TGW",
+  "span": {
+    "type": "ClusterBasedSpan",
+    "span_path": "/infra/network-spans/default--a146454b-56d7-448f-9ccf-3d623566693b"
+  }
+}

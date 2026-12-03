@@ -1,0 +1,291 @@
+data.vsphere_datacenter.placement: Reading...
+data.vsphere_datacenter.placement: Read complete after 0s [id=datacenter-3]
+data.vsphere_compute_cluster.placement: Reading...
+data.vsphere_datastore.placement: Reading...
+data.vsphere_network.management: Reading...
+data.vsphere_network.management: Read complete after 0s [id=dvportgroup-25]
+data.vsphere_datastore.placement: Read complete after 0s [id=datastore-16]
+data.vsphere_compute_cluster.placement: Read complete after 0s [id=domain-c9]
+data.nsxt_policy_transport_zone.overlay: Reading...
+data.nsxt_policy_network_span.gateway: Reading...
+data.nsxt_compute_manager.vcenter: Reading...
+data.nsxt_policy_project.gateway: Reading...
+data.nsxt_policy_transport_zone.overlay: Read complete after 0s [id=9525f7a4-3daf-40c1-89db-4b0663354c84]
+data.nsxt_compute_manager.vcenter: Read complete after 0s [id=0824d935-5bbb-4f3d-8106-e168513ea707]
+data.nsxt_policy_edge_high_availability_profile.vna: Reading...
+data.nsxt_policy_project.gateway: Read complete after 0s [id=default]
+data.nsxt_policy_network_span.gateway: Read complete after 0s [id=default--a146454b-56d7-448f-9ccf-3d623566693b]
+data.nsxt_policy_edge_high_availability_profile.vna: Read complete after 0s [id=019a9fc9-f1ab-76b9-b515-d73348fdf2fe]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"] will be read during apply
+  # (config refers to values not yet known)
+ <= data "nsxt_policy_virtual_network_appliance_realization" "node" {
+      + id    = (known after apply)
+      + path  = (known after apply)
+      + state = (known after apply)
+    }
+
+  # data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"] will be read during apply
+  # (config refers to values not yet known)
+ <= data "nsxt_policy_virtual_network_appliance_realization" "node" {
+      + id    = (known after apply)
+      + path  = (known after apply)
+      + state = (known after apply)
+    }
+
+  # nsxt_policy_distributed_vlan_connection.external will be created
+  + resource "nsxt_policy_distributed_vlan_connection" "external" {
+      + display_name                = "distributed-vlan-connection-208"
+      + gateway_addresses           = [
+          + "192.168.208.1/24",
+        ]
+      + id                          = (known after apply)
+      + nsx_id                      = (known after apply)
+      + path                        = (known after apply)
+      + revision                    = (known after apply)
+      + subnet_extension_connection = "DISABLED"
+      + vlan_id                     = 208
+    }
+
+  # nsxt_policy_ip_block.external will be created
+  + resource "nsxt_policy_ip_block" "external" {
+      + cidrs        = [
+          + "192.168.208.0/24",
+        ]
+      + display_name = "mgmt-vpc-external"
+      + id           = (known after apply)
+      + nsx_id       = "mgmt-vpc-external"
+      + path         = (known after apply)
+      + revision     = (known after apply)
+      + visibility   = "EXTERNAL"
+    }
+
+  # nsxt_policy_ip_block.private will be created
+  + resource "nsxt_policy_ip_block" "private" {
+      + cidrs        = [
+          + "172.21.0.0/16",
+        ]
+      + display_name = "mgmt-vpc-private-trgw"
+      + id           = (known after apply)
+      + nsx_id       = "mgmt-vpc-private-trgw"
+      + path         = (known after apply)
+      + revision     = (known after apply)
+      + visibility   = "PRIVATE"
+    }
+
+  # nsxt_policy_transit_gateway.distributed will be created
+  + resource "nsxt_policy_transit_gateway" "distributed" {
+      + display_name    = "Distributed TGW"
+      + id              = (known after apply)
+      + nsx_id          = (known after apply)
+      + path            = (known after apply)
+      + revision        = (known after apply)
+      + transit_subnets = (known after apply)
+
+      + context {
+          + project_id = "default"
+        }
+
+      + span {
+          + cluster_based_span {
+              + span_path = "/infra/network-spans/default--a146454b-56d7-448f-9ccf-3d623566693b"
+            }
+        }
+    }
+
+  # nsxt_policy_transit_gateway_attachment.external will be created
+  + resource "nsxt_policy_transit_gateway_attachment" "external" {
+      + connection_path = (known after apply)
+      + display_name    = "distributed-vlan-connection-208"
+      + id              = (known after apply)
+      + nsx_id          = (known after apply)
+      + parent_path     = (known after apply)
+      + path            = (known after apply)
+      + revision        = (known after apply)
+    }
+
+  # nsxt_policy_virtual_network_appliance_cluster.vna will be created
+  + resource "nsxt_policy_virtual_network_appliance_cluster" "vna" {
+      + appliance_form_factor   = "LARGE"
+      + appliance_type          = (known after apply)
+      + display_name            = "vna-cl01"
+      + enforcement_point       = "default"
+      + id                      = (known after apply)
+      + nsx_id                  = (known after apply)
+      + password_managed_by_vcf = true
+      + path                    = (known after apply)
+      + revision                = (known after apply)
+      + service_type            = "VPC_SERVICES"
+      + site_path               = "/infra/sites/default"
+
+      + advanced_configuration {
+          + core_allocation_profile     = (known after apply)
+          + high_availability_profile   = "/infra/sites/default/enforcement-points/default/edge-cluster-high-availability-profiles/019a9fc9-f1ab-76b9-b515-d73348fdf2fe"
+          + overlay_transport_zone_path = "/infra/sites/default/enforcement-points/default/transport-zones/9525f7a4-3daf-40c1-89db-4b0663354c84"
+        }
+    }
+
+  # restapi_object.distributed_profile will be created
+  + resource "restapi_object" "distributed_profile" {
+      + api_data                  = (known after apply)
+      + api_response              = (known after apply)
+      + create_method             = "PATCH"
+      + create_path               = "/orgs/default/projects/default/vpc-connectivity-profiles/{id}"
+      + create_response           = (known after apply)
+      + data                      = (known after apply)
+      + id                        = (known after apply)
+      + ignore_all_server_changes = false
+      + object_id                 = "distributed-tgw-connectivity-profile"
+      + path                      = "/orgs/default/projects/default/vpc-connectivity-profiles"
+      + update_method             = "PATCH"
+    }
+
+  # restapi_object.node["mgmt-nsx-vna01.platformlab.vcf"] will be created
+  + resource "restapi_object" "node" {
+      + api_data                  = (known after apply)
+      + api_response              = (known after apply)
+      + create_method             = "PATCH"
+      + create_path               = (known after apply)
+      + create_response           = (known after apply)
+      + data                      = (known after apply)
+      + id                        = (known after apply)
+      + ignore_all_server_changes = false
+      + object_id                 = (known after apply)
+      + path                      = (known after apply)
+      + update_method             = "PATCH"
+    }
+
+  # restapi_object.node["mgmt-nsx-vna02.platformlab.vcf"] will be created
+  + resource "restapi_object" "node" {
+      + api_data                  = (known after apply)
+      + api_response              = (known after apply)
+      + create_method             = "PATCH"
+      + create_path               = (known after apply)
+      + create_response           = (known after apply)
+      + data                      = (known after apply)
+      + id                        = (known after apply)
+      + ignore_all_server_changes = false
+      + object_id                 = (known after apply)
+      + path                      = (known after apply)
+      + update_method             = "PATCH"
+    }
+
+  # terraform_data.node_id["mgmt-nsx-vna01.platformlab.vcf"] will be created
+  + resource "terraform_data" "node_id" {
+      + id = (known after apply)
+    }
+
+  # terraform_data.node_id["mgmt-nsx-vna02.platformlab.vcf"] will be created
+  + resource "terraform_data" "node_id" {
+      + id = (known after apply)
+    }
+
+Plan: 11 to add, 0 to change, 0 to destroy.
+terraform_data.node_id["mgmt-nsx-vna01.platformlab.vcf"]: Creating...
+terraform_data.node_id["mgmt-nsx-vna02.platformlab.vcf"]: Creating...
+terraform_data.node_id["mgmt-nsx-vna01.platformlab.vcf"]: Creation complete after 0s [id=3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a]
+terraform_data.node_id["mgmt-nsx-vna02.platformlab.vcf"]: Creation complete after 0s [id=514b0b07-d429-5652-97ae-ad76213dfb75]
+nsxt_policy_ip_block.external: Creating...
+nsxt_policy_distributed_vlan_connection.external: Creating...
+nsxt_policy_transit_gateway.distributed: Creating...
+nsxt_policy_ip_block.private: Creating...
+nsxt_policy_virtual_network_appliance_cluster.vna: Creating...
+nsxt_policy_distributed_vlan_connection.external: Creation complete after 0s [id=9dc1104a-8f3b-417c-b95f-138d84d3ff9c]
+nsxt_policy_transit_gateway.distributed: Creation complete after 0s [id=5406b5de-1255-44bf-a893-23483934b0f6]
+nsxt_policy_ip_block.external: Creation complete after 0s [id=mgmt-vpc-external]
+nsxt_policy_ip_block.private: Creation complete after 0s [id=mgmt-vpc-private-trgw]
+nsxt_policy_transit_gateway_attachment.external: Creating...
+nsxt_policy_virtual_network_appliance_cluster.vna: Creation complete after 0s [id=314bcfb5-89fd-41c4-96de-cdc291602c39]
+restapi_object.node["mgmt-nsx-vna01.platformlab.vcf"]: Creating...
+restapi_object.node["mgmt-nsx-vna02.platformlab.vcf"]: Creating...
+nsxt_policy_transit_gateway_attachment.external: Creation complete after 0s [id=fc4564aa-c68b-46e0-82f1-39f90be04fd6]
+restapi_object.node["mgmt-nsx-vna01.platformlab.vcf"]: Creation complete after 1s [id=3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a]
+restapi_object.node["mgmt-nsx-vna02.platformlab.vcf"]: Creation complete after 1s [id=514b0b07-d429-5652-97ae-ad76213dfb75]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Reading...
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Reading...
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [00m10s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [00m10s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [00m20s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [00m20s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [00m30s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [00m30s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [00m40s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [00m40s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [00m50s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [00m50s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [01m00s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [01m00s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [01m10s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [01m10s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [01m20s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [01m20s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [01m30s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [01m30s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [01m40s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [01m40s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [01m50s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [01m50s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [02m00s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [02m00s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [02m10s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [02m10s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [02m20s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [02m20s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [02m30s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [02m30s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [02m40s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [02m40s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [02m50s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [02m50s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [03m00s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [03m00s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [03m10s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [03m10s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [03m20s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [03m20s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [03m30s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [03m30s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [03m40s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [03m40s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [03m50s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [03m50s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [04m00s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [04m00s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [04m10s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [04m10s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [04m20s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [04m20s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [04m30s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [04m30s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [04m40s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [04m40s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [04m50s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [04m50s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [05m00s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [05m00s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [05m10s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [05m10s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [05m20s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [05m20s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [05m30s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [05m30s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [05m40s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [05m40s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [05m50s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [05m50s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [06m00s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Still reading... [06m00s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"]: Read complete after 6m7s [id=fe1113d8-a87c-4b07-92a2-48d1bee2d018]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Still reading... [06m10s elapsed]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Read complete after 6m17s [id=d7035044-a172-43ba-b658-9a91741e30a2]
+restapi_object.distributed_profile: Creating...
+restapi_object.distributed_profile: Creation complete after 0s [id=distributed-tgw-connectivity-profile]
+
+Apply complete! Resources: 11 added, 0 changed, 0 destroyed.

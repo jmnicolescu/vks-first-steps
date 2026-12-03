@@ -1,0 +1,961 @@
+-------------------------------------------------------------------------------------------
+| VKS Cluster Configuration Report — qa-cluster-02                                        |
+-------------------------------------------------------------------------------------------
+Cluster            : qa-cluster-02
+Context            : qa-cluster-02:qa-cluster-02
+API server         : https://192.168.208.9:6443
+Mode               : Read-only discovery
+TLS verification   : Enabled (kubeconfig)
+Namespace          : All namespaces
+
+-------------------------------------------------------------------------------------------
+| 1. NETWORK CIDR AND IP SUMMARY - qa-cluster-02:qa-cluster-02                            |
+-------------------------------------------------------------------------------------------
+NETWORK              CIDRs / IPs
+Node IPs             172.30.0.2,172.30.0.3,172.30.0.4,172.30.0.5,172.30.0.6
+Pod CIDRs            10.95.0.0/24,10.95.1.0/24,10.95.2.0/24,10.95.3.0/24,10.95.4.0/24
+Service CIDRs        10.96.0.0/12
+Load balancer IPs    <none>
+Ingress IPs          <none>
+
+Pod CIDRs are the ranges allocated to nodes; the full cluster pod range may be larger.
+
+-------------------------------------------------------------------------------------------
+| 2. NODE ADDRESSES - qa-cluster-02:qa-cluster-02                                         |
+-------------------------------------------------------------------------------------------
+NODE                                                 INTERNAL-IP   EXTERNAL-IP   HOSTNAME
+qa-cluster-02-4bcqt-fp65t                            172.30.0.2    <none>        
+qa-cluster-02-4bcqt-l5nnf                            172.30.0.6    <none>        
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b   172.30.0.5    <none>        
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2   172.30.0.3    <none>        
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb   172.30.0.4    <none>        
+
+-------------------------------------------------------------------------------------------
+| 3. NODE POD CIDRs - qa-cluster-02:qa-cluster-02                                         |
+-------------------------------------------------------------------------------------------
+NODE                                                 POD-CIDR       POD-CIDRS
+qa-cluster-02-4bcqt-fp65t                            10.95.0.0/24   10.95.0.0/24
+qa-cluster-02-4bcqt-l5nnf                            10.95.4.0/24   10.95.4.0/24
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b   10.95.1.0/24   10.95.1.0/24
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2   10.95.3.0/24   10.95.3.0/24
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb   10.95.2.0/24   10.95.2.0/24
+
+-------------------------------------------------------------------------------------------
+| 4. CLUSTER SERVICE CIDRs - qa-cluster-02:qa-cluster-02                                  |
+-------------------------------------------------------------------------------------------
+NAME         SERVICE-CIDRS
+kubernetes   10.96.0.0/12
+
+-------------------------------------------------------------------------------------------
+| 5. POD ADDRESSES - qa-cluster-02:qa-cluster-02                                          |
+-------------------------------------------------------------------------------------------
+NAMESPACE                      POD                                                 PHASE     POD-IP       POD-IPS      NODE
+kube-system                    antrea-agent-64mm7                                  Running   172.30.0.5   172.30.0.5   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b
+kube-system                    antrea-agent-759zk                                  Running   172.30.0.3   172.30.0.3   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2
+kube-system                    antrea-agent-dvb6k                                  Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+kube-system                    antrea-agent-kzf6m                                  Running   172.30.0.4   172.30.0.4   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb
+kube-system                    antrea-agent-tctkt                                  Running   172.30.0.6   172.30.0.6   qa-cluster-02-4bcqt-l5nnf
+kube-system                    antrea-controller-79b5754985-ssbg5                  Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+kube-system                    coredns-74754687d6-98xzx                            Running   10.95.0.6    10.95.0.6    qa-cluster-02-4bcqt-fp65t
+kube-system                    coredns-74754687d6-krzhv                            Running   10.95.0.10   10.95.0.10   qa-cluster-02-4bcqt-fp65t
+kube-system                    etcd-qa-cluster-02-4bcqt-fp65t                      Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+kube-system                    etcd-qa-cluster-02-4bcqt-l5nnf                      Running   172.30.0.6   172.30.0.6   qa-cluster-02-4bcqt-l5nnf
+kube-system                    kube-apiserver-qa-cluster-02-4bcqt-fp65t            Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+kube-system                    kube-apiserver-qa-cluster-02-4bcqt-l5nnf            Running   172.30.0.6   172.30.0.6   qa-cluster-02-4bcqt-l5nnf
+kube-system                    kube-controller-manager-qa-cluster-02-4bcqt-fp65t   Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+kube-system                    kube-controller-manager-qa-cluster-02-4bcqt-l5nnf   Running   172.30.0.6   172.30.0.6   qa-cluster-02-4bcqt-l5nnf
+kube-system                    kube-proxy-6fc6q                                    Running   172.30.0.3   172.30.0.3   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2
+kube-system                    kube-proxy-9qpwp                                    Running   172.30.0.5   172.30.0.5   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b
+kube-system                    kube-proxy-bjsnj                                    Running   172.30.0.6   172.30.0.6   qa-cluster-02-4bcqt-l5nnf
+kube-system                    kube-proxy-dshnh                                    Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+kube-system                    kube-proxy-sr6xf                                    Running   172.30.0.4   172.30.0.4   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb
+kube-system                    kube-scheduler-qa-cluster-02-4bcqt-fp65t            Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+kube-system                    kube-scheduler-qa-cluster-02-4bcqt-l5nnf            Running   172.30.0.6   172.30.0.6   qa-cluster-02-4bcqt-l5nnf
+kube-system                    metrics-server-5f4545cf6c-p2d8c                     Running   10.95.0.5    10.95.0.5    qa-cluster-02-4bcqt-fp65t
+kube-system                    snapshot-controller-6b9d846488-9m2kb                Running   10.95.0.7    10.95.0.7    qa-cluster-02-4bcqt-fp65t
+secretgen-controller           secretgen-controller-67dd765c8d-7zcn2               Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+tkg-system                     kapp-controller-6f6777c4-vsls6                      Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+vmware-system-auth             guest-cluster-auth-svc-ktx26                        Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+vmware-system-auth             guest-cluster-auth-svc-wnf85                        Running   172.30.0.6   172.30.0.6   qa-cluster-02-4bcqt-l5nnf
+vmware-system-cloud-provider   guest-cluster-cloud-provider-8579d77b7-z88wf        Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+vmware-system-csi              vsphere-csi-controller-6b46cffd58-hmzr5             Running   10.95.0.2    10.95.0.2    qa-cluster-02-4bcqt-fp65t
+vmware-system-csi              vsphere-csi-node-8l7kx                              Running   172.30.0.5   172.30.0.5   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b
+vmware-system-csi              vsphere-csi-node-hvpd5                              Running   172.30.0.3   172.30.0.3   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2
+vmware-system-csi              vsphere-csi-node-mbb2l                              Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+vmware-system-csi              vsphere-csi-node-xhh2n                              Running   172.30.0.4   172.30.0.4   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb
+vmware-system-csi              vsphere-csi-node-zd67m                              Running   172.30.0.6   172.30.0.6   qa-cluster-02-4bcqt-l5nnf
+vmware-system-helm             helm-controller-86d7c998d6-jhg8k                    Running   10.95.0.9    10.95.0.9    qa-cluster-02-4bcqt-fp65t
+vmware-system-helm             source-controller-678df766b8-rkzh4                  Running   10.95.0.4    10.95.0.4    qa-cluster-02-4bcqt-fp65t
+
+-------------------------------------------------------------------------------------------
+| 6. SERVICE CLUSTER ADDRESSES - qa-cluster-02:qa-cluster-02                              |
+-------------------------------------------------------------------------------------------
+NAMESPACE            SERVICE                  TYPE        CLUSTER-IPS      PORTS        PROTOCOLS
+default              kubernetes               ClusterIP   10.96.0.1        443          TCP
+default              supervisor               ClusterIP   None             6443         TCP
+kube-system          antrea                   ClusterIP   10.109.190.121   443          TCP
+kube-system          kube-dns                 ClusterIP   10.96.0.10       53,53,9153   UDP,TCP,TCP
+kube-system          metrics-server           ClusterIP   10.101.70.150    443          TCP
+tkg-system           packaging-api            ClusterIP   10.106.109.11    443,8080     TCP,TCP
+vmware-system-csi    vsphere-csi-controller   ClusterIP   10.107.220.98    2112,2113    TCP,TCP
+vmware-system-helm   source-controller        ClusterIP   10.101.70.146    80           TCP
+
+-------------------------------------------------------------------------------------------
+| 7. SERVICE LOAD BALANCER ADDRESSES - qa-cluster-02:qa-cluster-02                        |
+-------------------------------------------------------------------------------------------
+NAMESPACE            SERVICE                  TYPE        LB-IPS   LB-HOSTNAMES
+default              kubernetes               ClusterIP   <none>   <none>
+default              supervisor               ClusterIP   <none>   <none>
+kube-system          antrea                   ClusterIP   <none>   <none>
+kube-system          kube-dns                 ClusterIP   <none>   <none>
+kube-system          metrics-server           ClusterIP   <none>   <none>
+tkg-system           packaging-api            ClusterIP   <none>   <none>
+vmware-system-csi    vsphere-csi-controller   ClusterIP   <none>   <none>
+vmware-system-helm   source-controller        ClusterIP   <none>   <none>
+A LoadBalancer service with no LB address has no assigned address reported yet.
+
+-------------------------------------------------------------------------------------------
+| 8. SERVICE EXTERNAL ADDRESSES - qa-cluster-02:qa-cluster-02                             |
+-------------------------------------------------------------------------------------------
+NAMESPACE            SERVICE                  TYPE        EXTERNAL-IPS   EXTERNAL-NAME
+default              kubernetes               ClusterIP   <none>         <none>
+default              supervisor               ClusterIP   <none>         <none>
+kube-system          antrea                   ClusterIP   <none>         <none>
+kube-system          kube-dns                 ClusterIP   <none>         <none>
+kube-system          metrics-server           ClusterIP   <none>         <none>
+tkg-system           packaging-api            ClusterIP   <none>         <none>
+vmware-system-csi    vsphere-csi-controller   ClusterIP   <none>         <none>
+vmware-system-helm   source-controller        ClusterIP   <none>         <none>
+
+-------------------------------------------------------------------------------------------
+| 9. ENDPOINT SLICE ADDRESSES - qa-cluster-02:qa-cluster-02                               |
+-------------------------------------------------------------------------------------------
+NAMESPACE            SERVICE                  SLICE                          ADDRESS-TYPE   ALL-ADDRESSES           READY-ADDRESSES         NOT-READY-ADDRESSES   PORTS
+default              kubernetes               kubernetes                     IPv4           172.30.0.2,172.30.0.6   172.30.0.2,172.30.0.6   <none>                6443
+default              supervisor               supervisor-kd7kq               IPv4           192.168.208.4           192.168.208.4           <none>                6443
+kube-system          antrea                   antrea-dqqh2                   IPv4           172.30.0.2              172.30.0.2              <none>                10349
+kube-system          kube-dns                 kube-dns-4tqg5                 IPv4           10.95.0.6,10.95.0.10    10.95.0.6,10.95.0.10    <none>                53,53,9153
+kube-system          metrics-server           metrics-server-qmq9h           IPv4           10.95.0.5               10.95.0.5               <none>                4443
+tkg-system           packaging-api            packaging-api-kz4l2            IPv4           172.30.0.2              172.30.0.2              <none>                8080,10100
+vmware-system-csi    vsphere-csi-controller   vsphere-csi-controller-5rbvr   IPv4           10.95.0.2               10.95.0.2               <none>                2112,2113
+vmware-system-helm   source-controller        source-controller-jkswr        IPv4           10.95.0.4               10.95.0.4               <none>                9090
+Endpoints with unspecified readiness appear only in ALL-ADDRESSES.
+
+-------------------------------------------------------------------------------------------
+| 10. INGRESS ADDRESSES - qa-cluster-02:qa-cluster-02                                     |
+-------------------------------------------------------------------------------------------
+NAMESPACE   INGRESS   CLASS   HOSTS   IPS   HOSTNAMES
+
+-------------------------------------------------------------------------------------------
+| 11. SERVICE NODE PORTS - qa-cluster-02:qa-cluster-02                                    |
+-------------------------------------------------------------------------------------------
+NAMESPACE            SERVICE                  TYPE        PORTS        NODEPORTS   PROTOCOLS
+default              kubernetes               ClusterIP   443          <none>      TCP
+default              supervisor               ClusterIP   6443         <none>      TCP
+kube-system          antrea                   ClusterIP   443          <none>      TCP
+kube-system          kube-dns                 ClusterIP   53,53,9153   <none>      UDP,TCP,TCP
+kube-system          metrics-server           ClusterIP   443          <none>      TCP
+tkg-system           packaging-api            ClusterIP   443,8080     <none>      TCP,TCP
+vmware-system-csi    vsphere-csi-controller   ClusterIP   2112,2113    <none>      TCP,TCP
+vmware-system-helm   source-controller        ClusterIP   80           <none>      TCP
+
+-------------------------------------------------------------------------------------------
+| 12. CLUSTER IDENTITY - qa-cluster-02:qa-cluster-02                                      |
+-------------------------------------------------------------------------------------------
+API endpoint: https://192.168.208.9:6443
+Warning: version difference between client (1.37) and server (1.35) exceeds the supported minor version skew of +/-1
+Kubernetes server: v1.35.6+vmware.2
+Node count: 5
+Namespace count: 14
+
+-------------------------------------------------------------------------------------------
+| 13. NODE CONFIGURATION AND CONDITIONS - qa-cluster-02:qa-cluster-02                     |
+-------------------------------------------------------------------------------------------
+NAME                                                 STATUS   ROLES           AGE     VERSION            INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                 KERNEL-VERSION   CONTAINER-RUNTIME
+qa-cluster-02-4bcqt-fp65t                            Ready    control-plane   8m40s   v1.35.6+vmware.2   172.30.0.2    <none>        VMware Photon OS/Linux   6.1.176-4.ph5    containerd://2.2.5+vmware.3-fips
+qa-cluster-02-4bcqt-l5nnf                            Ready    control-plane   5m36s   v1.35.6+vmware.2   172.30.0.6    <none>        VMware Photon OS/Linux   6.1.176-4.ph5    containerd://2.2.5+vmware.3-fips
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b   Ready    <none>          7m44s   v1.35.6+vmware.2   172.30.0.5    <none>        VMware Photon OS/Linux   6.1.176-4.ph5    containerd://2.2.5+vmware.3-fips
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2   Ready    <none>          7m32s   v1.35.6+vmware.2   172.30.0.3    <none>        VMware Photon OS/Linux   6.1.176-4.ph5    containerd://2.2.5+vmware.3-fips
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb   Ready    <none>          7m40s   v1.35.6+vmware.2   172.30.0.4    <none>        VMware Photon OS/Linux   6.1.176-4.ph5    containerd://2.2.5+vmware.3-fips
+
+Node: qa-cluster-02-4bcqt-fp65t
+OS: VMware Photon OS/Linux
+Kernel: 6.1.176-4.ph5
+Runtime: containerd://2.2.5+vmware.3-fips
+Unschedulable: false
+Zone: lab-zone-01
+Region: <none>
+Taint: node-role.kubernetes.io/control-plane=: NoSchedule
+Condition: MemoryPressure=False; reason=KubeletHasSufficientMemory; transition=2026-11-30T22:31:40Z; message=kubelet has sufficient memory available
+Condition: DiskPressure=False; reason=KubeletHasNoDiskPressure; transition=2026-11-30T22:31:40Z; message=kubelet has no disk pressure
+Condition: PIDPressure=False; reason=KubeletHasSufficientPID; transition=2026-11-30T22:31:40Z; message=kubelet has sufficient PID available
+Condition: Ready=True; reason=KubeletReady; transition=2026-11-30T22:33:25Z; message=kubelet is posting ready status
+
+Node: qa-cluster-02-4bcqt-l5nnf
+OS: VMware Photon OS/Linux
+Kernel: 6.1.176-4.ph5
+Runtime: containerd://2.2.5+vmware.3-fips
+Unschedulable: false
+Zone: lab-zone-01
+Region: <none>
+Taint: node-role.kubernetes.io/control-plane=: NoSchedule
+Condition: MemoryPressure=False; reason=KubeletHasSufficientMemory; transition=2026-11-30T22:34:46Z; message=kubelet has sufficient memory available
+Condition: DiskPressure=False; reason=KubeletHasNoDiskPressure; transition=2026-11-30T22:34:46Z; message=kubelet has no disk pressure
+Condition: PIDPressure=False; reason=KubeletHasSufficientPID; transition=2026-11-30T22:34:46Z; message=kubelet has sufficient PID available
+Condition: Ready=True; reason=KubeletReady; transition=2026-11-30T22:35:39Z; message=kubelet is posting ready status
+
+Node: qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b
+OS: VMware Photon OS/Linux
+Kernel: 6.1.176-4.ph5
+Runtime: containerd://2.2.5+vmware.3-fips
+Unschedulable: false
+Zone: lab-zone-01
+Region: <none>
+Condition: MemoryPressure=False; reason=KubeletHasSufficientMemory; transition=2026-11-30T22:32:38Z; message=kubelet has sufficient memory available
+Condition: DiskPressure=False; reason=KubeletHasNoDiskPressure; transition=2026-11-30T22:32:38Z; message=kubelet has no disk pressure
+Condition: PIDPressure=False; reason=KubeletHasSufficientPID; transition=2026-11-30T22:32:38Z; message=kubelet has sufficient PID available
+Condition: Ready=True; reason=KubeletReady; transition=2026-11-30T22:33:34Z; message=kubelet is posting ready status
+
+Node: qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2
+OS: VMware Photon OS/Linux
+Kernel: 6.1.176-4.ph5
+Runtime: containerd://2.2.5+vmware.3-fips
+Unschedulable: false
+Zone: lab-zone-01
+Region: <none>
+Condition: MemoryPressure=False; reason=KubeletHasSufficientMemory; transition=2026-11-30T22:32:50Z; message=kubelet has sufficient memory available
+Condition: DiskPressure=False; reason=KubeletHasNoDiskPressure; transition=2026-11-30T22:32:50Z; message=kubelet has no disk pressure
+Condition: PIDPressure=False; reason=KubeletHasSufficientPID; transition=2026-11-30T22:32:50Z; message=kubelet has sufficient PID available
+Condition: Ready=True; reason=KubeletReady; transition=2026-11-30T22:34:41Z; message=kubelet is posting ready status
+
+Node: qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb
+OS: VMware Photon OS/Linux
+Kernel: 6.1.176-4.ph5
+Runtime: containerd://2.2.5+vmware.3-fips
+Unschedulable: false
+Zone: lab-zone-01
+Region: <none>
+Condition: MemoryPressure=False; reason=KubeletHasSufficientMemory; transition=2026-11-30T22:32:42Z; message=kubelet has sufficient memory available
+Condition: DiskPressure=False; reason=KubeletHasNoDiskPressure; transition=2026-11-30T22:32:42Z; message=kubelet has no disk pressure
+Condition: PIDPressure=False; reason=KubeletHasSufficientPID; transition=2026-11-30T22:32:42Z; message=kubelet has sufficient PID available
+Condition: Ready=True; reason=KubeletReady; transition=2026-11-30T22:34:08Z; message=kubelet is posting ready status
+
+-------------------------------------------------------------------------------------------
+| 14. NODE RESOURCE CAPACITY - qa-cluster-02:qa-cluster-02                                |
+-------------------------------------------------------------------------------------------
+NODE                                                 CPU-CAPACITY   CPU-ALLOCATABLE   MEMORY-CAPACITY   MEMORY-ALLOCATABLE   PODS-CAPACITY   PODS-ALLOCATABLE   EPHEMERAL-ALLOCATABLE
+qa-cluster-02-4bcqt-fp65t                            2              1930m             8126952Ki         6189544Ki            110             110                18645025966
+qa-cluster-02-4bcqt-l5nnf                            2              1930m             8126952Ki         6189544Ki            110             110                18645025966
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b   2              1930m             8126952Ki         6189544Ki            110             110                18645025966
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2   2              1930m             8126952Ki         6189544Ki            110             110                18645025966
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb   2              1930m             8126948Ki         6189540Ki            110             110                18645025966
+
+-------------------------------------------------------------------------------------------
+| 15. WORKLOAD INVENTORY - qa-cluster-02:qa-cluster-02                                    |
+-------------------------------------------------------------------------------------------
+NAMESPACE                      NAME                                           READY   UP-TO-DATE   AVAILABLE   AGE
+kube-system                    deployment.apps/antrea-controller              1/1     1            1           7m26s
+kube-system                    deployment.apps/coredns                        2/2     2            2           8m39s
+kube-system                    deployment.apps/metrics-server                 1/1     1            1           8m
+kube-system                    deployment.apps/snapshot-controller            1/1     1            1           8m
+secretgen-controller           deployment.apps/secretgen-controller           1/1     1            1           7m52s
+tkg-system                     deployment.apps/kapp-controller                1/1     1            1           8m17s
+vmware-system-cloud-provider   deployment.apps/guest-cluster-cloud-provider   1/1     1            1           8m3s
+vmware-system-csi              deployment.apps/vsphere-csi-controller         1/1     1            1           8m
+vmware-system-helm             deployment.apps/helm-controller                1/1     1            1           7m28s
+vmware-system-helm             deployment.apps/source-controller              1/1     1            1           7m28s
+
+NAMESPACE            NAME                                    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE
+kube-system          daemonset.apps/antrea-agent             5         5         5       5            5           kubernetes.io/os=linux   7m26s
+kube-system          daemonset.apps/kube-proxy               5         5         5       5            5           kubernetes.io/os=linux   8m39s
+vmware-system-auth   daemonset.apps/guest-cluster-auth-svc   2         2         2       2            2           <none>                   8m1s
+vmware-system-csi    daemonset.apps/vsphere-csi-node         5         5         5       5            5           kubernetes.io/os=linux   8m
+
+-------------------------------------------------------------------------------------------
+| 16. POD STATUS - qa-cluster-02:qa-cluster-02                                            |
+-------------------------------------------------------------------------------------------
+NAMESPACE                      NAME                                                READY   STATUS    RESTARTS        AGE     IP           NODE                                                 NOMINATED NODE   READINESS GATES
+kube-system                    antrea-agent-64mm7                                  2/2     Running   0               7m26s   172.30.0.5   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b   <none>           <none>
+kube-system                    antrea-agent-759zk                                  2/2     Running   0               7m26s   172.30.0.3   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2   <none>           <none>
+kube-system                    antrea-agent-dvb6k                                  2/2     Running   0               7m26s   172.30.0.2   qa-cluster-02-4bcqt-fp65t                            <none>           <none>
+kube-system                    antrea-agent-kzf6m                                  2/2     Running   0               7m26s   172.30.0.4   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb   <none>           <none>
+kube-system                    antrea-agent-tctkt                                  2/2     Running   0               5m36s   172.30.0.6   qa-cluster-02-4bcqt-l5nnf                            <none>           <none>
+kube-system                    antrea-controller-79b5754985-ssbg5                  1/1     Running   0               7m26s   172.30.0.2   qa-cluster-02-4bcqt-fp65t                            <none>           <none>
+kube-system                    coredns-74754687d6-98xzx                            1/1     Running   0               8m24s   10.95.0.6    qa-cluster-02-4bcqt-fp65t                            <none>           <none>
+kube-system                    coredns-74754687d6-krzhv                            1/1     Running   0               6m12s   10.95.0.10   qa-cluster-02-4bcqt-fp65t                            <none>           <none>
+kube-system                    etcd-qa-cluster-02-4bcqt-fp65t                      1/1     Running   0               8m39s   172.30.0.2   qa-cluster-02-4bcqt-fp65t                            <none>           <none>
+kube-system                    etcd-qa-cluster-02-4bcqt-l5nnf                      1/1     Running   0               4m55s   172.30.0.6   qa-cluster-02-4bcqt-l5nnf                            <none>           <none>
+kube-system                    kube-apiserver-qa-cluster-02-4bcqt-fp65t            1/1     Running   0               8m39s   172.30.0.2   qa-cluster-02-4bcqt-fp65t                            <none>           <none>
+kube-system                    kube-apiserver-qa-cluster-02-4bcqt-l5nnf            1/1     Running   0               4m55s   172.30.0.6   qa-cluster-02-4bcqt-l5nnf                            <none>           <none>
+kube-system                    kube-controller-manager-qa-cluster-02-4bcqt-fp65t   1/1     Running   1 (7m3s ago)    8m39s   172.30.0.2   qa-cluster-02-4bcqt-fp65t                            <none>           <none>
+kube-system                    kube-controller-manager-qa-cluster-02-4bcqt-l5nnf   1/1     Running   0               4m59s   172.30.0.6   qa-cluster-02-4bcqt-l5nnf                            <none>           <none>
+kube-system                    kube-proxy-6fc6q                                    1/1     Running   0               7m33s   172.30.0.3   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2   <none>           <none>
+kube-system                    kube-proxy-9qpwp                                    1/1     Running   0               7m45s   172.30.0.5   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b   <none>           <none>
+kube-system                    kube-proxy-bjsnj                                    1/1     Running   0               5m35s   172.30.0.6   qa-cluster-02-4bcqt-l5nnf                            <none>           <none>
+kube-system                    kube-proxy-dshnh                                    1/1     Running   0               8m33s   172.30.0.2   qa-cluster-02-4bcqt-fp65t                            <none>           <none>
+kube-system                    kube-proxy-sr6xf                                    1/1     Running   0               7m41s   172.30.0.4   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb   <none>           <none>
+kube-system                    kube-scheduler-qa-cluster-02-4bcqt-fp65t            1/1     Running   1 (6m59s ago)   8m39s   172.30.0.2   qa-cluster-02-4bcqt-fp65t                            <none>           <none>
+kube-system                    kube-scheduler-qa-cluster-02-4bcqt-l5nnf            1/1     Running   0               4m55s   172.30.0.6   qa-cluster-02-4bcqt-l5nnf                            <none>           <none>
+kube-system                    metrics-server-5f4545cf6c-p2d8c                     1/1     Running   0               8m      10.95.0.5    qa-cluster-02-4bcqt-fp65t                            <none>           <none>
+kube-system                    snapshot-controller-6b9d846488-9m2kb                1/1     Running   0               8m      10.95.0.7    qa-cluster-02-4bcqt-fp65t                            <none>           <none>
+secretgen-controller           secretgen-controller-67dd765c8d-7zcn2               1/1     Running   0               7m52s   172.30.0.2   qa-cluster-02-4bcqt-fp65t                            <none>           <none>
+tkg-system                     kapp-controller-6f6777c4-vsls6                      2/2     Running   0               8m17s   172.30.0.2   qa-cluster-02-4bcqt-fp65t                            <none>           <none>
+vmware-system-auth             guest-cluster-auth-svc-ktx26                        1/1     Running   0               6m40s   172.30.0.2   qa-cluster-02-4bcqt-fp65t                            <none>           <none>
+vmware-system-auth             guest-cluster-auth-svc-wnf85                        1/1     Running   0               29s     172.30.0.6   qa-cluster-02-4bcqt-l5nnf                            <none>           <none>
+vmware-system-cloud-provider   guest-cluster-cloud-provider-8579d77b7-z88wf        1/1     Running   1 (7m5s ago)    8m3s    172.30.0.2   qa-cluster-02-4bcqt-fp65t                            <none>           <none>
+vmware-system-csi              vsphere-csi-controller-6b46cffd58-hmzr5             7/7     Running   0               8m      10.95.0.2    qa-cluster-02-4bcqt-fp65t                            <none>           <none>
+vmware-system-csi              vsphere-csi-node-8l7kx                              3/3     Running   5 (5m42s ago)   7m45s   172.30.0.5   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b   <none>           <none>
+vmware-system-csi              vsphere-csi-node-hvpd5                              3/3     Running   3 (4m55s ago)   7m33s   172.30.0.3   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2   <none>           <none>
+vmware-system-csi              vsphere-csi-node-mbb2l                              3/3     Running   5 (5m58s ago)   8m      172.30.0.2   qa-cluster-02-4bcqt-fp65t                            <none>           <none>
+vmware-system-csi              vsphere-csi-node-xhh2n                              3/3     Running   4 (5m34s ago)   7m41s   172.30.0.4   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb   <none>           <none>
+vmware-system-csi              vsphere-csi-node-zd67m                              3/3     Running   0               5m36s   172.30.0.6   qa-cluster-02-4bcqt-l5nnf                            <none>           <none>
+vmware-system-helm             helm-controller-86d7c998d6-jhg8k                    1/1     Running   0               7m28s   10.95.0.9    qa-cluster-02-4bcqt-fp65t                            <none>           <none>
+vmware-system-helm             source-controller-678df766b8-rkzh4                  1/1     Running   0               7m28s   10.95.0.4    qa-cluster-02-4bcqt-fp65t                            <none>           <none>
+All listed pods have status Running.
+
+-------------------------------------------------------------------------------------------
+| 17. STORAGE CLASSES AND VOLUMES - qa-cluster-02:qa-cluster-02                           |
+-------------------------------------------------------------------------------------------
+NAME                                      PROVISIONER              RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+vsan-default-storage-policy               csi.vsphere.vmware.com   Delete          Immediate              true                   8m24s
+vsan-default-storage-policy-latebinding   csi.vsphere.vmware.com   Delete          WaitForFirstConsumer   true                   8m24s
+
+StorageClass: vsan-default-storage-policy
+Default: false
+Provisioner: csi.vsphere.vmware.com
+Reclaim policy: Delete
+Binding mode: Immediate
+Expansion allowed: true
+Allowed topology: []
+Parameter: svStorageClass=vsan-default-storage-policy
+
+StorageClass: vsan-default-storage-policy-latebinding
+Default: false
+Provisioner: csi.vsphere.vmware.com
+Reclaim policy: Delete
+Binding mode: WaitForFirstConsumer
+Expansion allowed: true
+Allowed topology: []
+Parameter: svStorageClass=vsan-default-storage-policy
+No resources found
+No resources found
+
+-------------------------------------------------------------------------------------------
+| 18. NAMESPACE CONFIGURATION - qa-cluster-02:qa-cluster-02                               |
+-------------------------------------------------------------------------------------------
+NAMESPACE                            STATUS   PSA-ENFORCE   PSA-AUDIT    PSA-WARN
+default                              Active   <none>        <none>       <none>
+flow-aggregator                      Active   privileged    privileged   privileged
+kube-node-lease                      Active   <none>        <none>       <none>
+kube-public                          Active   <none>        <none>       <none>
+kube-system                          Active   <none>        <none>       <none>
+secretgen-controller                 Active   privileged    privileged   privileged
+tkg-system                           Active   <none>        <none>       <none>
+velero-vsphere-plugin-backupdriver   Active   <none>        <none>       <none>
+vmware-system-antrea                 Active   privileged    privileged   privileged
+vmware-system-auth                   Active   privileged    <none>       <none>
+vmware-system-cloud-provider         Active   <none>        <none>       <none>
+vmware-system-csi                    Active   privileged    <none>       <none>
+vmware-system-helm                   Active   <none>        <none>       restricted
+vmware-system-tkg                    Active   <none>        <none>       <none>
+Quota: flow-aggregator/flow-aggregator-quotas
+Hard: null
+Used: {}
+Scopes: []
+Quota: kube-system/system-priorityclass-resourcequota
+Hard: null
+Used: {}
+Scopes: []
+Quota: secretgen-controller/system-priorityclass-resourcequota
+Hard: null
+Used: {}
+Scopes: []
+Quota: tkg-system/system-priorityclass-resourcequota
+Hard: null
+Used: {}
+Scopes: []
+Quota: vmware-system-antrea/antrea-interworking-quotas
+Hard: null
+Used: {}
+Scopes: []
+Quota: vmware-system-auth/system-priorityclass-resourcequota
+Hard: null
+Used: {}
+Scopes: []
+Quota: vmware-system-cloud-provider/system-priorityclass-resourcequota
+Hard: null
+Used: {}
+Scopes: []
+Quota: vmware-system-csi/system-priorityclass-resourcequota
+Hard: null
+Used: {}
+Scopes: []
+LimitRange: secretgen-controller/default-request-limit
+{"defaultRequest":{"cpu":"50m","memory":"100Mi"},"type":"Container"}
+LimitRange: tkg-system/default-request-limit
+{"defaultRequest":{"cpu":"50m","memory":"100Mi"},"type":"Container"}
+LimitRange: vmware-system-helm/ns-limit-range
+{"defaultRequest":{"cpu":"50m","memory":"64Mi"},"type":"Container"}
+
+-------------------------------------------------------------------------------------------
+| 19. CLUSTER COMPONENTS AND CNI / CSI WORKLOADS - qa-cluster-02:qa-cluster-02            |
+-------------------------------------------------------------------------------------------
+Component: kube-system/antrea-agent-64mm7
+  Node: qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b; phase: Running
+  Container: antrea-agent; image: localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+  Container: antrea-ovs; image: localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+  Status: antrea-agent; ready: true; restarts: 0
+  Status: antrea-ovs; ready: true; restarts: 0
+Component: kube-system/antrea-agent-759zk
+  Node: qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2; phase: Running
+  Container: antrea-agent; image: localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+  Container: antrea-ovs; image: localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+  Status: antrea-agent; ready: true; restarts: 0
+  Status: antrea-ovs; ready: true; restarts: 0
+Component: kube-system/antrea-agent-dvb6k
+  Node: qa-cluster-02-4bcqt-fp65t; phase: Running
+  Container: antrea-agent; image: localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+  Container: antrea-ovs; image: localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+  Status: antrea-agent; ready: true; restarts: 0
+  Status: antrea-ovs; ready: true; restarts: 0
+Component: kube-system/antrea-agent-kzf6m
+  Node: qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb; phase: Running
+  Container: antrea-agent; image: localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+  Container: antrea-ovs; image: localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+  Status: antrea-agent; ready: true; restarts: 0
+  Status: antrea-ovs; ready: true; restarts: 0
+Component: kube-system/antrea-agent-tctkt
+  Node: qa-cluster-02-4bcqt-l5nnf; phase: Running
+  Container: antrea-agent; image: localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+  Container: antrea-ovs; image: localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+  Status: antrea-agent; ready: true; restarts: 0
+  Status: antrea-ovs; ready: true; restarts: 0
+Component: kube-system/antrea-controller-79b5754985-ssbg5
+  Node: qa-cluster-02-4bcqt-fp65t; phase: Running
+  Container: antrea-controller; image: localhost:5000/tkg/packages/core/antrea@sha256:6a7ef865f3fc8867b2992241fe9266bdb4ff72fe9bd2a9455787455ed0efecf3
+  Status: antrea-controller; ready: true; restarts: 0
+Component: kube-system/coredns-74754687d6-98xzx
+  Node: qa-cluster-02-4bcqt-fp65t; phase: Running
+  Container: coredns; image: localhost:5000/vmware.io/coredns:v1.13.1_vmware.4-fips
+  Status: coredns; ready: true; restarts: 0
+Component: kube-system/coredns-74754687d6-krzhv
+  Node: qa-cluster-02-4bcqt-fp65t; phase: Running
+  Container: coredns; image: localhost:5000/vmware.io/coredns:v1.13.1_vmware.4-fips
+  Status: coredns; ready: true; restarts: 0
+Component: kube-system/etcd-qa-cluster-02-4bcqt-fp65t
+  Node: qa-cluster-02-4bcqt-fp65t; phase: Running
+  Container: etcd; image: localhost:5000/vmware.io/etcd:v3.5.31_vmware.3-fips
+  Status: etcd; ready: true; restarts: 0
+Component: kube-system/etcd-qa-cluster-02-4bcqt-l5nnf
+  Node: qa-cluster-02-4bcqt-l5nnf; phase: Running
+  Container: etcd; image: localhost:5000/vmware.io/etcd:v3.5.31_vmware.3-fips
+  Status: etcd; ready: true; restarts: 0
+Component: kube-system/kube-apiserver-qa-cluster-02-4bcqt-fp65t
+  Node: qa-cluster-02-4bcqt-fp65t; phase: Running
+  Container: kube-apiserver; image: localhost:5000/vmware.io/kube-apiserver:v1.35.6_vmware.2
+  Status: kube-apiserver; ready: true; restarts: 0
+Component: kube-system/kube-apiserver-qa-cluster-02-4bcqt-l5nnf
+  Node: qa-cluster-02-4bcqt-l5nnf; phase: Running
+  Container: kube-apiserver; image: localhost:5000/vmware.io/kube-apiserver:v1.35.6_vmware.2
+  Status: kube-apiserver; ready: true; restarts: 0
+Component: kube-system/kube-controller-manager-qa-cluster-02-4bcqt-fp65t
+  Node: qa-cluster-02-4bcqt-fp65t; phase: Running
+  Container: kube-controller-manager; image: localhost:5000/vmware.io/kube-controller-manager:v1.35.6_vmware.2
+  Status: kube-controller-manager; ready: true; restarts: 1
+Component: kube-system/kube-controller-manager-qa-cluster-02-4bcqt-l5nnf
+  Node: qa-cluster-02-4bcqt-l5nnf; phase: Running
+  Container: kube-controller-manager; image: localhost:5000/vmware.io/kube-controller-manager:v1.35.6_vmware.2
+  Status: kube-controller-manager; ready: true; restarts: 0
+Component: kube-system/kube-proxy-6fc6q
+  Node: qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2; phase: Running
+  Container: kube-proxy; image: localhost:5000/vmware.io/kube-proxy:v1.35.6_vmware.2
+  Status: kube-proxy; ready: true; restarts: 0
+Component: kube-system/kube-proxy-9qpwp
+  Node: qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b; phase: Running
+  Container: kube-proxy; image: localhost:5000/vmware.io/kube-proxy:v1.35.6_vmware.2
+  Status: kube-proxy; ready: true; restarts: 0
+Component: kube-system/kube-proxy-bjsnj
+  Node: qa-cluster-02-4bcqt-l5nnf; phase: Running
+  Container: kube-proxy; image: localhost:5000/vmware.io/kube-proxy:v1.35.6_vmware.2
+  Status: kube-proxy; ready: true; restarts: 0
+Component: kube-system/kube-proxy-dshnh
+  Node: qa-cluster-02-4bcqt-fp65t; phase: Running
+  Container: kube-proxy; image: localhost:5000/vmware.io/kube-proxy:v1.35.6_vmware.2
+  Status: kube-proxy; ready: true; restarts: 0
+Component: kube-system/kube-proxy-sr6xf
+  Node: qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb; phase: Running
+  Container: kube-proxy; image: localhost:5000/vmware.io/kube-proxy:v1.35.6_vmware.2
+  Status: kube-proxy; ready: true; restarts: 0
+Component: kube-system/kube-scheduler-qa-cluster-02-4bcqt-fp65t
+  Node: qa-cluster-02-4bcqt-fp65t; phase: Running
+  Container: kube-scheduler; image: localhost:5000/vmware.io/kube-scheduler:v1.35.6_vmware.2
+  Status: kube-scheduler; ready: true; restarts: 1
+Component: kube-system/kube-scheduler-qa-cluster-02-4bcqt-l5nnf
+  Node: qa-cluster-02-4bcqt-l5nnf; phase: Running
+  Container: kube-scheduler; image: localhost:5000/vmware.io/kube-scheduler:v1.35.6_vmware.2
+  Status: kube-scheduler; ready: true; restarts: 0
+Component: kube-system/metrics-server-5f4545cf6c-p2d8c
+  Node: qa-cluster-02-4bcqt-fp65t; phase: Running
+  Container: metrics-server; image: localhost:5000/tkg/packages/core/metrics-server@sha256:a1d33fad1adb68ce226a7dbdea86213ee2862faee5ae7738eb78d6d602c04835
+  Status: metrics-server; ready: true; restarts: 0
+Component: kube-system/snapshot-controller-6b9d846488-9m2kb
+  Node: qa-cluster-02-4bcqt-fp65t; phase: Running
+  Container: snapshot-controller; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:10e9bb15981bdcbdfe17c2e0719a53ca251610e624b264c9ed40217a39e3f108
+  Status: snapshot-controller; ready: true; restarts: 0
+Component: vmware-system-auth/guest-cluster-auth-svc-ktx26
+  Node: qa-cluster-02-4bcqt-fp65t; phase: Running
+  Container: guest-cluster-auth-service; image: localhost:5000/tkg/packages/core/guest-cluster-auth-service@sha256:825550236b90546ddc98ac3ef029cbe04c89026f3108bd4713f08526683878ce
+  Status: guest-cluster-auth-service; ready: true; restarts: 0
+Component: vmware-system-auth/guest-cluster-auth-svc-wnf85
+  Node: qa-cluster-02-4bcqt-l5nnf; phase: Running
+  Container: guest-cluster-auth-service; image: localhost:5000/tkg/packages/core/guest-cluster-auth-service@sha256:825550236b90546ddc98ac3ef029cbe04c89026f3108bd4713f08526683878ce
+  Status: guest-cluster-auth-service; ready: true; restarts: 0
+Component: vmware-system-cloud-provider/guest-cluster-cloud-provider-8579d77b7-z88wf
+  Node: qa-cluster-02-4bcqt-fp65t; phase: Running
+  Container: guest-cluster-cloud-provider; image: localhost:5000/tkg/packages/core/vsphere-cpi@sha256:8c1a26323628e500789bb01a8be193677802132c0c06f720a16dec5347838591
+  Status: guest-cluster-cloud-provider; ready: true; restarts: 1
+Component: vmware-system-csi/vsphere-csi-controller-6b46cffd58-hmzr5
+  Node: qa-cluster-02-4bcqt-fp65t; phase: Running
+  Container: csi-attacher; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:30c8305fa19cded20f762768afdd7bd22bdc58ad510d8882b56320941527ccbe
+  Container: vsphere-csi-controller; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ba73292d76f586700af37146aabaf5cf720670d8062fd6d375d3b7f1f2d2218c
+  Container: vsphere-syncer; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:973dd482f622f45b5e000fc12a6fceebf22fa2580ca0d1484c6988e508d4f48a
+  Container: liveness-probe; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:cefcc91ddbb0a98e7ab5952b294bd9409732b6f719868fab1ed2cb709c05b290
+  Container: csi-provisioner; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:63a5dae347a4e62b14cbe20d8178f7d820514df5bb11b1f48009cdcea3a216b2
+  Container: csi-resizer; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:f7af53b42b21b81f291aa58df4ad2f4d2d2dcf933757250840461316c977bcbe
+  Container: csi-snapshotter; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:29fc521a0512929c09b69daf7fcf8029e6f02c74c51990d950329184731f7595
+  Status: csi-attacher; ready: true; restarts: 0
+  Status: csi-provisioner; ready: true; restarts: 0
+  Status: csi-resizer; ready: true; restarts: 0
+  Status: csi-snapshotter; ready: true; restarts: 0
+  Status: liveness-probe; ready: true; restarts: 0
+  Status: vsphere-csi-controller; ready: true; restarts: 0
+  Status: vsphere-syncer; ready: true; restarts: 0
+Component: vmware-system-csi/vsphere-csi-node-8l7kx
+  Node: qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b; phase: Running
+  Container: node-driver-registrar; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ac6a0e886aa3d6da9c46e7cf7d6d3aea27be2d11e752b4087b4a1d15ebae96bc
+  Container: vsphere-csi-node; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ba73292d76f586700af37146aabaf5cf720670d8062fd6d375d3b7f1f2d2218c
+  Container: liveness-probe; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:cefcc91ddbb0a98e7ab5952b294bd9409732b6f719868fab1ed2cb709c05b290
+  Status: liveness-probe; ready: true; restarts: 0
+  Status: node-driver-registrar; ready: true; restarts: 5
+  Status: vsphere-csi-node; ready: true; restarts: 0
+Component: vmware-system-csi/vsphere-csi-node-hvpd5
+  Node: qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2; phase: Running
+  Container: node-driver-registrar; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ac6a0e886aa3d6da9c46e7cf7d6d3aea27be2d11e752b4087b4a1d15ebae96bc
+  Container: vsphere-csi-node; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ba73292d76f586700af37146aabaf5cf720670d8062fd6d375d3b7f1f2d2218c
+  Container: liveness-probe; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:cefcc91ddbb0a98e7ab5952b294bd9409732b6f719868fab1ed2cb709c05b290
+  Status: liveness-probe; ready: true; restarts: 0
+  Status: node-driver-registrar; ready: true; restarts: 3
+  Status: vsphere-csi-node; ready: true; restarts: 0
+Component: vmware-system-csi/vsphere-csi-node-mbb2l
+  Node: qa-cluster-02-4bcqt-fp65t; phase: Running
+  Container: node-driver-registrar; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ac6a0e886aa3d6da9c46e7cf7d6d3aea27be2d11e752b4087b4a1d15ebae96bc
+  Container: vsphere-csi-node; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ba73292d76f586700af37146aabaf5cf720670d8062fd6d375d3b7f1f2d2218c
+  Container: liveness-probe; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:cefcc91ddbb0a98e7ab5952b294bd9409732b6f719868fab1ed2cb709c05b290
+  Status: liveness-probe; ready: true; restarts: 0
+  Status: node-driver-registrar; ready: true; restarts: 5
+  Status: vsphere-csi-node; ready: true; restarts: 0
+Component: vmware-system-csi/vsphere-csi-node-xhh2n
+  Node: qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb; phase: Running
+  Container: node-driver-registrar; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ac6a0e886aa3d6da9c46e7cf7d6d3aea27be2d11e752b4087b4a1d15ebae96bc
+  Container: vsphere-csi-node; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ba73292d76f586700af37146aabaf5cf720670d8062fd6d375d3b7f1f2d2218c
+  Container: liveness-probe; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:cefcc91ddbb0a98e7ab5952b294bd9409732b6f719868fab1ed2cb709c05b290
+  Status: liveness-probe; ready: true; restarts: 0
+  Status: node-driver-registrar; ready: true; restarts: 4
+  Status: vsphere-csi-node; ready: true; restarts: 0
+Component: vmware-system-csi/vsphere-csi-node-zd67m
+  Node: qa-cluster-02-4bcqt-l5nnf; phase: Running
+  Container: node-driver-registrar; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ac6a0e886aa3d6da9c46e7cf7d6d3aea27be2d11e752b4087b4a1d15ebae96bc
+  Container: vsphere-csi-node; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ba73292d76f586700af37146aabaf5cf720670d8062fd6d375d3b7f1f2d2218c
+  Container: liveness-probe; image: localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:cefcc91ddbb0a98e7ab5952b294bd9409732b6f719868fab1ed2cb709c05b290
+  Status: liveness-probe; ready: true; restarts: 0
+  Status: node-driver-registrar; ready: true; restarts: 0
+  Status: vsphere-csi-node; ready: true; restarts: 0
+Component: vmware-system-helm/helm-controller-86d7c998d6-jhg8k
+  Node: qa-cluster-02-4bcqt-fp65t; phase: Running
+  Container: manager; image: projects.packages.broadcom.com/vsphere/supervisor/vks-standard-packages/3.7.0-20260618/vks-addons@sha256:f27d58b7002f573be61d83115f49ef8b6f6e60c5391454164bfa4e6871965f8e
+  Status: manager; ready: true; restarts: 0
+Component: vmware-system-helm/source-controller-678df766b8-rkzh4
+  Node: qa-cluster-02-4bcqt-fp65t; phase: Running
+  Container: manager; image: projects.packages.broadcom.com/vsphere/supervisor/vks-standard-packages/3.7.0-20260618/vks-addons@sha256:4aa14e945eb7cf5df3d954be6f2db08731b1fb5b9125f56bb5b4b1e2e4605069
+  Status: manager; ready: true; restarts: 0
+
+-------------------------------------------------------------------------------------------
+| 20. CNI AND CSI CONFIGURATION SETTINGS - qa-cluster-02:qa-cluster-02                    |
+-------------------------------------------------------------------------------------------
+Explicit ConfigMap settings follow; omitted settings do not establish effective defaults.
+Secret contents and node-local CNI files are not collected.
+
+ConfigMap: kube-system/antrea-agent-tweaker
+Available keys: antrea-agent-tweaker.conf
+
+ConfigMap: kube-system/antrea-ca
+Available keys: ca.crt
+
+ConfigMap: kube-system/antrea-cluster-identity
+Available keys: uuid
+
+ConfigMap: kube-system/antrea-config
+Available keys: antrea-agent.conf, antrea-cni.conflist, antrea-controller.conf
+Setting: antrea-agent.conf
+featureGates:
+  AntreaProxy: true
+  Traceflow: true
+  PacketCapture: false
+  AntreaPolicy: true
+  FlowExporter: false
+  NetworkPolicyStats: true
+  Egress: true
+  AntreaIPAM: false
+  Multicast: true
+  ServiceExternalIP: true
+  SecondaryNetwork: false
+  TrafficControl: false
+  SupportBundleCollection: false
+  CleanupStaleUDPSvcConntrack: true
+  NodeLatencyMonitor: false
+  EgressSeparateSubnet: true
+trafficEncapMode: encap
+noSNAT: false
+tunnelType: geneve
+trafficEncryptionMode: none
+defaultMTU: 0
+serviceCIDR: 10.96.0.0/12
+nodePortLocal:
+  enable: true
+  portRange: 61000-62000
+multicast:
+  enable: false
+  igmpQueryInterval: 125s
+antreaProxy:
+  enable: true
+  proxyAll: false
+  nodePortAddresses: []
+  skipServices: []
+  defaultLoadBalancerMode: nat
+  disableServiceHealthCheckServer: false
+Setting: antrea-controller.conf
+featureGates:
+  Traceflow: true
+  AntreaPolicy: true
+  NetworkPolicyStats: true
+  Multicast: true
+  Egress: true
+  AntreaIPAM: false
+  SupportBundleCollection: false
+  AdminNetworkPolicy: false
+
+ConfigMap: kube-system/kube-proxy
+Available keys: config.conf, kubeconfig.conf
+
+ConfigMap: vmware-system-csi/csi-feature-states
+Available keys: block-volume-snapshot, cnsmgr-suspend-create-volume, csi-sv-feature-states-replication, fake-attach, file-volume, improved-csi-idempotency, list-volumes, online-volume-extend, storage-quota-m2, sv-pvc-snapshot-protection-finalizer, tkgs-ha, trigger-csi-fullsync, volume-extend, volume-health, workload-domain-isolation
+Setting: block-volume-snapshot
+true
+Setting: cnsmgr-suspend-create-volume
+true
+Setting: csi-sv-feature-states-replication
+true
+Setting: fake-attach
+true
+Setting: file-volume
+true
+Setting: improved-csi-idempotency
+true
+Setting: list-volumes
+true
+Setting: online-volume-extend
+true
+Setting: storage-quota-m2
+true
+Setting: sv-pvc-snapshot-protection-finalizer
+true
+Setting: tkgs-ha
+true
+Setting: trigger-csi-fullsync
+false
+Setting: volume-extend
+true
+Setting: volume-health
+true
+Setting: workload-domain-isolation
+true
+
+ConfigMap: vmware-system-csi/internal-feature-states.csi.vsphere.vmware.com
+Available keys: block-volume-snapshot, cnsmgr-suspend-create-volume, csi-sv-feature-states-replication, csi-windows-support, file-volume, linked-clone-support, online-volume-extend, sv-pvc-snapshot-protection-finalizer, tkgs-ha, workload-domain-isolation
+Setting: block-volume-snapshot
+true
+Setting: cnsmgr-suspend-create-volume
+true
+Setting: csi-sv-feature-states-replication
+false
+Setting: csi-windows-support
+true
+Setting: file-volume
+true
+Setting: linked-clone-support
+true
+Setting: online-volume-extend
+true
+Setting: sv-pvc-snapshot-protection-finalizer
+false
+Setting: tkgs-ha
+true
+Setting: workload-domain-isolation
+true
+
+ConfigMap: vmware-system-csi/pvcsi-config
+Available keys: cns-csi.conf
+bindAddress: 0.0.0.0
+clusterCIDR: 10.95.0.0/16
+detectLocalMode: ""
+healthzBindAddress: ""
+metricsBindAddress: ""
+mode: ""
+CNI plugin configuration: kube-system/antrea-config
+Network: antrea; CNI specification: 0.3.0
+Plugin: antrea; IPAM: host-local; MTU: <not explicit>; capabilities: {}
+Plugin: portmap; IPAM: <none>; MTU: <not explicit>; capabilities: {"portMappings":true}
+Plugin: bandwidth; IPAM: <none>; MTU: <not explicit>; capabilities: {"bandwidth":true}
+CSI configuration: vmware-system-csi/pvcsi-config
+port = 6443
+cluster-distribution = "TKGService"
+No resources found
+NAME                                                 HEALTHY   LAST HEARTBEAT
+qa-cluster-02-4bcqt-fp65t                            True      43s
+qa-cluster-02-4bcqt-l5nnf                            True      41s
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b   True      39s
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2   True      26s
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb   True      2s
+NAME                HEALTHY   LAST HEARTBEAT
+antrea-controller   True      52s
+No resources found
+No resources found
+No resources found
+
+-------------------------------------------------------------------------------------------
+| 21. CSI DRIVERS, NODE REGISTRATION AND ATTACHMENTS - qa-cluster-02:qa-cluster-02        |
+-------------------------------------------------------------------------------------------
+
+CSI driver: csi.vsphere.vmware.com
+Settings: {"attachRequired":true,"fsGroupPolicy":"ReadWriteOnceWithFSType","podInfoOnMount":false,"requiresRepublish":false,"seLinuxMount":false,"storageCapacity":true,"volumeLifecycleModes":["Persistent"]}
+Node: qa-cluster-02-4bcqt-fp65t
+Driver: csi.vsphere.vmware.com
+Driver node ID: qa-cluster-02-4bcqt-fp65t
+Topology keys: topology.kubernetes.io/zone
+Volume limit: 59
+
+Node: qa-cluster-02-4bcqt-l5nnf
+Driver: csi.vsphere.vmware.com
+Driver node ID: qa-cluster-02-4bcqt-l5nnf
+Topology keys: topology.kubernetes.io/zone
+Volume limit: 59
+
+Node: qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b
+Driver: csi.vsphere.vmware.com
+Driver node ID: qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b
+Topology keys: topology.kubernetes.io/zone
+Volume limit: 59
+
+Node: qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2
+Driver: csi.vsphere.vmware.com
+Driver node ID: qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2
+Topology keys: topology.kubernetes.io/zone
+Volume limit: 59
+
+Node: qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb
+Driver: csi.vsphere.vmware.com
+Driver node ID: qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb
+Topology keys: topology.kubernetes.io/zone
+Volume limit: 59
+
+ATTACHMENT   DRIVER   NODE   PV    ATTACHED   ATTACH-ERROR   DETACH-ERROR
+NAMESPACE           NAME          STORAGECLASS                              CAPACITY              MAX-VOLUME            TOPOLOGY
+vmware-system-csi   csisc-mncdh   vsan-default-storage-policy-latebinding   9223372036854775807   9223372036854775807   map[matchLabels:map[topology.kubernetes.io/zone:lab-zone-01]]
+NAME                         DRIVER                   DELETIONPOLICY   AGE
+volumesnapshotclass-delete   csi.vsphere.vmware.com   Delete           7m55s
+No resources found
+No resources found
+
+-------------------------------------------------------------------------------------------
+| 22. RECENT WARNING EVENTS - qa-cluster-02:qa-cluster-02                                 |
+-------------------------------------------------------------------------------------------
+Events currently retained by the API; this is not a historical audit log.
+NAMESPACE            OBJECT-KIND   OBJECT                                              REASON                COUNT    FIRST-SEEN             LAST-SEEN              EVENT-TIME                    SERIES-LAST   MESSAGE
+default              Node          qa-cluster-02-4bcqt-fp65t                           InvalidDiskCapacity   1        2026-11-30T22:31:44Z   2026-11-30T22:31:44Z   <nil>                         <none>        invalid capacity 0 on image filesystem
+default              Node          qa-cluster-02-4bcqt-fp65t                           InvalidDiskCapacity   1        2026-11-30T22:31:34Z   2026-11-30T22:31:34Z   <nil>                         <none>        invalid capacity 0 on image filesystem
+kube-system          Pod           kube-scheduler-qa-cluster-02-4bcqt-fp65t            Unhealthy             2        2026-11-30T22:31:45Z   2026-11-30T22:31:45Z   <nil>                         <none>        Readiness probe failed: HTTP probe failed with statuscode: 500
+kube-system          Pod           etcd-qa-cluster-02-4bcqt-fp65t                      NodeNotReady          1        2026-11-30T22:31:49Z   2026-11-30T22:31:49Z   <nil>                         <none>        Node is not ready
+kube-system          Pod           coredns-56b966f5f8-rr8n2                            FailedScheduling      1        2026-11-30T22:31:50Z   2026-11-30T22:31:50Z   <nil>                         <none>        0/1 nodes are available: 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+kube-system          Pod           coredns-56b966f5f8-jg2lr                            FailedScheduling      1        2026-11-30T22:31:50Z   2026-11-30T22:31:50Z   <nil>                         <none>        0/1 nodes are available: 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+kube-system          Pod           coredns-74754687d6-98xzx                            FailedScheduling      1        2026-11-30T22:31:59Z   2026-11-30T22:31:59Z   <nil>                         <none>        0/1 nodes are available: 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+kube-system          Pod           metrics-server-5f4545cf6c-p2d8c                     FailedScheduling      1        2026-11-30T22:32:23Z   2026-11-30T22:32:23Z   <nil>                         <none>        0/1 nodes are available: 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+kube-system          Pod           snapshot-controller-6b9d846488-9m2kb                FailedScheduling      1        2026-11-30T22:32:23Z   2026-11-30T22:32:23Z   <nil>                         <none>        0/1 nodes are available: 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+vmware-system-csi    Pod           vsphere-csi-controller-6b46cffd58-hmzr5             FailedScheduling      1        2026-11-30T22:32:23Z   2026-11-30T22:32:23Z   <nil>                         <none>        0/1 nodes are available: 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+kube-system          Pod           kube-apiserver-qa-cluster-02-4bcqt-fp65t            Unhealthy             18       2026-11-30T22:32:35Z   2026-11-30T22:35:21Z   <nil>                         <none>        Readiness probe failed: HTTP probe failed with statuscode: 500
+vmware-system-csi    Pod           vsphere-csi-node-mbb2l                              BackOff               9        2026-11-30T22:32:42Z   2026-11-30T22:35:44Z   <nil>                         <none>        Back-off restarting failed container node-driver-registrar in pod vsphere-csi-node-mbb2l_vmware-system-csi(16520c1f-fea1-4862-9ada-52741788f09b)
+vmware-system-helm   Pod           helm-controller-86d7c998d6-jhg8k                    FailedScheduling      1        2026-11-30T22:32:55Z   2026-11-30T22:32:55Z   <nil>                         <none>        0/4 nodes are available: 4 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+vmware-system-helm   Pod           source-controller-678df766b8-rkzh4                  FailedScheduling      1        2026-11-30T22:32:55Z   2026-11-30T22:32:55Z   <nil>                         <none>        0/4 nodes are available: 4 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+kube-system          Pod           antrea-controller-79b5754985-ssbg5                  FailedScheduling      1        2026-11-30T22:32:57Z   2026-11-30T22:32:57Z   <nil>                         <none>        0/4 nodes are available: 4 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+kube-system          Pod           kube-apiserver-qa-cluster-02-4bcqt-fp65t            Unhealthy             2        2026-11-30T22:33:02Z   2026-11-30T22:33:22Z   <nil>                         <none>        Liveness probe failed: HTTP probe failed with statuscode: 500
+kube-system          Pod           kube-controller-manager-qa-cluster-02-4bcqt-fp65t   Unhealthy             1        2026-11-30T22:33:20Z   2026-11-30T22:33:20Z   <nil>                         <none>        Liveness probe failed: Get "https://127.0.0.1:10257/healthz": dial tcp 127.0.0.1:10257: connect: connection refused
+kube-system          Pod           kube-scheduler-qa-cluster-02-4bcqt-fp65t            Unhealthy             1        2026-11-30T22:33:24Z   2026-11-30T22:33:24Z   <nil>                         <none>        Readiness probe failed: Get "https://127.0.0.1:10259/readyz": dial tcp 127.0.0.1:10259: connect: connection refused
+vmware-system-helm   Pod           helm-controller-86d7c998d6-jhg8k                    FailedScheduling      <none>   <nil>                  <nil>                  2026-11-30T22:33:27.801320Z   <none>        0/4 nodes are available: 4 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+vmware-system-helm   Pod           source-controller-678df766b8-rkzh4                  FailedScheduling      <none>   <nil>                  <nil>                  2026-11-30T22:33:27.801578Z   <none>        0/4 nodes are available: 4 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+kube-system          Pod           coredns-56b966f5f8-rr8n2                            FailedScheduling      <none>   <nil>                  <nil>                  2026-11-30T22:33:27.814076Z   <none>        0/4 nodes are available: 4 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+vmware-system-csi    Pod           vsphere-csi-controller-6b46cffd58-hmzr5             FailedScheduling      <none>   <nil>                  <nil>                  2026-11-30T22:33:27.768011Z   <none>        0/4 nodes are available: 4 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+kube-system          Pod           coredns-56b966f5f8-jg2lr                            FailedScheduling      <none>   <nil>                  <nil>                  2026-11-30T22:33:27.806120Z   <none>        0/4 nodes are available: 4 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+kube-system          Pod           coredns-74754687d6-98xzx                            FailedScheduling      <none>   <nil>                  <nil>                  2026-11-30T22:33:27.821502Z   <none>        0/4 nodes are available: 4 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+kube-system          Pod           metrics-server-5f4545cf6c-p2d8c                     FailedScheduling      <none>   <nil>                  <nil>                  2026-11-30T22:33:27.825389Z   <none>        0/4 nodes are available: 4 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+kube-system          Pod           antrea-controller-79b5754985-ssbg5                  FailedScheduling      <none>   <nil>                  <nil>                  2026-11-30T22:33:27.806002Z   <none>        0/4 nodes are available: 4 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+kube-system          Pod           snapshot-controller-6b9d846488-9m2kb                FailedScheduling      <none>   <nil>                  <nil>                  2026-11-30T22:33:27.801689Z   <none>        0/4 nodes are available: 4 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+vmware-system-csi    Pod           vsphere-csi-node-8l7kx                              BackOff               7        2026-11-30T22:33:33Z   2026-11-30T22:36:00Z   <nil>                         <none>        Back-off restarting failed container node-driver-registrar in pod vsphere-csi-node-8l7kx_vmware-system-csi(b68a5201-d400-441b-a693-955bb8426df0)
+kube-system          Pod           antrea-agent-dvb6k                                  Unhealthy             7        2026-11-30T22:33:40Z   2026-11-30T22:34:35Z   <nil>                         <none>        Readiness probe failed: HTTP probe failed with statuscode: 500
+kube-system          Pod           antrea-agent-64mm7                                  Unhealthy             7        2026-11-30T22:33:47Z   2026-11-30T22:34:47Z   <nil>                         <none>        Readiness probe failed: HTTP probe failed with statuscode: 500
+kube-system          Pod           coredns-56b966f5f8-rr8n2                            Unhealthy             2        2026-11-30T22:34:02Z   2026-11-30T22:34:33Z   <nil>                         <none>        Readiness probe failed: Get "http://10.95.0.3:8181/ready": dial tcp 10.95.0.3:8181: connect: connection refused
+vmware-system-csi    Pod           vsphere-csi-node-xhh2n                              BackOff               7        2026-11-30T22:34:07Z   2026-11-30T22:34:54Z   <nil>                         <none>        Back-off restarting failed container node-driver-registrar in pod vsphere-csi-node-xhh2n_vmware-system-csi(dbd10883-92f3-4dee-b701-8729792072a7)
+kube-system          Pod           antrea-agent-kzf6m                                  Unhealthy             3        2026-11-30T22:34:21Z   2026-11-30T22:34:41Z   <nil>                         <none>        Readiness probe failed: HTTP probe failed with statuscode: 500
+kube-system          Pod           etcd-qa-cluster-02-4bcqt-fp65t                      Unhealthy             5        2026-11-30T22:34:39Z   2026-11-30T22:35:18Z   <nil>                         <none>        Readiness probe failed: HTTP probe failed with statuscode: 503
+kube-system          Pod           antrea-controller-79b5754985-ssbg5                  Unhealthy             1        2026-11-30T22:34:40Z   2026-11-30T22:34:40Z   <nil>                         <none>        Liveness probe failed: Get "https://localhost:10349/livez": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+kube-system          Pod           kube-proxy-bjsnj                                    Failed                4        2026-11-30T22:34:49Z   2026-11-30T22:35:17Z   <nil>                         <none>        Error: services have not yet been read at least once, cannot construct envvars
+vmware-system-csi    Pod           vsphere-csi-node-zd67m                              Failed                2        2026-11-30T22:34:50Z   2026-11-30T22:35:21Z   <nil>                         <none>        Error: services have not yet been read at least once, cannot construct envvars
+vmware-system-helm   Pod           source-controller-678df766b8-rkzh4                  Unhealthy             1        2026-11-30T22:34:52Z   2026-11-30T22:34:52Z   <nil>                         <none>        Readiness probe failed: Get "http://10.95.0.4:9090/": dial tcp 10.95.0.4:9090: connect: connection refused
+kube-system          Pod           kube-apiserver-qa-cluster-02-4bcqt-l5nnf            Unhealthy             9        2026-11-30T22:34:56Z   2026-11-30T22:35:28Z   <nil>                         <none>        Readiness probe failed: HTTP probe failed with statuscode: 500
+kube-system          Pod           antrea-agent-tctkt                                  Failed                4        2026-11-30T22:34:58Z   2026-11-30T22:35:24Z   <nil>                         <none>        Error: services have not yet been read at least once, cannot construct envvars
+vmware-system-csi    Pod           vsphere-csi-node-hvpd5                              BackOff               4        2026-11-30T22:35:00Z   2026-11-30T22:35:37Z   <nil>                         <none>        Back-off restarting failed container node-driver-registrar in pod vsphere-csi-node-hvpd5_vmware-system-csi(275500eb-fe6d-44a3-949e-18c4aac11ff7)
+vmware-system-csi    Pod           vsphere-csi-node-zd67m                              Failed                2        2026-11-30T22:35:10Z   2026-11-30T22:35:21Z   <nil>                         <none>        Error: services have not yet been read at least once, cannot construct envvars
+vmware-system-csi    Pod           vsphere-csi-node-zd67m                              Failed                2        2026-11-30T22:35:20Z   2026-11-30T22:35:21Z   <nil>                         <none>        Error: services have not yet been read at least once, cannot construct envvars
+kube-system          Pod           kube-apiserver-qa-cluster-02-4bcqt-l5nnf            Unhealthy             2        2026-11-30T22:35:20Z   2026-11-30T22:35:28Z   <nil>                         <none>        Liveness probe failed: HTTP probe failed with statuscode: 500
+
+-------------------------------------------------------------------------------------------
+| 23. CURRENT RESOURCE USAGE - qa-cluster-02:qa-cluster-02                                |
+-------------------------------------------------------------------------------------------
+NAME                                                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+qa-cluster-02-4bcqt-fp65t                            216m         11%      1843Mi          30%         
+qa-cluster-02-4bcqt-l5nnf                            71m          3%       996Mi           16%         
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b   16m          0%       535Mi           8%          
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2   26m          1%       537Mi           8%          
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb   17m          0%       540Mi           8%          
+NAMESPACE                      NAME                                                CPU(cores)   MEMORY(bytes)   
+kube-system                    antrea-agent-64mm7                                  8m           89Mi            
+kube-system                    antrea-agent-759zk                                  11m          86Mi            
+kube-system                    antrea-agent-dvb6k                                  14m          89Mi            
+kube-system                    antrea-agent-kzf6m                                  6m           88Mi            
+kube-system                    antrea-agent-tctkt                                  7m           87Mi            
+kube-system                    antrea-controller-79b5754985-ssbg5                  7m           45Mi            
+kube-system                    coredns-74754687d6-98xzx                            1m           11Mi            
+kube-system                    coredns-74754687d6-krzhv                            1m           11Mi            
+kube-system                    etcd-qa-cluster-02-4bcqt-fp65t                      25m          127Mi           
+kube-system                    etcd-qa-cluster-02-4bcqt-l5nnf                      21m          108Mi           
+kube-system                    kube-apiserver-qa-cluster-02-4bcqt-fp65t            78m          533Mi           
+kube-system                    kube-apiserver-qa-cluster-02-4bcqt-l5nnf            22m          301Mi           
+kube-system                    kube-controller-manager-qa-cluster-02-4bcqt-fp65t   7m           64Mi            
+kube-system                    kube-controller-manager-qa-cluster-02-4bcqt-l5nnf   1m           14Mi            
+kube-system                    kube-proxy-6fc6q                                    1m           12Mi            
+kube-system                    kube-proxy-9qpwp                                    1m           12Mi            
+kube-system                    kube-proxy-bjsnj                                    1m           11Mi            
+kube-system                    kube-proxy-dshnh                                    5m           12Mi            
+kube-system                    kube-proxy-sr6xf                                    1m           12Mi            
+kube-system                    kube-scheduler-qa-cluster-02-4bcqt-fp65t            4m           24Mi            
+kube-system                    kube-scheduler-qa-cluster-02-4bcqt-l5nnf            3m           20Mi            
+kube-system                    metrics-server-5f4545cf6c-p2d8c                     2m           20Mi            
+kube-system                    snapshot-controller-6b9d846488-9m2kb                1m           7Mi             
+secretgen-controller           secretgen-controller-67dd765c8d-7zcn2               1m           10Mi            
+tkg-system                     kapp-controller-6f6777c4-vsls6                      7m           65Mi            
+vmware-system-auth             guest-cluster-auth-svc-ktx26                        1m           5Mi             
+vmware-system-auth             guest-cluster-auth-svc-wnf85                        2m           2Mi             
+vmware-system-cloud-provider   guest-cluster-cloud-provider-8579d77b7-z88wf        3m           21Mi            
+vmware-system-csi              vsphere-csi-controller-6b46cffd58-hmzr5             3m           66Mi            
+vmware-system-csi              vsphere-csi-node-8l7kx                              1m           20Mi            
+vmware-system-csi              vsphere-csi-node-hvpd5                              1m           20Mi            
+vmware-system-csi              vsphere-csi-node-mbb2l                              1m           20Mi            
+vmware-system-csi              vsphere-csi-node-xhh2n                              1m           20Mi            
+vmware-system-csi              vsphere-csi-node-zd67m                              1m           20Mi            
+vmware-system-helm             helm-controller-86d7c998d6-jhg8k                    1m           14Mi            
+vmware-system-helm             source-controller-678df766b8-rkzh4                  1m           16Mi            
+
+-------------------------------------------------------------------------------------------
+| 24. NAMESPACE POD IMAGE - qa-cluster-02:qa-cluster-02                                   |
+-------------------------------------------------------------------------------------------
+Configured images; one row per regular, init or ephemeral container.
+NAMESPACE                    | POD                                               | CONTAINER IMAGE                                                                                                                                                          
+-----------------------------+---------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+kube-system                  | antrea-agent-64mm7                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-64mm7                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-64mm7                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-64mm7                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-64mm7                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-759zk                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-759zk                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-759zk                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-759zk                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-759zk                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-dvb6k                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-dvb6k                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-dvb6k                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-dvb6k                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-dvb6k                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-kzf6m                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-kzf6m                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-kzf6m                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-kzf6m                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-kzf6m                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-tctkt                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-tctkt                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-tctkt                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-tctkt                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-agent-tctkt                                | localhost:5000/tkg/packages/core/antrea@sha256:ecb4ea8582f885d30601134665fac5af1310253638077940abdd9630bc13a418
+kube-system                  | antrea-controller-79b5754985-ssbg5                | localhost:5000/tkg/packages/core/antrea@sha256:6a7ef865f3fc8867b2992241fe9266bdb4ff72fe9bd2a9455787455ed0efecf3
+kube-system                  | coredns-74754687d6-98xzx                          | localhost:5000/vmware.io/coredns:v1.13.1_vmware.4-fips
+kube-system                  | coredns-74754687d6-krzhv                          | localhost:5000/vmware.io/coredns:v1.13.1_vmware.4-fips
+kube-system                  | etcd-qa-cluster-02-4bcqt-fp65t                    | localhost:5000/vmware.io/etcd:v3.5.31_vmware.3-fips
+kube-system                  | etcd-qa-cluster-02-4bcqt-l5nnf                    | localhost:5000/vmware.io/etcd:v3.5.31_vmware.3-fips
+kube-system                  | kube-apiserver-qa-cluster-02-4bcqt-fp65t          | localhost:5000/vmware.io/kube-apiserver:v1.35.6_vmware.2
+kube-system                  | kube-apiserver-qa-cluster-02-4bcqt-l5nnf          | localhost:5000/vmware.io/kube-apiserver:v1.35.6_vmware.2
+kube-system                  | kube-controller-manager-qa-cluster-02-4bcqt-fp65t | localhost:5000/vmware.io/kube-controller-manager:v1.35.6_vmware.2
+kube-system                  | kube-controller-manager-qa-cluster-02-4bcqt-l5nnf | localhost:5000/vmware.io/kube-controller-manager:v1.35.6_vmware.2
+kube-system                  | kube-proxy-6fc6q                                  | localhost:5000/vmware.io/kube-proxy:v1.35.6_vmware.2
+kube-system                  | kube-proxy-9qpwp                                  | localhost:5000/vmware.io/kube-proxy:v1.35.6_vmware.2
+kube-system                  | kube-proxy-bjsnj                                  | localhost:5000/vmware.io/kube-proxy:v1.35.6_vmware.2
+kube-system                  | kube-proxy-dshnh                                  | localhost:5000/vmware.io/kube-proxy:v1.35.6_vmware.2
+kube-system                  | kube-proxy-sr6xf                                  | localhost:5000/vmware.io/kube-proxy:v1.35.6_vmware.2
+kube-system                  | kube-scheduler-qa-cluster-02-4bcqt-fp65t          | localhost:5000/vmware.io/kube-scheduler:v1.35.6_vmware.2
+kube-system                  | kube-scheduler-qa-cluster-02-4bcqt-l5nnf          | localhost:5000/vmware.io/kube-scheduler:v1.35.6_vmware.2
+kube-system                  | metrics-server-5f4545cf6c-p2d8c                   | localhost:5000/tkg/packages/core/metrics-server@sha256:a1d33fad1adb68ce226a7dbdea86213ee2862faee5ae7738eb78d6d602c04835
+kube-system                  | snapshot-controller-6b9d846488-9m2kb              | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:10e9bb15981bdcbdfe17c2e0719a53ca251610e624b264c9ed40217a39e3f108
+secretgen-controller         | secretgen-controller-67dd765c8d-7zcn2             | localhost:5000/tkg/packages/core/secretgen-controller@sha256:5035d2557843471781cd3e3d763b4be923c75cb8767039e6573fd667f9a36693
+tkg-system                   | kapp-controller-6f6777c4-vsls6                    | localhost:5000/tkg/packages/core/kapp-controller@sha256:517a2c732f1af463d27d5ca395e5d0a740d3d3477fd6269fad7c669a3d359b54
+tkg-system                   | kapp-controller-6f6777c4-vsls6                    | localhost:5000/tkg/packages/core/kapp-controller@sha256:517a2c732f1af463d27d5ca395e5d0a740d3d3477fd6269fad7c669a3d359b54
+tkg-system                   | kapp-controller-6f6777c4-vsls6                    | localhost:5000/tkg/packages/core/kapp-controller@sha256:517a2c732f1af463d27d5ca395e5d0a740d3d3477fd6269fad7c669a3d359b54
+vmware-system-auth           | guest-cluster-auth-svc-ktx26                      | localhost:5000/tkg/packages/core/guest-cluster-auth-service@sha256:825550236b90546ddc98ac3ef029cbe04c89026f3108bd4713f08526683878ce
+vmware-system-auth           | guest-cluster-auth-svc-wnf85                      | localhost:5000/tkg/packages/core/guest-cluster-auth-service@sha256:825550236b90546ddc98ac3ef029cbe04c89026f3108bd4713f08526683878ce
+vmware-system-cloud-provider | guest-cluster-cloud-provider-8579d77b7-z88wf      | localhost:5000/tkg/packages/core/vsphere-cpi@sha256:8c1a26323628e500789bb01a8be193677802132c0c06f720a16dec5347838591
+vmware-system-csi            | vsphere-csi-controller-6b46cffd58-hmzr5           | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:30c8305fa19cded20f762768afdd7bd22bdc58ad510d8882b56320941527ccbe
+vmware-system-csi            | vsphere-csi-controller-6b46cffd58-hmzr5           | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ba73292d76f586700af37146aabaf5cf720670d8062fd6d375d3b7f1f2d2218c
+vmware-system-csi            | vsphere-csi-controller-6b46cffd58-hmzr5           | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:973dd482f622f45b5e000fc12a6fceebf22fa2580ca0d1484c6988e508d4f48a
+vmware-system-csi            | vsphere-csi-controller-6b46cffd58-hmzr5           | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:cefcc91ddbb0a98e7ab5952b294bd9409732b6f719868fab1ed2cb709c05b290
+vmware-system-csi            | vsphere-csi-controller-6b46cffd58-hmzr5           | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:63a5dae347a4e62b14cbe20d8178f7d820514df5bb11b1f48009cdcea3a216b2
+vmware-system-csi            | vsphere-csi-controller-6b46cffd58-hmzr5           | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:f7af53b42b21b81f291aa58df4ad2f4d2d2dcf933757250840461316c977bcbe
+vmware-system-csi            | vsphere-csi-controller-6b46cffd58-hmzr5           | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:29fc521a0512929c09b69daf7fcf8029e6f02c74c51990d950329184731f7595
+vmware-system-csi            | vsphere-csi-node-8l7kx                            | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ac6a0e886aa3d6da9c46e7cf7d6d3aea27be2d11e752b4087b4a1d15ebae96bc
+vmware-system-csi            | vsphere-csi-node-8l7kx                            | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ba73292d76f586700af37146aabaf5cf720670d8062fd6d375d3b7f1f2d2218c
+vmware-system-csi            | vsphere-csi-node-8l7kx                            | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:cefcc91ddbb0a98e7ab5952b294bd9409732b6f719868fab1ed2cb709c05b290
+vmware-system-csi            | vsphere-csi-node-hvpd5                            | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ac6a0e886aa3d6da9c46e7cf7d6d3aea27be2d11e752b4087b4a1d15ebae96bc
+vmware-system-csi            | vsphere-csi-node-hvpd5                            | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ba73292d76f586700af37146aabaf5cf720670d8062fd6d375d3b7f1f2d2218c
+vmware-system-csi            | vsphere-csi-node-hvpd5                            | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:cefcc91ddbb0a98e7ab5952b294bd9409732b6f719868fab1ed2cb709c05b290
+vmware-system-csi            | vsphere-csi-node-mbb2l                            | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ac6a0e886aa3d6da9c46e7cf7d6d3aea27be2d11e752b4087b4a1d15ebae96bc
+vmware-system-csi            | vsphere-csi-node-mbb2l                            | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ba73292d76f586700af37146aabaf5cf720670d8062fd6d375d3b7f1f2d2218c
+vmware-system-csi            | vsphere-csi-node-mbb2l                            | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:cefcc91ddbb0a98e7ab5952b294bd9409732b6f719868fab1ed2cb709c05b290
+vmware-system-csi            | vsphere-csi-node-xhh2n                            | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ac6a0e886aa3d6da9c46e7cf7d6d3aea27be2d11e752b4087b4a1d15ebae96bc
+vmware-system-csi            | vsphere-csi-node-xhh2n                            | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ba73292d76f586700af37146aabaf5cf720670d8062fd6d375d3b7f1f2d2218c
+vmware-system-csi            | vsphere-csi-node-xhh2n                            | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:cefcc91ddbb0a98e7ab5952b294bd9409732b6f719868fab1ed2cb709c05b290
+vmware-system-csi            | vsphere-csi-node-zd67m                            | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ac6a0e886aa3d6da9c46e7cf7d6d3aea27be2d11e752b4087b4a1d15ebae96bc
+vmware-system-csi            | vsphere-csi-node-zd67m                            | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:ba73292d76f586700af37146aabaf5cf720670d8062fd6d375d3b7f1f2d2218c
+vmware-system-csi            | vsphere-csi-node-zd67m                            | localhost:5000/tkg/packages/core/vsphere-pv-csi@sha256:cefcc91ddbb0a98e7ab5952b294bd9409732b6f719868fab1ed2cb709c05b290
+vmware-system-helm           | helm-controller-86d7c998d6-jhg8k                  | projects.packages.broadcom.com/vsphere/supervisor/vks-standard-packages/3.7.0-20260618/vks-addons@sha256:f27d58b7002f573be61d83115f49ef8b6f6e60c5391454164bfa4e6871965f8e
+vmware-system-helm           | source-controller-678df766b8-rkzh4                | projects.packages.broadcom.com/vsphere/supervisor/vks-standard-packages/3.7.0-20260618/vks-addons@sha256:4aa14e945eb7cf5df3d954be6f2db08731b1fb5b9125f56bb5b4b1e2e4605069
+
+-------------------------------------------------------------------------------------------
+| FINAL RESULT - qa-cluster-02:qa-cluster-02                                              |
+-------------------------------------------------------------------------------------------
+Collection status  : Completed
+Writes attempted   : 0

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "script": "12-add-vpc-ip-blocks.sh",
+  "created": "2026-11-24-19-05-54",
+  "complete": true,
+  "targets": {
+    "nsx_manager": "mgmt-nsx.platformlab.vcf"
+  },
+  "context": {},
+  "requests": [
+    {
+      "name": "12 EXTERNAL_PAYLOAD",
+      "payload_file": "12-add-vpc-ip-blocks-external-payload.json",
+      "service": "nsx",
+      "request_path": "/infra/ip-blocks/mgmt-vpc-external",
+      "path": "/infra/ip-blocks/mgmt-vpc-external"
+    },
+    {
+      "name": "12 PRIVATE_PAYLOAD",
+      "payload_file": "12-add-vpc-ip-blocks-private-payload.json",
+      "service": "nsx",
+      "request_path": "/infra/ip-blocks/mgmt-vpc-private-trgw",
+      "path": "/infra/ip-blocks/mgmt-vpc-private-trgw"
+    }
+  ]
+}

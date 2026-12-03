@@ -1,0 +1,21 @@
+Deployment verification: scripts 11-15
+Output: /Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-configure-distributed-dedicated-transit-gateway-connectivity/output-2026-11-23
+Started: 2026-11-23-21-42-10
+PASS  [11] External connection
+PASS  [12] mgmt-vpc-external
+PASS  [12] mgmt-vpc-private-trgw
+PASS  [13] VNA cluster
+PASS  [14] Distributed transit gateway
+PASS  [14] Gateway external attachment
+PASS  [14] Gateway connectivity profile
+PASS  [15] VPC connectivity profile
+PASS  [14] Distributed transit gateway realization
+PASS  [14] Gateway connectivity profile realization
+PASS  [15] VPC connectivity profile realization
+PASS  [13] VNA cluster realization
+PASS  [13] VNA cluster health
+PASS  [13] VNA appliance configuration and membership
+PASS  [13] mgmt-nsx-vna01.platformlab.vcf readiness
+PASS  [13] mgmt-nsx-vna02.platformlab.vcf readiness
+Summary: PASS=16 FAIL=0 ERROR=0
+Saved report: /Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-configure-distributed-dedicated-transit-gateway-connectivity/output-2026-11-23/16-verify-vpc-distributed-connectivity.txt

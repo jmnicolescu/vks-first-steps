@@ -1,0 +1,12 @@
+[
+  {
+    "method": "POST",
+    "path": "/DistributedVirtualPortgroup/dvportgroup-341/Destroy_Task",
+    "name": "platformlab-cl01-vds01-pg-edge-uplink1"
+  },
+  {
+    "method": "POST",
+    "path": "/DistributedVirtualPortgroup/dvportgroup-342/Destroy_Task",
+    "name": "platformlab-cl01-vds01-pg-edge-uplink2"
+  }
+]

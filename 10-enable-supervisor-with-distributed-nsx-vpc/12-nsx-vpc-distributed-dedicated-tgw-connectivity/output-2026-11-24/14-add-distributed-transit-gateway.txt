@@ -1,0 +1,34 @@
+{
+  "display_name": "Distributed TGW",
+  "path": "/orgs/default/projects/default/transit-gateways/77CCBF71-7BB6-4912-8067-8CABBAD77A48",
+  "span": {
+    "span_path": "/infra/network-spans/default--a146454b-56d7-448f-9ccf-3d623566693b",
+    "type": "ClusterBasedSpan"
+  }
+}
+{
+  "display_name": "distributed-vlan-connection-208",
+  "path": "/orgs/default/projects/default/transit-gateways/77CCBF71-7BB6-4912-8067-8CABBAD77A48/attachments/789DE1B6-C9B8-45A3-835F-DE0DE30494D1",
+  "connection_path": "/infra/distributed-vlan-connections/FBB7A8DD-C5EE-4D7D-8CF9-315A6585E6E0"
+}
+{
+  "display_name": "distributed-tgw-connectivity-profile",
+  "path": "/orgs/default/projects/default/vpc-connectivity-profiles/66773936-D597-47D4-BB17-E4A398D7B367",
+  "transit_gateway_path": "/orgs/default/projects/default/transit-gateways/77CCBF71-7BB6-4912-8067-8CABBAD77A48",
+  "external_ip_blocks": [
+    "/infra/ip-blocks/mgmt-vpc-external"
+  ],
+  "private_tgw_ip_blocks": [
+    "/infra/ip-blocks/mgmt-vpc-private-trgw"
+  ],
+  "service_gateway": {
+    "enable": true,
+    "nat_config": {
+      "enable_default_snat": true,
+      "auto_snat_ip_block": "/infra/ip-blocks/mgmt-vpc-external"
+    },
+    "edge_cluster_paths": [
+      "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/450CB292-7D97-46A1-8A5C-D34485B58F59"
+    ]
+  }
+}

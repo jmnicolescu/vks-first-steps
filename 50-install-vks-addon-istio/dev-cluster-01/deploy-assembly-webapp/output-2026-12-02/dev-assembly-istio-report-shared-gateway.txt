@@ -1,0 +1,427 @@
+Application namespace: dev-assembly-istio | Cluster: dev-cluster-01 | Captured: 2026-12-02-21-01-20
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl config use-context dev-cluster-01:dev-cluster-01                                                                                               |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+Switched to context "dev-cluster-01:dev-cluster-01".
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get namespace dev-assembly-istio --show-labels                                                                                                 |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME                 STATUS   AGE   LABELS
+dev-assembly-istio   Active   30s   kubernetes.io/metadata.name=dev-assembly-istio,pod-security.kubernetes.io/audit=privileged,pod-security.kubernetes.io/enforce=privileged,pod-security.kubernetes.io/warn=privileged
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get all -n dev-assembly-istio -o wide                                                                                                          |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME                                       READY   STATUS    RESTARTS   AGE   IP           NODE                                                   NOMINATED NODE   READINESS GATES
+pod/assembly-deployment-5bf58ff599-2wlhf   1/1     Running   0          30s   10.95.5.21   dev-cluster-01-dev-cluster-01-np01-2k4rv-s8vtp-49mtk   <none>           <none>
+pod/assembly-deployment-5bf58ff599-rlfjm   1/1     Running   0          30s   10.95.3.23   dev-cluster-01-dev-cluster-01-np01-2k4rv-s8vtp-9zwvt   <none>           <none>
+pod/assembly-deployment-5bf58ff599-w728w   1/1     Running   0          30s   10.95.4.18   dev-cluster-01-dev-cluster-01-np01-2k4rv-s8vtp-zd8mv   <none>           <none>
+
+NAME                       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/assembly-service   ClusterIP   10.103.100.64   <none>        8080/TCP   30s   app=assembly-webapp
+
+NAME                                  READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS        IMAGES                               SELECTOR
+deployment.apps/assembly-deployment   3/3     3            3           30s   assembly-webapp   jmnicolescu/assembly-webapp:latest   app=assembly-webapp
+
+NAME                                             DESIRED   CURRENT   READY   AGE   CONTAINERS        IMAGES                               SELECTOR
+replicaset.apps/assembly-deployment-5bf58ff599   3         3         3       30s   assembly-webapp   jmnicolescu/assembly-webapp:latest   app=assembly-webapp,pod-template-hash=5bf58ff599
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get pods -n dev-assembly-istio -o custom-columns='POD:.metadata.name,IMAGES:.spec.containers[*].image'                                         |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+POD                                    IMAGES
+assembly-deployment-5bf58ff599-2wlhf   jmnicolescu/assembly-webapp:latest
+assembly-deployment-5bf58ff599-rlfjm   jmnicolescu/assembly-webapp:latest
+assembly-deployment-5bf58ff599-w728w   jmnicolescu/assembly-webapp:latest
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get endpointslices -n dev-assembly-istio -o wide                                                                                               |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME                     ADDRESSTYPE   PORTS   ENDPOINTS                          AGE
+assembly-service-lqgp8   IPv4          8080    10.95.5.21,10.95.4.18,10.95.3.23   30s
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get gatewayclass                                                                                                                               |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME           CONTROLLER                    ACCEPTED   AGE
+istio          istio.io/gateway-controller   True       30m
+istio-remote   istio.io/unmanaged-gateway    True       30m
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get gateways.gateway.networking.k8s.io -A                                                                                                      |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAMESPACE       NAME            CLASS   ADDRESS          PROGRAMMED   AGE
+istio-gateway   istio-gateway   istio   192.168.208.14   True         29m
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Gateway summary: namespace, name, class, requested and assigned addresses, current conditions                                                          |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAMESPACE      GATEWAY        CLASS  REQUESTED_ADDRESS  ASSIGNED_ADDRESS  ACCEPTED  PROGRAMMED
+istio-gateway  istio-gateway  istio  Automatic          192.168.208.14    True      True
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Gateway listener summary: all namespaces and Gateways                                                                                                  |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAMESPACE      GATEWAY        LISTENER  PROTOCOL  PORT  HOSTNAME           CERTIFICATE_SECRET                      ATTACHED_ROUTES  ACCEPTED  PROGRAMMED  RESOLVED_REFS
+istio-gateway  istio-gateway  http      HTTP      80    All                -                                       1                True      True        True
+istio-gateway  istio-gateway  https     HTTPS     443   *.platformlab.vcf  istio-gateway/platformlab-wildcard-tls  1                True      True        True
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get gateways.gateway.networking.k8s.io -A -o yaml                                                                                              |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+apiVersion: v1
+items:
+- apiVersion: gateway.networking.k8s.io/v1
+  kind: Gateway
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"gateway.networking.k8s.io/v1","kind":"Gateway","metadata":{"annotations":{},"name":"istio-gateway","namespace":"istio-gateway"},"spec":{"gatewayClassName":"istio","listeners":[{"allowedRoutes":{"namespaces":{"from":"All"}},"name":"http","port":80,"protocol":"HTTP"},{"allowedRoutes":{"namespaces":{"from":"All"}},"hostname":"*.platformlab.vcf","name":"https","port":443,"protocol":"HTTPS","tls":{"certificateRefs":[{"kind":"Secret","name":"platformlab-wildcard-tls"}],"mode":"Terminate"}}]}}
+    creationTimestamp: "2026-12-02T19:31:29Z"
+    generation: 1
+    name: istio-gateway
+    namespace: istio-gateway
+    resourceVersion: "623604"
+    uid: bca94dd9-b83b-4925-8fbc-46e6314d8860
+  spec:
+    gatewayClassName: istio
+    listeners:
+    - allowedRoutes:
+        namespaces:
+          from: All
+      name: http
+      port: 80
+      protocol: HTTP
+    - allowedRoutes:
+        namespaces:
+          from: All
+      hostname: '*.platformlab.vcf'
+      name: https
+      port: 443
+      protocol: HTTPS
+      tls:
+        certificateRefs:
+        - group: ""
+          kind: Secret
+          name: platformlab-wildcard-tls
+        mode: Terminate
+  status:
+    addresses:
+    - type: IPAddress
+      value: 192.168.208.14
+    conditions:
+    - lastTransitionTime: "2026-12-02T19:31:29Z"
+      message: Resource accepted
+      observedGeneration: 1
+      reason: Accepted
+      status: "True"
+      type: Accepted
+    - lastTransitionTime: "2026-12-02T19:31:45Z"
+      message: Resource programmed, assigned to service(s) istio-gateway-istio.istio-gateway.svc.cluster.local:443
+        and istio-gateway-istio.istio-gateway.svc.cluster.local:80
+      observedGeneration: 1
+      reason: Programmed
+      status: "True"
+      type: Programmed
+    listeners:
+    - attachedRoutes: 1
+      conditions:
+      - lastTransitionTime: "2026-12-02T19:31:29Z"
+        message: No errors found
+        observedGeneration: 1
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      - lastTransitionTime: "2026-12-02T19:31:29Z"
+        message: No errors found
+        observedGeneration: 1
+        reason: NoConflicts
+        status: "False"
+        type: Conflicted
+      - lastTransitionTime: "2026-12-02T19:31:29Z"
+        message: No errors found
+        observedGeneration: 1
+        reason: Programmed
+        status: "True"
+        type: Programmed
+      - lastTransitionTime: "2026-12-02T19:31:29Z"
+        message: No errors found
+        observedGeneration: 1
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      name: http
+      supportedKinds:
+      - group: gateway.networking.k8s.io
+        kind: HTTPRoute
+      - group: gateway.networking.k8s.io
+        kind: GRPCRoute
+    - attachedRoutes: 1
+      conditions:
+      - lastTransitionTime: "2026-12-02T19:31:29Z"
+        message: No errors found
+        observedGeneration: 1
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      - lastTransitionTime: "2026-12-02T19:31:29Z"
+        message: No errors found
+        observedGeneration: 1
+        reason: NoConflicts
+        status: "False"
+        type: Conflicted
+      - lastTransitionTime: "2026-12-02T19:31:29Z"
+        message: No errors found
+        observedGeneration: 1
+        reason: Programmed
+        status: "True"
+        type: Programmed
+      - lastTransitionTime: "2026-12-02T19:31:29Z"
+        message: No errors found
+        observedGeneration: 1
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      name: https
+      supportedKinds:
+      - group: gateway.networking.k8s.io
+        kind: HTTPRoute
+      - group: gateway.networking.k8s.io
+        kind: GRPCRoute
+kind: List
+metadata:
+  resourceVersion: ""
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Gateway configuration: listener, hostname, protocol, port, TLS mode and certificate Secrets                                                            |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+{
+  "namespace": "istio-gateway",
+  "gateway": "istio-gateway",
+  "gatewayClass": "istio",
+  "listeners": [
+    {
+      "name": "http",
+      "hostname": null,
+      "protocol": "HTTP",
+      "port": 80,
+      "tlsMode": null,
+      "certificates": []
+    },
+    {
+      "name": "https",
+      "hostname": "*.platformlab.vcf",
+      "protocol": "HTTPS",
+      "port": 443,
+      "tlsMode": "Terminate",
+      "certificates": [
+        {
+          "group": "",
+          "kind": "Secret",
+          "namespace": "istio-gateway",
+          "name": "platformlab-wildcard-tls"
+        }
+      ]
+    }
+  ]
+}
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get secret platformlab-wildcard-tls -n istio-gateway                                                                                           |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME                       TYPE                DATA   AGE
+platformlab-wildcard-tls   kubernetes.io/tls   2      29m
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Public TLS certificate: istio-gateway/platformlab-wildcard-tls (tls.crt)                                                                               |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+subject=C=GB, ST=Greater London, L=London, O=PLATFORMLAB, OU=Digital Technology, CN=*.platformlab.vcf
+issuer=C=GB, ST=Greater London, L=London, O=PLATFORMLAB, OU=PRIVATE CA, CN=CA.platformlab.vcf
+notBefore=Nov 17 01:42:13 2026 GMT
+notAfter=Nov 14 01:42:13 2036 GMT
+X509v3 Subject Alternative Name: 
+    DNS:*.platformlab.vcf
+sha256 Fingerprint=66:88:9C:1C:E1:66:07:A0:6A:19:CE:CF:AB:B3:8B:2E:84:67:9C:A5:EA:6B:1D:55:8E:15:89:9E:34:DF:63:D7
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get httproutes.gateway.networking.k8s.io -A                                                                                                    |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAMESPACE            NAME                     HOSTNAMES                                AGE
+dev-assembly-istio   assembly-http-redirect   ["dev-assembly-istio.platformlab.vcf"]   30s
+dev-assembly-istio   assembly-httproute       ["dev-assembly-istio.platformlab.vcf"]   30s
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| HTTPRoute attachments: namespace, route, hostnames, parent Gateway, listener and current conditions                                                    |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAMESPACE           HTTPROUTE               HOSTNAMES                           PARENT_GATEWAY               LISTENER  ACCEPTED  RESOLVED_REFS
+dev-assembly-istio  assembly-http-redirect  dev-assembly-istio.platformlab.vcf  istio-gateway/istio-gateway  http      True      True
+dev-assembly-istio  assembly-httproute      dev-assembly-istio.platformlab.vcf  istio-gateway/istio-gateway  https     True      True
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get httproutes.gateway.networking.k8s.io -n dev-assembly-istio                                                                                 |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME                     HOSTNAMES                                AGE
+assembly-http-redirect   ["dev-assembly-istio.platformlab.vcf"]   31s
+assembly-httproute       ["dev-assembly-istio.platformlab.vcf"]   31s
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get httproutes.gateway.networking.k8s.io -n dev-assembly-istio -o yaml                                                                         |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+apiVersion: v1
+items:
+- apiVersion: gateway.networking.k8s.io/v1
+  kind: HTTPRoute
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"gateway.networking.k8s.io/v1","kind":"HTTPRoute","metadata":{"annotations":{},"name":"assembly-http-redirect","namespace":"dev-assembly-istio"},"spec":{"hostnames":["dev-assembly-istio.platformlab.vcf"],"parentRefs":[{"name":"istio-gateway","namespace":"istio-gateway","sectionName":"http"}],"rules":[{"filters":[{"requestRedirect":{"scheme":"https","statusCode":301},"type":"RequestRedirect"}],"matches":[{"path":{"type":"PathPrefix","value":"/"}}]}]}}
+    creationTimestamp: "2026-12-02T20:00:51Z"
+    generation: 1
+    name: assembly-http-redirect
+    namespace: dev-assembly-istio
+    resourceVersion: "623605"
+    uid: f4180637-639c-4398-aac3-d2cc82d79cad
+  spec:
+    hostnames:
+    - dev-assembly-istio.platformlab.vcf
+    parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: istio-gateway
+      namespace: istio-gateway
+      sectionName: http
+    rules:
+    - filters:
+      - requestRedirect:
+          scheme: https
+          statusCode: 301
+        type: RequestRedirect
+      matches:
+      - path:
+          type: PathPrefix
+          value: /
+  status:
+    parents:
+    - conditions:
+      - lastTransitionTime: "2026-12-02T20:00:51Z"
+        message: Route was valid
+        observedGeneration: 1
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      - lastTransitionTime: "2026-12-02T20:00:51Z"
+        message: All references resolved
+        observedGeneration: 1
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      controllerName: istio.io/gateway-controller
+      parentRef:
+        group: gateway.networking.k8s.io
+        kind: Gateway
+        name: istio-gateway
+        namespace: istio-gateway
+        sectionName: http
+- apiVersion: gateway.networking.k8s.io/v1
+  kind: HTTPRoute
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"gateway.networking.k8s.io/v1","kind":"HTTPRoute","metadata":{"annotations":{},"name":"assembly-httproute","namespace":"dev-assembly-istio"},"spec":{"hostnames":["dev-assembly-istio.platformlab.vcf"],"parentRefs":[{"name":"istio-gateway","namespace":"istio-gateway","sectionName":"https"}],"rules":[{"backendRefs":[{"name":"assembly-service","port":8080}],"matches":[{"path":{"type":"PathPrefix","value":"/"}}]}]}}
+    creationTimestamp: "2026-12-02T20:00:51Z"
+    generation: 1
+    name: assembly-httproute
+    namespace: dev-assembly-istio
+    resourceVersion: "623601"
+    uid: a90fc32d-6bb4-4aad-8b3b-7e8592146289
+  spec:
+    hostnames:
+    - dev-assembly-istio.platformlab.vcf
+    parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: istio-gateway
+      namespace: istio-gateway
+      sectionName: https
+    rules:
+    - backendRefs:
+      - group: ""
+        kind: Service
+        name: assembly-service
+        port: 8080
+        weight: 1
+      matches:
+      - path:
+          type: PathPrefix
+          value: /
+  status:
+    parents:
+    - conditions:
+      - lastTransitionTime: "2026-12-02T20:00:51Z"
+        message: Route was valid
+        observedGeneration: 1
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      - lastTransitionTime: "2026-12-02T20:00:51Z"
+        message: All references resolved
+        observedGeneration: 1
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      controllerName: istio.io/gateway-controller
+      parentRef:
+        group: gateway.networking.k8s.io
+        kind: Gateway
+        name: istio-gateway
+        namespace: istio-gateway
+        sectionName: https
+kind: List
+metadata:
+  resourceVersion: ""
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get deployments,pods,services -A -l app=istiod -o wide                                                                                         |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAMESPACE      NAME                     READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                                                                                                                      SELECTOR
+istio-system   deployment.apps/istiod   2/2     2            2           30m   discovery    projects.packages.broadcom.com/vsphere/supervisor/vks-standard-packages/3.7.0-20260618/vks-addons@sha256:a6ba0a1e8541f347ab40ddedd6ff08ca36f5711dc99c7923b9a975ecd7d7791e   istio=pilot,kapp.k14s.io/app=1796239867910491873
+
+NAMESPACE      NAME                         READY   STATUS    RESTARTS   AGE   IP           NODE                                                   NOMINATED NODE   READINESS GATES
+istio-system   pod/istiod-5f6d79f5f-h287f   1/1     Running   0          30m   10.95.4.13   dev-cluster-01-dev-cluster-01-np01-2k4rv-s8vtp-zd8mv   <none>           <none>
+istio-system   pod/istiod-5f6d79f5f-wsq8v   1/1     Running   0          30m   10.95.5.16   dev-cluster-01-dev-cluster-01-np01-2k4rv-s8vtp-49mtk   <none>           <none>
+
+NAMESPACE      NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                                 AGE   SELECTOR
+istio-system   service/istiod   ClusterIP   10.101.140.73   <none>        15010/TCP,15012/TCP,443/TCP,15014/TCP   30m   app=istiod,istio=pilot,kapp.k14s.io/app=1796239867910491873
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get deployments,pods,services -A -l gateway.networking.k8s.io/gateway-name -o wide                                                             |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAMESPACE       NAME                                  READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS    IMAGES                                                                                                                                                                      SELECTOR
+istio-gateway   deployment.apps/istio-gateway-istio   1/1     1            1           29m   istio-proxy   projects.packages.broadcom.com/vsphere/supervisor/vks-standard-packages/3.7.0-20260618/vks-addons@sha256:674a7649c6c631112769b4470abc378c0221c6d94ebcb2f0e532c4353a91ebe5   gateway.networking.k8s.io/gateway-name=istio-gateway
+
+NAMESPACE       NAME                                      READY   STATUS    RESTARTS   AGE   IP           NODE                                                   NOMINATED NODE   READINESS GATES
+istio-gateway   pod/istio-gateway-istio-bb7c6fb8b-l4qss   1/1     Running   0          29m   10.95.3.15   dev-cluster-01-dev-cluster-01-np01-2k4rv-s8vtp-9zwvt   <none>           <none>
+
+NAMESPACE       NAME                          TYPE           CLUSTER-IP    EXTERNAL-IP      PORT(S)                                      AGE   SELECTOR
+istio-gateway   service/istio-gateway-istio   LoadBalancer   10.100.5.92   192.168.208.14   15021:31558/TCP,80:30372/TCP,443:30740/TCP   29m   gateway.networking.k8s.io/gateway-name=istio-gateway

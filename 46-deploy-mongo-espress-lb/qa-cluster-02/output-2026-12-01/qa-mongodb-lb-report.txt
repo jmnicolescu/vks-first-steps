@@ -1,0 +1,220 @@
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl config use-context qa-cluster-02:qa-cluster-02                                                                                                 |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+Switched to context "qa-cluster-02:qa-cluster-02".
+Application namespace: qa-mongodb-lb | Cluster: qa-cluster-02 | Date: 2026-12-01
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl describe namespace qa-mongodb-lb                                                                                                               |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+Name:         qa-mongodb-lb
+Labels:       kubernetes.io/metadata.name=qa-mongodb-lb
+              pod-security.kubernetes.io/audit=privileged
+              pod-security.kubernetes.io/enforce=privileged
+              pod-security.kubernetes.io/warn=privileged
+Annotations:  <none>
+Status:       Active
+
+No resource quota.
+
+No LimitRange resource.
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get all -n qa-mongodb-lb -o wide                                                                                                               |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME                                            READY   STATUS    RESTARTS   AGE   IP          NODE                                                 NOMINATED NODE   READINESS GATES
+pod/mongo-express-deployment-868566b85c-jkfkx   1/1     Running   0          51s   10.95.2.3   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb   <none>           <none>
+pod/mongo-express-deployment-868566b85c-pjczh   1/1     Running   0          51s   10.95.3.3   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2   <none>           <none>
+pod/mongodb-deployment-57b54f7cdd-gp9g6         1/1     Running   0          85s   10.95.1.3   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b   <none>           <none>
+
+NAME                            TYPE           CLUSTER-IP      EXTERNAL-IP      PORT(S)          AGE   SELECTOR
+service/mongo-express-service   LoadBalancer   10.106.56.175   192.168.208.13   8081:31461/TCP   51s   app=mongo-express
+service/mongodb-service         ClusterIP      10.96.126.167   <none>           27017/TCP        85s   app=mongodb
+
+NAME                                       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS      IMAGES                              SELECTOR
+deployment.apps/mongo-express-deployment   2/2     2            2           51s   mongo-express   mongo-express:1.0.2-20-alpine3.19   app=mongo-express
+deployment.apps/mongodb-deployment         1/1     1            1           85s   mongodb         mongo:9.0.8                         app=mongodb
+
+NAME                                                  DESIRED   CURRENT   READY   AGE   CONTAINERS      IMAGES                              SELECTOR
+replicaset.apps/mongo-express-deployment-868566b85c   2         2         2       51s   mongo-express   mongo-express:1.0.2-20-alpine3.19   app=mongo-express,pod-template-hash=868566b85c
+replicaset.apps/mongodb-deployment-57b54f7cdd         1         1         1       85s   mongodb         mongo:9.0.8                         app=mongodb,pod-template-hash=57b54f7cdd
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get pods -n qa-mongodb-lb -o custom-columns='POD:.metadata.name,IMAGES:.spec.containers[*].image'                                              |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+POD                                         IMAGES
+mongo-express-deployment-868566b85c-jkfkx   mongo-express:1.0.2-20-alpine3.19
+mongo-express-deployment-868566b85c-pjczh   mongo-express:1.0.2-20-alpine3.19
+mongodb-deployment-57b54f7cdd-gp9g6         mongo:9.0.8
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get pods -n qa-mongodb-lb -o custom-columns='POD:.metadata.name,IMAGE_IDS:.status.containerStatuses[*].imageID'                                |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+POD                                         IMAGE_IDS
+mongo-express-deployment-868566b85c-jkfkx   docker.io/library/mongo-express@sha256:1aae0077525133249133d42980ba23998712a1077e02ac0ac295b50a7a79d550
+mongo-express-deployment-868566b85c-pjczh   docker.io/library/mongo-express@sha256:1aae0077525133249133d42980ba23998712a1077e02ac0ac295b50a7a79d550
+mongodb-deployment-57b54f7cdd-gp9g6         docker.io/library/mongo@sha256:b0c835c26e5997413e985000f1013c275377cd9607761c1784d486f6dd620b7f
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get services -n qa-mongodb-lb -o yaml                                                                                                          |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app":"mongo-express"},"name":"mongo-express-service","namespace":"qa-mongodb-lb"},"spec":{"ports":[{"name":"http","port":8081,"protocol":"TCP","targetPort":"http"}],"selector":{"app":"mongo-express"},"type":"LoadBalancer"}}
+    creationTimestamp: "2026-11-30T23:02:29Z"
+    finalizers:
+    - service.kubernetes.io/load-balancer-cleanup
+    labels:
+      app: mongo-express
+    name: mongo-express-service
+    namespace: qa-mongodb-lb
+    resourceVersion: "9006"
+    uid: 27cbffa7-e41e-48d8-bd62-e05386ae001a
+  spec:
+    allocateLoadBalancerNodePorts: true
+    clusterIP: 10.106.56.175
+    clusterIPs:
+    - 10.106.56.175
+    externalTrafficPolicy: Cluster
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      nodePort: 31461
+      port: 8081
+      protocol: TCP
+      targetPort: http
+    selector:
+      app: mongo-express
+    sessionAffinity: None
+    type: LoadBalancer
+  status:
+    loadBalancer:
+      ingress:
+      - ip: 192.168.208.13
+        ipMode: VIP
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app":"mongodb"},"name":"mongodb-service","namespace":"qa-mongodb-lb"},"spec":{"ports":[{"name":"mongodb","port":27017,"protocol":"TCP","targetPort":"mongodb"}],"selector":{"app":"mongodb"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-11-30T23:01:55Z"
+    labels:
+      app: mongodb
+    name: mongodb-service
+    namespace: qa-mongodb-lb
+    resourceVersion: "8802"
+    uid: 501212b3-f9fa-433b-8c51-d7cf04d6726a
+  spec:
+    clusterIP: 10.96.126.167
+    clusterIPs:
+    - 10.96.126.167
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: mongodb
+      port: 27017
+      protocol: TCP
+      targetPort: mongodb
+    selector:
+      app: mongodb
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+kind: List
+metadata:
+  resourceVersion: ""
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get endpointslices -n qa-mongodb-lb -o wide                                                                                                    |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME                          ADDRESSTYPE   PORTS   ENDPOINTS             AGE
+mongo-express-service-fxkjk   IPv4          8081    10.95.3.3,10.95.2.3   51s
+mongodb-service-rxg6w         IPv4          27017   10.95.1.3             85s
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get ingresses,networkpolicies -n qa-mongodb-lb -o wide                                                                                         |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+No resources found in qa-mongodb-lb namespace.
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get persistentvolumeclaims,horizontalpodautoscalers,poddisruptionbudgets -n qa-mongodb-lb -o wide                                              |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME                                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS                  VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/mongodb-pvc   Bound    pvc-cad14474-bc8c-4353-880f-ec56eda27b69   5Gi        RWO            vsan-default-storage-policy   <unset>                 85s   Filesystem
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get configmaps,secrets -n qa-mongodb-lb                                                                                                        |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME                          DATA   AGE
+configmap/kube-root-ca.crt    1      85s
+configmap/mongodb-configmap   4      85s
+
+NAME                    TYPE     DATA   AGE
+secret/mongodb-secret   Opaque   3      85s
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get serviceaccounts,roles,rolebindings -n qa-mongodb-lb                                                                                        |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME                     AGE
+serviceaccount/default   85s
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get events -n qa-mongodb-lb --sort-by=.metadata.creationTimestamp                                                                              |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+LAST SEEN   TYPE      REASON                   OBJECT                                           MESSAGE
+84s         Warning   FailedScheduling         pod/mongodb-deployment-57b54f7cdd-gp9g6          0/6 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+85s         Normal    ExternalProvisioning     persistentvolumeclaim/mongodb-pvc                Waiting for a volume to be created either by the external provisioner 'csi.vsphere.vmware.com' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+85s         Normal    Provisioning             persistentvolumeclaim/mongodb-pvc                External provisioner is provisioning volume for claim "qa-mongodb-lb/mongodb-pvc"
+85s         Normal    ScalingReplicaSet        deployment/mongodb-deployment                    Scaled up replica set mongodb-deployment-57b54f7cdd from 0 to 1
+85s         Normal    SuccessfulCreate         replicaset/mongodb-deployment-57b54f7cdd         Created pod: mongodb-deployment-57b54f7cdd-gp9g6
+84s         Normal    ProvisioningSucceeded    persistentvolumeclaim/mongodb-pvc                Successfully provisioned volume pvc-cad14474-bc8c-4353-880f-ec56eda27b69
+84s         Warning   FailedScheduling         pod/mongodb-deployment-57b54f7cdd-gp9g6          0/6 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+84s         Normal    Scheduled                pod/mongodb-deployment-57b54f7cdd-gp9g6          Successfully assigned qa-mongodb-lb/mongodb-deployment-57b54f7cdd-gp9g6 to qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b
+82s         Normal    Pulling                  pod/mongodb-deployment-57b54f7cdd-gp9g6          Pulling image "mongo:9.0.8"
+82s         Normal    SuccessfulAttachVolume   pod/mongodb-deployment-57b54f7cdd-gp9g6          AttachVolume.Attach succeeded for volume "pvc-cad14474-bc8c-4353-880f-ec56eda27b69"
+59s         Normal    Pulled                   pod/mongodb-deployment-57b54f7cdd-gp9g6          Successfully pulled image "mongo:9.0.8" in 22.922s (22.922s including waiting). Image size: 393136372 bytes.
+59s         Normal    Created                  pod/mongodb-deployment-57b54f7cdd-gp9g6          Container created
+59s         Normal    Started                  pod/mongodb-deployment-57b54f7cdd-gp9g6          Container started
+51s         Normal    ScalingReplicaSet        deployment/mongo-express-deployment              Scaled up replica set mongo-express-deployment-868566b85c from 0 to 2
+46s         Normal    EnsuringLoadBalancer     service/mongo-express-service                    Ensuring load balancer
+51s         Warning   SyncLoadBalancerFailed   service/mongo-express-service                    Error syncing load balancer: failed to ensure load balancer: VirtualMachineService IP not found
+51s         Normal    SuccessfulCreate         replicaset/mongo-express-deployment-868566b85c   Created pod: mongo-express-deployment-868566b85c-jkfkx
+51s         Normal    SuccessfulCreate         replicaset/mongo-express-deployment-868566b85c   Created pod: mongo-express-deployment-868566b85c-pjczh
+50s         Normal    Scheduled                pod/mongo-express-deployment-868566b85c-pjczh    Successfully assigned qa-mongodb-lb/mongo-express-deployment-868566b85c-pjczh to qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2
+50s         Normal    Scheduled                pod/mongo-express-deployment-868566b85c-jkfkx    Successfully assigned qa-mongodb-lb/mongo-express-deployment-868566b85c-jkfkx to qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb
+50s         Normal    Pulling                  pod/mongo-express-deployment-868566b85c-pjczh    Pulling image "mongo-express:1.0.2-20-alpine3.19"
+50s         Normal    Pulling                  pod/mongo-express-deployment-868566b85c-jkfkx    Pulling image "mongo-express:1.0.2-20-alpine3.19"
+46s         Normal    EnsuredLoadBalancer      service/mongo-express-service                    Ensured load balancer
+43s         Normal    Created                  pod/mongo-express-deployment-868566b85c-pjczh    Container created
+43s         Normal    Pulled                   pod/mongo-express-deployment-868566b85c-pjczh    Successfully pulled image "mongo-express:1.0.2-20-alpine3.19" in 6.897s (6.897s including waiting). Image size: 61878836 bytes.
+43s         Normal    Started                  pod/mongo-express-deployment-868566b85c-pjczh    Container started
+43s         Normal    Started                  pod/mongo-express-deployment-868566b85c-jkfkx    Container started
+43s         Normal    Created                  pod/mongo-express-deployment-868566b85c-jkfkx    Container created
+43s         Normal    Pulled                   pod/mongo-express-deployment-868566b85c-jkfkx    Successfully pulled image "mongo-express:1.0.2-20-alpine3.19" in 6.693s (6.693s including waiting). Image size: 61878836 bytes.
+40s         Warning   Unhealthy                pod/mongo-express-deployment-868566b85c-jkfkx    Startup probe failed: dial tcp 10.95.2.3:8081: connect: connection refused
+40s         Warning   Unhealthy                pod/mongo-express-deployment-868566b85c-pjczh    Startup probe failed: dial tcp 10.95.3.3:8081: connect: connection refused

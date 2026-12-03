@@ -1,0 +1,19 @@
+{
+  "resource_type": "BgpNeighborConfig",
+  "neighbor_address": "192.168.206.1",
+  "remote_as_num": "65035",
+  "source_addresses": [
+    "192.168.206.11",
+    "192.168.206.12"
+  ],
+  "password": "",
+  "bfd": {
+    "enabled": true
+  },
+  "route_filtering": [
+    {
+      "address_family": "IPV4",
+      "enabled": true
+    }
+  ]
+}

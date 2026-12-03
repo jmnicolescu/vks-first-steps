@@ -1,0 +1,81 @@
+# config:
+#   extraArgs: []
+#   pluginsDir: /headlamp-plugins
+#   watchPlugins: false
+# createNamespace: true
+# gatewayApi:
+#   enabled: false
+#   gateway:
+#     className: istio
+#     create: true
+#     name: headlamp-gateway
+# hostname: headlamp.vks.example.com
+# image:
+#   pullPolicy: IfNotPresent
+#   repository: ""
+#   tag: ""
+# installedAddons: []
+# logo:
+#   altText: ""
+#   url: ""
+# namespace: headlamp
+# nodeSelector:
+#   kubernetes.io/os: linux
+# nsLimitRange:
+#   defaultRequests:
+#     cpu: 100m
+#     memory: 128Mi
+# oidc:
+#   callbackURL: ""
+#   clientID: ""
+#   clientSecret: ""
+#   enabled: false
+#   externalSecret:
+#     enabled: false
+#     name: ""
+#   issuerURL: ""
+#   scopes:
+#     - openid
+#     - email
+#     - profile
+#   secret:
+#     create: true
+#     name: headlamp-oidc
+#   useCookie: false
+#   usePKCE: false
+# pluginsManager:
+#   configContent: ""
+#   enabled: false
+#   version: latest
+# priorityClassName: ""
+# replicaCount: 1
+# resources:
+#   limits:
+#     cpu: 500m
+#     memory: 256Mi
+#   requests:
+#     cpu: 100m
+#     memory: 128Mi
+# service:
+#   port: 443
+#   targetPort: 443
+#   type: LoadBalancer
+# tls:
+#   certManager:
+#     certificate:
+#       commonName: Headlamp CA
+#       duration: 87600h
+#       isCA: true
+#       privateKey:
+#         algorithm: RSA
+#         encoding: PKCS1
+#         size: 2048
+#       renewBefore: 360h
+#     enabled: true
+#     issuer:
+#       create: true
+#       kind: Issuer
+#       name: headlamp-issuer
+#     secretName: headlamp-tls-cert
+#   existingSecret: ""
+# tolerations: []

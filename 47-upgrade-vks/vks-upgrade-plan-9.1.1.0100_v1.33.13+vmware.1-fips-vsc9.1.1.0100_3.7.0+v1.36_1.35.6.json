@@ -1,0 +1,120 @@
+{
+  "tool": "VCF Upgrade Planner — VC/Supervisor/VKS planner",
+  "solver": "wcp-interop vks-upgrade-planner/SPEC.md",
+  "generated_at": "2026-12-01T10:54:45.097Z",
+  "input": {
+    "current": {
+      "vc": "9.1.1.0100",
+      "supervisor": "v1.33.13+vmware.1-fips-vsc9.1.1.0100",
+      "vks": "3.7.0+v1.36",
+      "vkr": "1.35.6"
+    },
+    "target": {
+      "vc": "9.1.1.0100",
+      "supervisor": "v1.33.13+vmware.1-fips-vsc9.1.1.0100",
+      "vks": "3.8.0+v1.37",
+      "vkr": "1.36.4"
+    },
+    "recommend": true
+  },
+  "resolved_target": {
+    "targetVKS": "3.8.0+v1.37",
+    "targetVKr": "1.36.4",
+    "aimedVKS": "3.8.0+v1.37"
+  },
+  "starting_supervisor": {
+    "svFull": "v1.33.13+vmware.1-fips-vsc9.1.1.0100",
+    "svMinor": "1.33",
+    "shipVc": "9.1.1.0100",
+    "source": "parsed-vsc-suffix"
+  },
+  "notes": [],
+  "paths": [
+    {
+      "label": "Path — 9.x",
+      "unreachable": false,
+      "step_count": 2,
+      "requires_workload_precheck": true,
+      "counts": {
+        "VKr": 1,
+        "VKS": 1
+      },
+      "ends_on": {
+        "vc": "9.1.1.0100",
+        "supervisor": "v1.33.13+vmware.1-fips-vsc9.1.1.0100",
+        "vks": "3.8.0+v1.37",
+        "vkr": "1.36.4"
+      },
+      "stages": [
+        {
+          "stage": 1,
+          "layer": "VKr",
+          "from": "1.35.6",
+          "to": "1.36.4",
+          "steps": [
+            {
+              "step": 1,
+              "layer": "VKr",
+              "from": "1.35.6",
+              "to": "1.36.4",
+              "reason_code": null,
+              "why": "Sequential Kubernetes Release upgrade toward your target (no minor skips permitted).",
+              "vks_in_effect": "3.7.0+v1.36",
+              "vks_supports_vkr_up_to": "1.36.6",
+              "at_vks_vkr_ceiling": false
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "layer": "VKS",
+          "from": "3.7.0+v1.36",
+          "to": "3.8.0+v1.37",
+          "steps": [
+            {
+              "step": 2,
+              "layer": "VKS",
+              "from": "3.7.0+v1.36",
+              "to": "3.8.0+v1.37",
+              "reason_code": "target-vks-requested",
+              "why": "Upgrades vSphere Kubernetes Service (VKS) to your requested target version.",
+              "transition_notes": [
+                {
+                  "kind": "workload-vkr-precheck",
+                  "required": true,
+                  "allowed_vkr": [
+                    "1.33.1",
+                    "1.33.3",
+                    "1.33.6",
+                    "1.33.13",
+                    "1.33.14",
+                    "1.34.1",
+                    "1.34.2",
+                    "1.34.8",
+                    "1.34.9",
+                    "1.34.11",
+                    "1.34.13",
+                    "1.35.2",
+                    "1.35.5",
+                    "1.35.6",
+                    "1.35.8",
+                    "1.35.10",
+                    "1.36.1",
+                    "1.36.2",
+                    "1.36.4",
+                    "1.36.6",
+                    "1.37.1",
+                    "1.37.2"
+                  ],
+                  "no_longer_supported_vkr": [],
+                  "text": "Required before this VKS step: check every workload cluster against VKS 3.8.0+v1.37's allowed Kubernetes Releases. This plan checks only the entered lowest VKr; higher clusters are not automatically validated. Do not apply this step until every cluster is compatible with the destination VKS."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "eos_advisories": []
+}

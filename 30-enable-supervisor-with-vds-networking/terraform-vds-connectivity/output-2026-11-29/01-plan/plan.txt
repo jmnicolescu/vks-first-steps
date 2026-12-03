@@ -1,0 +1,145 @@
+data.vsphere_datacenter.management: Reading...
+data.vsphere_datacenter.management: Read complete after 0s [id=datacenter-3]
+data.vsphere_distributed_virtual_switch.management: Reading...
+data.vsphere_distributed_virtual_switch.management: Read complete after 0s [id=50 1f 8e 84 b5 bd fe f0-19 31 58 3a 70 41 a6 3f]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # vsphere_distributed_port_group.port_groups["vlan195-vks-management"] will be created
+  + resource "vsphere_distributed_port_group" "port_groups" {
+      + active_uplinks                    = (known after apply)
+      + allow_forged_transmits            = (known after apply)
+      + allow_mac_changes                 = (known after apply)
+      + allow_promiscuous                 = (known after apply)
+      + auto_expand                       = true
+      + block_all_ports                   = (known after apply)
+      + check_beacon                      = (known after apply)
+      + config_version                    = (known after apply)
+      + directpath_gen2_allowed           = (known after apply)
+      + distributed_virtual_switch_uuid   = "50 1f 8e 84 b5 bd fe f0-19 31 58 3a 70 41 a6 3f"
+      + egress_shaping_average_bandwidth  = (known after apply)
+      + egress_shaping_burst_size         = (known after apply)
+      + egress_shaping_enabled            = (known after apply)
+      + egress_shaping_peak_bandwidth     = (known after apply)
+      + failback                          = (known after apply)
+      + id                                = (known after apply)
+      + ingress_shaping_average_bandwidth = (known after apply)
+      + ingress_shaping_burst_size        = (known after apply)
+      + ingress_shaping_enabled           = (known after apply)
+      + ingress_shaping_peak_bandwidth    = (known after apply)
+      + key                               = (known after apply)
+      + lacp_enabled                      = (known after apply)
+      + lacp_mode                         = (known after apply)
+      + name                              = "vlan195-vks-management"
+      + netflow_enabled                   = (known after apply)
+      + network_resource_pool_key         = "-1"
+      + notify_switches                   = (known after apply)
+      + number_of_ports                   = 8
+      + port_private_secondary_vlan_id    = (known after apply)
+      + standby_uplinks                   = (known after apply)
+      + teaming_policy                    = (known after apply)
+      + tx_uplink                         = (known after apply)
+      + type                              = "earlyBinding"
+      + vlan_id                           = 195
+
+      + vlan_range (known after apply)
+    }
+
+  # vsphere_distributed_port_group.port_groups["vlan196-vks-workload"] will be created
+  + resource "vsphere_distributed_port_group" "port_groups" {
+      + active_uplinks                    = (known after apply)
+      + allow_forged_transmits            = (known after apply)
+      + allow_mac_changes                 = (known after apply)
+      + allow_promiscuous                 = (known after apply)
+      + auto_expand                       = true
+      + block_all_ports                   = (known after apply)
+      + check_beacon                      = (known after apply)
+      + config_version                    = (known after apply)
+      + directpath_gen2_allowed           = (known after apply)
+      + distributed_virtual_switch_uuid   = "50 1f 8e 84 b5 bd fe f0-19 31 58 3a 70 41 a6 3f"
+      + egress_shaping_average_bandwidth  = (known after apply)
+      + egress_shaping_burst_size         = (known after apply)
+      + egress_shaping_enabled            = (known after apply)
+      + egress_shaping_peak_bandwidth     = (known after apply)
+      + failback                          = (known after apply)
+      + id                                = (known after apply)
+      + ingress_shaping_average_bandwidth = (known after apply)
+      + ingress_shaping_burst_size        = (known after apply)
+      + ingress_shaping_enabled           = (known after apply)
+      + ingress_shaping_peak_bandwidth    = (known after apply)
+      + key                               = (known after apply)
+      + lacp_enabled                      = (known after apply)
+      + lacp_mode                         = (known after apply)
+      + name                              = "vlan196-vks-workload"
+      + netflow_enabled                   = (known after apply)
+      + network_resource_pool_key         = "-1"
+      + notify_switches                   = (known after apply)
+      + number_of_ports                   = 8
+      + port_private_secondary_vlan_id    = (known after apply)
+      + standby_uplinks                   = (known after apply)
+      + teaming_policy                    = (known after apply)
+      + tx_uplink                         = (known after apply)
+      + type                              = "earlyBinding"
+      + vlan_id                           = 196
+
+      + vlan_range (known after apply)
+    }
+
+  # vsphere_distributed_port_group.port_groups["vlan197-vks-virtualserver"] will be created
+  + resource "vsphere_distributed_port_group" "port_groups" {
+      + active_uplinks                    = (known after apply)
+      + allow_forged_transmits            = (known after apply)
+      + allow_mac_changes                 = (known after apply)
+      + allow_promiscuous                 = (known after apply)
+      + auto_expand                       = true
+      + block_all_ports                   = (known after apply)
+      + check_beacon                      = (known after apply)
+      + config_version                    = (known after apply)
+      + directpath_gen2_allowed           = (known after apply)
+      + distributed_virtual_switch_uuid   = "50 1f 8e 84 b5 bd fe f0-19 31 58 3a 70 41 a6 3f"
+      + egress_shaping_average_bandwidth  = (known after apply)
+      + egress_shaping_burst_size         = (known after apply)
+      + egress_shaping_enabled            = (known after apply)
+      + egress_shaping_peak_bandwidth     = (known after apply)
+      + failback                          = (known after apply)
+      + id                                = (known after apply)
+      + ingress_shaping_average_bandwidth = (known after apply)
+      + ingress_shaping_burst_size        = (known after apply)
+      + ingress_shaping_enabled           = (known after apply)
+      + ingress_shaping_peak_bandwidth    = (known after apply)
+      + key                               = (known after apply)
+      + lacp_enabled                      = (known after apply)
+      + lacp_mode                         = (known after apply)
+      + name                              = "vlan197-vks-virtualserver"
+      + netflow_enabled                   = (known after apply)
+      + network_resource_pool_key         = "-1"
+      + notify_switches                   = (known after apply)
+      + number_of_ports                   = 8
+      + port_private_secondary_vlan_id    = (known after apply)
+      + standby_uplinks                   = (known after apply)
+      + teaming_policy                    = (known after apply)
+      + tx_uplink                         = (known after apply)
+      + type                              = "earlyBinding"
+      + vlan_id                           = 197
+
+      + vlan_range (known after apply)
+    }
+
+Plan: 3 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + port_group_ids = {
+      + vlan195-vks-management    = (known after apply)
+      + vlan196-vks-workload      = (known after apply)
+      + vlan197-vks-virtualserver = (known after apply)
+    }
+  + vds_id         = "50 1f 8e 84 b5 bd fe f0-19 31 58 3a 70 41 a6 3f"
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

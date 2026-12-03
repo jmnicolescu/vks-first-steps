@@ -1,0 +1,11 @@
+{
+  "resource_type": "GatewayConnection",
+  "display_name": "T0-MGMT",
+  "tier0_path": "/infra/tier-0s/T0-MGMT",
+  "advertise_outbound_networks": {
+    "allow_external_blocks": [
+      "/infra/ip-blocks/mgmt-vpc-external"
+    ],
+    "allow_private": false
+  }
+}

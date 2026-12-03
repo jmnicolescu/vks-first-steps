@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "script": "14-create-vpc-connectivity-profile.sh",
+  "created": "2026-11-25-14-43-23",
+  "complete": true,
+  "targets": {
+    "nsx_manager": "mgmt-nsx.platformlab.vcf"
+  },
+  "context": {},
+  "requests": [
+    {
+      "name": "14 PAYLOAD",
+      "payload_file": "14-create-vpc-connectivity-profile-payload.json",
+      "service": "nsx",
+      "request_path": "/orgs/default/projects/default/vpc-connectivity-profiles/mgmt-vpc-centralized",
+      "path": "/orgs/default/projects/default/vpc-connectivity-profiles/mgmt-vpc-centralized"
+    }
+  ]
+}

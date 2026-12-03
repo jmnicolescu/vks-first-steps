@@ -1,0 +1,20 @@
+{
+  "display_name": "distributed-tgw-connectivity-profile",
+  "transit_gateway_path": "/orgs/default/projects/default/transit-gateways/2B15C87E-D851-468E-A72D-53631392CF33",
+  "external_ip_blocks": [
+    "/infra/ip-blocks/mgmt-vpc-external"
+  ],
+  "private_tgw_ip_blocks": [
+    "/infra/ip-blocks/mgmt-vpc-private-trgw"
+  ],
+  "service_gateway": {
+    "enable": true,
+    "nat_config": {
+      "enable_default_snat": true,
+      "auto_snat_ip_block": "/infra/ip-blocks/mgmt-vpc-external"
+    },
+    "edge_cluster_paths": [
+      "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/388CC1E2-0093-4422-93B8-513A9960D9E4"
+    ]
+  }
+}

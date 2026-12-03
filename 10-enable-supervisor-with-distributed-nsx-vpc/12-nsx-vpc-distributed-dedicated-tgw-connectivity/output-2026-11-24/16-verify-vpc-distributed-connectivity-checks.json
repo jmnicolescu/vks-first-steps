@@ -1,0 +1,379 @@
+[
+  {
+    "name": "External connection",
+    "path": "/infra/distributed-vlan-connections/FBB7A8DD-C5EE-4D7D-8CF9-315A6585E6E0",
+    "mode": "config",
+    "expected": {
+      "resource_type": "DistributedVlanConnection",
+      "display_name": "distributed-vlan-connection-208",
+      "vlan_id": 208,
+      "gateway_addresses": [
+        "192.168.208.1/24"
+      ],
+      "subnet_extension_connection": "DISABLED"
+    },
+    "script": "11",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-configure-distributed-dedicated-transit-gateway-connectivity/output-2026-11-24/11-add-external-connection.json"
+  },
+  {
+    "name": "mgmt-vpc-external",
+    "path": "/infra/ip-blocks/mgmt-vpc-external",
+    "mode": "config",
+    "expected": {
+      "resource_type": "IpAddressBlock",
+      "display_name": "mgmt-vpc-external",
+      "visibility": "EXTERNAL",
+      "cidrs": [
+        "192.168.208.0/24"
+      ]
+    },
+    "script": "12",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-configure-distributed-dedicated-transit-gateway-connectivity/output-2026-11-24/12-add-vpc-ip-blocks-payloads.json"
+  },
+  {
+    "name": "mgmt-vpc-private-trgw",
+    "path": "/infra/ip-blocks/mgmt-vpc-private-trgw",
+    "mode": "config",
+    "expected": {
+      "resource_type": "IpAddressBlock",
+      "display_name": "mgmt-vpc-private-trgw",
+      "visibility": "PRIVATE",
+      "cidrs": [
+        "172.21.0.0/16"
+      ]
+    },
+    "script": "12",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-configure-distributed-dedicated-transit-gateway-connectivity/output-2026-11-24/12-add-vpc-ip-blocks-payloads.json"
+  },
+  {
+    "name": "VNA cluster",
+    "path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters",
+    "mode": "cluster",
+    "expected": {
+      "resource_type": "VirtualNetworkApplianceCluster",
+      "display_name": "vna-cl01",
+      "appliance_form_factor": "LARGE",
+      "password_managed_by_vcf": true,
+      "service_type": "VPC_SERVICES",
+      "advanced_configuration": {
+        "overlay_transport_zone_path": "/infra/sites/default/enforcement-points/default/transport-zones/9525f7a4-3daf-40c1-89db-4b0663354c84",
+        "high_availability_profile": "/infra/sites/default/enforcement-points/default/edge-cluster-high-availability-profiles/019a9fc9-f1ab-76b9-b515-d73348fdf2fe"
+      }
+    },
+    "nodes": [
+      {
+        "resource_type": "VirtualNetworkAppliance",
+        "display_name": "mgmt-nsx-vna01",
+        "hostname": "mgmt-nsx-vna01.platformlab.vcf",
+        "management_interface": {
+          "network_id": "dvportgroup-25",
+          "ip_assignment_specs": [
+            {
+              "ip_assignment_type": "StaticIpv4",
+              "default_gateway": [
+                "192.168.200.1"
+              ],
+              "management_port_subnets": [
+                {
+                  "ip_addresses": [
+                    "192.168.200.47"
+                  ],
+                  "prefix_length": 24
+                }
+              ]
+            }
+          ]
+        },
+        "vm_deployment_config": {
+          "compute_manager_id": "0824d935-5bbb-4f3d-8106-e168513ea707",
+          "cluster_or_resource_pool_id": "domain-c9",
+          "datastore_id": "datastore-16",
+          "reservation_info": {
+            "memory_reservation": {
+              "reservation_percentage": 100
+            },
+            "cpu_reservation": {
+              "reservation_in_shares": "HIGH_PRIORITY"
+            }
+          }
+        }
+      },
+      {
+        "resource_type": "VirtualNetworkAppliance",
+        "display_name": "mgmt-nsx-vna02",
+        "hostname": "mgmt-nsx-vna02.platformlab.vcf",
+        "management_interface": {
+          "network_id": "dvportgroup-25",
+          "ip_assignment_specs": [
+            {
+              "ip_assignment_type": "StaticIpv4",
+              "default_gateway": [
+                "192.168.200.1"
+              ],
+              "management_port_subnets": [
+                {
+                  "ip_addresses": [
+                    "192.168.200.48"
+                  ],
+                  "prefix_length": 24
+                }
+              ]
+            }
+          ]
+        },
+        "vm_deployment_config": {
+          "compute_manager_id": "0824d935-5bbb-4f3d-8106-e168513ea707",
+          "cluster_or_resource_pool_id": "domain-c9",
+          "datastore_id": "datastore-16",
+          "reservation_info": {
+            "memory_reservation": {
+              "reservation_percentage": 100
+            },
+            "cpu_reservation": {
+              "reservation_in_shares": "HIGH_PRIORITY"
+            }
+          }
+        }
+      }
+    ],
+    "script": "13",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-configure-distributed-dedicated-transit-gateway-connectivity/output-2026-11-24/13-add-vna-cluster-cluster-payload.json"
+  },
+  {
+    "name": "Distributed transit gateway",
+    "path": "/orgs/default/projects/default/transit-gateways/77CCBF71-7BB6-4912-8067-8CABBAD77A48",
+    "mode": "config",
+    "expected": {
+      "resource_type": "TransitGateway",
+      "display_name": "Distributed TGW",
+      "span": {
+        "type": "ClusterBasedSpan",
+        "span_path": "/infra/network-spans/default--a146454b-56d7-448f-9ccf-3d623566693b"
+      }
+    },
+    "script": "14",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-configure-distributed-dedicated-transit-gateway-connectivity/output-2026-11-24/14-add-distributed-transit-gateway-gateway-after.json"
+  },
+  {
+    "name": "Gateway external attachment",
+    "path": "/orgs/default/projects/default/transit-gateways/77CCBF71-7BB6-4912-8067-8CABBAD77A48/attachments/789DE1B6-C9B8-45A3-835F-DE0DE30494D1",
+    "mode": "config",
+    "expected": {
+      "resource_type": "TransitGatewayAttachment",
+      "display_name": "distributed-vlan-connection-208",
+      "connection_path": "/infra/distributed-vlan-connections/FBB7A8DD-C5EE-4D7D-8CF9-315A6585E6E0"
+    },
+    "script": "14",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-configure-distributed-dedicated-transit-gateway-connectivity/output-2026-11-24/14-add-distributed-transit-gateway-gateway-after.json"
+  },
+  {
+    "name": "Gateway connectivity profile",
+    "path": "/orgs/default/projects/default/vpc-connectivity-profiles/66773936-D597-47D4-BB17-E4A398D7B367",
+    "mode": "config",
+    "expected": {
+      "resource_type": "VpcConnectivityProfile",
+      "display_name": "distributed-tgw-connectivity-profile",
+      "transit_gateway_path": "/orgs/default/projects/default/transit-gateways/77CCBF71-7BB6-4912-8067-8CABBAD77A48",
+      "external_ip_blocks": [
+        "/infra/ip-blocks/mgmt-vpc-external"
+      ],
+      "private_tgw_ip_blocks": [
+        "/infra/ip-blocks/mgmt-vpc-private-trgw"
+      ],
+      "service_gateway": {
+        "enable": true,
+        "edge_cluster_paths": [
+          "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/450CB292-7D97-46A1-8A5C-D34485B58F59"
+        ],
+        "nat_config": {
+          "enable_default_snat": true,
+          "auto_snat_ip_block": "/infra/ip-blocks/mgmt-vpc-external"
+        }
+      }
+    },
+    "script": "14",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-configure-distributed-dedicated-transit-gateway-connectivity/output-2026-11-24/14-add-distributed-transit-gateway-gateway-after.json"
+  },
+  {
+    "name": "VPC connectivity profile",
+    "path": "/orgs/default/projects/default/vpc-connectivity-profiles/66773936-D597-47D4-BB17-E4A398D7B367",
+    "mode": "config",
+    "expected": {
+      "resource_type": "VpcConnectivityProfile",
+      "id": "66773936-D597-47D4-BB17-E4A398D7B367",
+      "display_name": "distributed-tgw-connectivity-profile",
+      "transit_gateway_path": "/orgs/default/projects/default/transit-gateways/77CCBF71-7BB6-4912-8067-8CABBAD77A48",
+      "external_ip_blocks": [
+        "/infra/ip-blocks/mgmt-vpc-external"
+      ],
+      "private_tgw_ip_blocks": [
+        "/infra/ip-blocks/mgmt-vpc-private-trgw"
+      ],
+      "service_gateway": {
+        "enable": true,
+        "nat_config": {
+          "enable_default_snat": true,
+          "auto_snat_ip_block": "/infra/ip-blocks/mgmt-vpc-external"
+        },
+        "edge_cluster_paths": [
+          "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/450CB292-7D97-46A1-8A5C-D34485B58F59"
+        ]
+      }
+    },
+    "script": "15",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-configure-distributed-dedicated-transit-gateway-connectivity/output-2026-11-24/15-add-vpc-connectivity-profile-profile-after.json"
+  },
+  {
+    "script": "14",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-configure-distributed-dedicated-transit-gateway-connectivity/output-2026-11-24/14-add-distributed-transit-gateway-gateway-after.json",
+    "name": "Distributed transit gateway realization",
+    "mode": "realization",
+    "expected": null,
+    "path": "/infra/realized-state/status?intent_path=%2Forgs%2Fdefault%2Fprojects%2Fdefault%2Ftransit-gateways%2F77CCBF71-7BB6-4912-8067-8CABBAD77A48"
+  },
+  {
+    "script": "14",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-configure-distributed-dedicated-transit-gateway-connectivity/output-2026-11-24/14-add-distributed-transit-gateway-gateway-after.json",
+    "name": "Gateway connectivity profile realization",
+    "mode": "realization",
+    "expected": null,
+    "path": "/infra/realized-state/status?intent_path=%2Forgs%2Fdefault%2Fprojects%2Fdefault%2Fvpc-connectivity-profiles%2F66773936-D597-47D4-BB17-E4A398D7B367"
+  },
+  {
+    "script": "15",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-configure-distributed-dedicated-transit-gateway-connectivity/output-2026-11-24/15-add-vpc-connectivity-profile-profile-after.json",
+    "name": "VPC connectivity profile realization",
+    "mode": "realization",
+    "expected": null,
+    "path": "/infra/realized-state/status?intent_path=%2Forgs%2Fdefault%2Fprojects%2Fdefault%2Fvpc-connectivity-profiles%2F66773936-D597-47D4-BB17-E4A398D7B367"
+  },
+  {
+    "script": "13",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-configure-distributed-dedicated-transit-gateway-connectivity/output-2026-11-24/13-add-vna-cluster-cluster-payload.json",
+    "name": "VNA cluster realization",
+    "path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/450CB292-7D97-46A1-8A5C-D34485B58F59/state",
+    "mode": "vna_state",
+    "expected": 2
+  },
+  {
+    "script": "13",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-configure-distributed-dedicated-transit-gateway-connectivity/output-2026-11-24/13-add-vna-cluster-cluster-payload.json",
+    "name": "VNA cluster health",
+    "path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/450CB292-7D97-46A1-8A5C-D34485B58F59/status",
+    "mode": "vna_health",
+    "expected": [
+      "192.168.200.47",
+      "192.168.200.48"
+    ]
+  },
+  {
+    "script": "13",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-configure-distributed-dedicated-transit-gateway-connectivity/output-2026-11-24/13-add-vna-cluster-cluster-payload.json",
+    "name": "VNA appliance configuration and membership",
+    "path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/450CB292-7D97-46A1-8A5C-D34485B58F59/virtual-network-appliances",
+    "mode": "nodes",
+    "expected": [
+      {
+        "resource_type": "VirtualNetworkAppliance",
+        "display_name": "mgmt-nsx-vna01",
+        "hostname": "mgmt-nsx-vna01.platformlab.vcf",
+        "management_interface": {
+          "network_id": "dvportgroup-25",
+          "ip_assignment_specs": [
+            {
+              "ip_assignment_type": "StaticIpv4",
+              "default_gateway": [
+                "192.168.200.1"
+              ],
+              "management_port_subnets": [
+                {
+                  "ip_addresses": [
+                    "192.168.200.47"
+                  ],
+                  "prefix_length": 24
+                }
+              ]
+            }
+          ]
+        },
+        "vm_deployment_config": {
+          "compute_manager_id": "0824d935-5bbb-4f3d-8106-e168513ea707",
+          "cluster_or_resource_pool_id": "domain-c9",
+          "datastore_id": "datastore-16",
+          "reservation_info": {
+            "memory_reservation": {
+              "reservation_percentage": 100
+            },
+            "cpu_reservation": {
+              "reservation_in_shares": "HIGH_PRIORITY"
+            }
+          }
+        }
+      },
+      {
+        "resource_type": "VirtualNetworkAppliance",
+        "display_name": "mgmt-nsx-vna02",
+        "hostname": "mgmt-nsx-vna02.platformlab.vcf",
+        "management_interface": {
+          "network_id": "dvportgroup-25",
+          "ip_assignment_specs": [
+            {
+              "ip_assignment_type": "StaticIpv4",
+              "default_gateway": [
+                "192.168.200.1"
+              ],
+              "management_port_subnets": [
+                {
+                  "ip_addresses": [
+                    "192.168.200.48"
+                  ],
+                  "prefix_length": 24
+                }
+              ]
+            }
+          ]
+        },
+        "vm_deployment_config": {
+          "compute_manager_id": "0824d935-5bbb-4f3d-8106-e168513ea707",
+          "cluster_or_resource_pool_id": "domain-c9",
+          "datastore_id": "datastore-16",
+          "reservation_info": {
+            "memory_reservation": {
+              "reservation_percentage": 100
+            },
+            "cpu_reservation": {
+              "reservation_in_shares": "HIGH_PRIORITY"
+            }
+          }
+        }
+      }
+    ],
+    "size": "LARGE"
+  },
+  {
+    "script": "13",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-configure-distributed-dedicated-transit-gateway-connectivity/output-2026-11-24/13-add-vna-cluster-cluster-payload.json",
+    "name": "mgmt-nsx-vna01.platformlab.vcf readiness",
+    "path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/450CB292-7D97-46A1-8A5C-D34485B58F59/virtual-network-appliances/3F6A4282-F1C0-4E3F-B00D-77B8A629CADC/state",
+    "mode": "node_state",
+    "expected": {
+      "ip": "192.168.200.47",
+      "gateway": "192.168.200.1",
+      "prefix": "24",
+      "size": "LARGE"
+    }
+  },
+  {
+    "script": "13",
+    "source_file": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-configure-distributed-dedicated-transit-gateway-connectivity/output-2026-11-24/13-add-vna-cluster-cluster-payload.json",
+    "name": "mgmt-nsx-vna02.platformlab.vcf readiness",
+    "path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/450CB292-7D97-46A1-8A5C-D34485B58F59/virtual-network-appliances/FAAFC2F4-6407-456D-8BCA-98DC4F04FED3/state",
+    "mode": "node_state",
+    "expected": {
+      "ip": "192.168.200.48",
+      "gateway": "192.168.200.1",
+      "prefix": "24",
+      "size": "LARGE"
+    }
+  }
+]

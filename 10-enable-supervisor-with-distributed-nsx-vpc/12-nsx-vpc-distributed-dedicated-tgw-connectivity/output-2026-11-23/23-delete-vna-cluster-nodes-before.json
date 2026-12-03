@@ -1,0 +1,125 @@
+{
+  "results": [
+    {
+      "failure_domain_path": "/infra/sites/default/enforcement-points/default/failure-domains/4fc1e3b0-1cd4-4339-86c8-f76baddbaafb",
+      "hostname": "mgmt-nsx-vna01.platformlab.vcf",
+      "vm_deployment_config": {
+        "compute_manager_id": "0824d935-5bbb-4f3d-8106-e168513ea707",
+        "cluster_or_resource_pool_id": "domain-c9",
+        "datastore_id": "datastore-16",
+        "reservation_info": {
+          "memory_reservation": {
+            "reservation_percentage": 100
+          },
+          "cpu_reservation": {
+            "reservation_in_shares": "HIGH_PRIORITY"
+          }
+        }
+      },
+      "management_interface": {
+        "ip_assignment_specs": [
+          {
+            "management_port_subnets": [
+              {
+                "ip_addresses": [
+                  "192.168.200.47"
+                ],
+                "prefix_length": 24
+              }
+            ],
+            "default_gateway": [
+              "192.168.200.1"
+            ],
+            "ip_assignment_type": "StaticIpv4"
+          }
+        ],
+        "network_id": "dvportgroup-25"
+      },
+      "credentials": {
+        "cli_username": "admin",
+        "audit_username": "audit"
+      },
+      "resource_type": "VirtualNetworkAppliance",
+      "id": "82CBB5A5-5651-4CE9-9E2A-E2E118945414",
+      "display_name": "mgmt-nsx-vna01",
+      "path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/388CC1E2-0093-4422-93B8-513A9960D9E4/virtual-network-appliances/82CBB5A5-5651-4CE9-9E2A-E2E118945414",
+      "relative_path": "82CBB5A5-5651-4CE9-9E2A-E2E118945414",
+      "parent_path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/388CC1E2-0093-4422-93B8-513A9960D9E4",
+      "remote_path": "",
+      "unique_id": "5abf43d0-e6ef-4db4-9a2e-f6e8fadb7ef2",
+      "realization_id": "5abf43d0-e6ef-4db4-9a2e-f6e8fadb7ef2",
+      "owner_id": "a146454b-56d7-448f-9ccf-3d623566693b",
+      "marked_for_delete": false,
+      "overridden": false,
+      "_system_owned": false,
+      "_protection": "NOT_PROTECTED",
+      "_create_time": 1795465839377,
+      "_create_user": "admin",
+      "_last_modified_time": 1795465839377,
+      "_last_modified_user": "admin",
+      "_revision": 0
+    },
+    {
+      "failure_domain_path": "/infra/sites/default/enforcement-points/default/failure-domains/4fc1e3b0-1cd4-4339-86c8-f76baddbaafb",
+      "hostname": "mgmt-nsx-vna02.platformlab.vcf",
+      "vm_deployment_config": {
+        "compute_manager_id": "0824d935-5bbb-4f3d-8106-e168513ea707",
+        "cluster_or_resource_pool_id": "domain-c9",
+        "datastore_id": "datastore-16",
+        "reservation_info": {
+          "memory_reservation": {
+            "reservation_percentage": 100
+          },
+          "cpu_reservation": {
+            "reservation_in_shares": "HIGH_PRIORITY"
+          }
+        }
+      },
+      "management_interface": {
+        "ip_assignment_specs": [
+          {
+            "management_port_subnets": [
+              {
+                "ip_addresses": [
+                  "192.168.200.48"
+                ],
+                "prefix_length": 24
+              }
+            ],
+            "default_gateway": [
+              "192.168.200.1"
+            ],
+            "ip_assignment_type": "StaticIpv4"
+          }
+        ],
+        "network_id": "dvportgroup-25"
+      },
+      "credentials": {
+        "cli_username": "admin",
+        "audit_username": "audit"
+      },
+      "resource_type": "VirtualNetworkAppliance",
+      "id": "BF91B439-DB64-4610-B57F-1ED6B9FE9C91",
+      "display_name": "mgmt-nsx-vna02",
+      "path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/388CC1E2-0093-4422-93B8-513A9960D9E4/virtual-network-appliances/BF91B439-DB64-4610-B57F-1ED6B9FE9C91",
+      "relative_path": "BF91B439-DB64-4610-B57F-1ED6B9FE9C91",
+      "parent_path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/388CC1E2-0093-4422-93B8-513A9960D9E4",
+      "remote_path": "",
+      "unique_id": "d409a7e4-16b3-445d-9973-1c7b91db5d3b",
+      "realization_id": "d409a7e4-16b3-445d-9973-1c7b91db5d3b",
+      "owner_id": "a146454b-56d7-448f-9ccf-3d623566693b",
+      "marked_for_delete": false,
+      "overridden": false,
+      "_system_owned": false,
+      "_protection": "NOT_PROTECTED",
+      "_create_time": 1795465839657,
+      "_create_user": "admin",
+      "_last_modified_time": 1795465839657,
+      "_last_modified_user": "admin",
+      "_revision": 0
+    }
+  ],
+  "result_count": 2,
+  "sort_by": "display_name",
+  "sort_ascending": true
+}

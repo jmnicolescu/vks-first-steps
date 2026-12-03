@@ -1,0 +1,5 @@
+{
+  "resource_type": "TransitGatewayAttachment",
+  "display_name": "distributed-vlan-connection-208",
+  "connection_path": "/infra/distributed-vlan-connections/3C1E9261-458F-4B81-9EDB-521F7DC43F72"
+}

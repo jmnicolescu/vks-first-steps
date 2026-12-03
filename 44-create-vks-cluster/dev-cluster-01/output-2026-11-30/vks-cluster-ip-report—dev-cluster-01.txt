@@ -1,0 +1,850 @@
+-------------------------------------------------------------------------------------------
+| VKS Cluster IP Report — dev-cluster-01                                                  |
+-------------------------------------------------------------------------------------------
+Cluster            : dev-cluster-01
+Context            : dev-cluster-01:dev-cluster-01
+API server         : https://192.168.208.8:6443
+Mode               : Read-only discovery
+TLS verification   : Enabled (kubeconfig)
+Namespace          : All namespaces
+
+-------------------------------------------------------------------------------------------
+| 1. NETWORK CIDR AND IP SUMMARY - dev-cluster-01:dev-cluster-01                          |
+-------------------------------------------------------------------------------------------
+NETWORK              CIDRs / IPs
+Node IPs             172.30.0.2,172.30.0.3,172.30.0.4,172.30.0.5,172.30.0.6,172.30.0.7
+Pod CIDRs            10.95.0.0/24,10.95.1.0/24,10.95.2.0/24,10.95.3.0/24,10.95.4.0/24,10.95.6.0/24
+Service CIDRs        10.96.0.0/12
+Load balancer IPs    <none>
+Ingress IPs          <none>
+
+Pod CIDRs are the ranges allocated to nodes; the full cluster pod range may be larger.
+
+-------------------------------------------------------------------------------------------
+| 2. NODE ADDRESSES - dev-cluster-01:dev-cluster-01                                       |
+-------------------------------------------------------------------------------------------
+NODE                                                   INTERNAL-IP   EXTERNAL-IP   HOSTNAME
+dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-9xhjj   172.30.0.3    <none>        
+dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-ld9b6   172.30.0.4    <none>        
+dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-qxp4l   172.30.0.5    <none>        
+dev-cluster-01-qwwj6-5plbm                             172.30.0.2    <none>        
+dev-cluster-01-qwwj6-xg5dx                             172.30.0.6    <none>        
+dev-cluster-01-qwwj6-zm9fl                             172.30.0.7    <none>        
+
+-------------------------------------------------------------------------------------------
+| 3. NODE POD CIDRs - dev-cluster-01:dev-cluster-01                                       |
+-------------------------------------------------------------------------------------------
+NODE                                                   POD-CIDR       POD-CIDRS
+dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-9xhjj   10.95.2.0/24   10.95.2.0/24
+dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-ld9b6   10.95.3.0/24   10.95.3.0/24
+dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-qxp4l   10.95.1.0/24   10.95.1.0/24
+dev-cluster-01-qwwj6-5plbm                             10.95.0.0/24   10.95.0.0/24
+dev-cluster-01-qwwj6-xg5dx                             10.95.4.0/24   10.95.4.0/24
+dev-cluster-01-qwwj6-zm9fl                             10.95.6.0/24   10.95.6.0/24
+
+-------------------------------------------------------------------------------------------
+| 4. CLUSTER SERVICE CIDRs - dev-cluster-01:dev-cluster-01                                |
+-------------------------------------------------------------------------------------------
+NAME         SERVICE-CIDRS
+kubernetes   10.96.0.0/12
+
+-------------------------------------------------------------------------------------------
+| 5. POD ADDRESSES - dev-cluster-01:dev-cluster-01                                        |
+-------------------------------------------------------------------------------------------
+NAMESPACE                      POD                                                  PHASE     POD-IP       POD-IPS      NODE
+kube-system                    antrea-agent-6rsqc                                   Running   172.30.0.5   172.30.0.5   dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-qxp4l
+kube-system                    antrea-agent-b7bcr                                   Running   172.30.0.6   172.30.0.6   dev-cluster-01-qwwj6-xg5dx
+kube-system                    antrea-agent-mbjn5                                   Running   172.30.0.7   172.30.0.7   dev-cluster-01-qwwj6-zm9fl
+kube-system                    antrea-agent-mkxcp                                   Running   172.30.0.4   172.30.0.4   dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-ld9b6
+kube-system                    antrea-agent-tcfg6                                   Running   172.30.0.3   172.30.0.3   dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-9xhjj
+kube-system                    antrea-agent-v4s88                                   Running   172.30.0.2   172.30.0.2   dev-cluster-01-qwwj6-5plbm
+kube-system                    antrea-controller-6c968bf9d9-jhh99                   Running   172.30.0.2   172.30.0.2   dev-cluster-01-qwwj6-5plbm
+kube-system                    coredns-74754687d6-m2fl2                             Running   10.95.0.10   10.95.0.10   dev-cluster-01-qwwj6-5plbm
+kube-system                    coredns-74754687d6-n8sgq                             Running   10.95.0.3    10.95.0.3    dev-cluster-01-qwwj6-5plbm
+kube-system                    etcd-dev-cluster-01-qwwj6-5plbm                      Running   172.30.0.2   172.30.0.2   dev-cluster-01-qwwj6-5plbm
+kube-system                    etcd-dev-cluster-01-qwwj6-xg5dx                      Running   172.30.0.6   172.30.0.6   dev-cluster-01-qwwj6-xg5dx
+kube-system                    etcd-dev-cluster-01-qwwj6-zm9fl                      Running   172.30.0.7   172.30.0.7   dev-cluster-01-qwwj6-zm9fl
+kube-system                    kube-apiserver-dev-cluster-01-qwwj6-5plbm            Running   172.30.0.2   172.30.0.2   dev-cluster-01-qwwj6-5plbm
+kube-system                    kube-apiserver-dev-cluster-01-qwwj6-xg5dx            Running   172.30.0.6   172.30.0.6   dev-cluster-01-qwwj6-xg5dx
+kube-system                    kube-apiserver-dev-cluster-01-qwwj6-zm9fl            Running   172.30.0.7   172.30.0.7   dev-cluster-01-qwwj6-zm9fl
+kube-system                    kube-controller-manager-dev-cluster-01-qwwj6-5plbm   Running   172.30.0.2   172.30.0.2   dev-cluster-01-qwwj6-5plbm
+kube-system                    kube-controller-manager-dev-cluster-01-qwwj6-xg5dx   Running   172.30.0.6   172.30.0.6   dev-cluster-01-qwwj6-xg5dx
+kube-system                    kube-controller-manager-dev-cluster-01-qwwj6-zm9fl   Running   172.30.0.7   172.30.0.7   dev-cluster-01-qwwj6-zm9fl
+kube-system                    kube-proxy-4hg4d                                     Running   172.30.0.5   172.30.0.5   dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-qxp4l
+kube-system                    kube-proxy-mpv2q                                     Running   172.30.0.3   172.30.0.3   dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-9xhjj
+kube-system                    kube-proxy-qz8pp                                     Running   172.30.0.7   172.30.0.7   dev-cluster-01-qwwj6-zm9fl
+kube-system                    kube-proxy-v2w89                                     Running   172.30.0.2   172.30.0.2   dev-cluster-01-qwwj6-5plbm
+kube-system                    kube-proxy-x6tf6                                     Running   172.30.0.4   172.30.0.4   dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-ld9b6
+kube-system                    kube-proxy-zr6cr                                     Running   172.30.0.6   172.30.0.6   dev-cluster-01-qwwj6-xg5dx
+kube-system                    kube-scheduler-dev-cluster-01-qwwj6-5plbm            Running   172.30.0.2   172.30.0.2   dev-cluster-01-qwwj6-5plbm
+kube-system                    kube-scheduler-dev-cluster-01-qwwj6-xg5dx            Running   172.30.0.6   172.30.0.6   dev-cluster-01-qwwj6-xg5dx
+kube-system                    kube-scheduler-dev-cluster-01-qwwj6-zm9fl            Running   172.30.0.7   172.30.0.7   dev-cluster-01-qwwj6-zm9fl
+kube-system                    metrics-server-c85f58f65-t2hlh                       Running   10.95.0.6    10.95.0.6    dev-cluster-01-qwwj6-5plbm
+kube-system                    snapshot-controller-79597698fc-8cnfv                 Running   10.95.0.7    10.95.0.7    dev-cluster-01-qwwj6-5plbm
+secretgen-controller           secretgen-controller-6567b5c7c8-86g6z                Running   172.30.0.2   172.30.0.2   dev-cluster-01-qwwj6-5plbm
+tkg-system                     kapp-controller-6b74c45d79-cnvrt                     Running   172.30.0.2   172.30.0.2   dev-cluster-01-qwwj6-5plbm
+vmware-system-auth             guest-cluster-auth-svc-42vv9                         Running   172.30.0.2   172.30.0.2   dev-cluster-01-qwwj6-5plbm
+vmware-system-auth             guest-cluster-auth-svc-d5qjq                         Running   172.30.0.7   172.30.0.7   dev-cluster-01-qwwj6-zm9fl
+vmware-system-auth             guest-cluster-auth-svc-ldqvd                         Running   172.30.0.6   172.30.0.6   dev-cluster-01-qwwj6-xg5dx
+vmware-system-cloud-provider   guest-cluster-cloud-provider-96f979d74-lqfxr         Running   172.30.0.2   172.30.0.2   dev-cluster-01-qwwj6-5plbm
+vmware-system-csi              vsphere-csi-controller-6c87cfb465-97sfd              Running   10.95.0.2    10.95.0.2    dev-cluster-01-qwwj6-5plbm
+vmware-system-csi              vsphere-csi-node-d5jql                               Running   172.30.0.2   172.30.0.2   dev-cluster-01-qwwj6-5plbm
+vmware-system-csi              vsphere-csi-node-d5q8r                               Running   172.30.0.4   172.30.0.4   dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-ld9b6
+vmware-system-csi              vsphere-csi-node-d9ld5                               Running   172.30.0.5   172.30.0.5   dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-qxp4l
+vmware-system-csi              vsphere-csi-node-nf6bc                               Running   172.30.0.3   172.30.0.3   dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-9xhjj
+vmware-system-csi              vsphere-csi-node-tnwmp                               Running   172.30.0.6   172.30.0.6   dev-cluster-01-qwwj6-xg5dx
+vmware-system-csi              vsphere-csi-node-xrlj5                               Running   172.30.0.7   172.30.0.7   dev-cluster-01-qwwj6-zm9fl
+vmware-system-helm             helm-controller-6594bb7cd4-gmrgd                     Running   10.95.0.9    10.95.0.9    dev-cluster-01-qwwj6-5plbm
+vmware-system-helm             source-controller-7997cbbd86-gm2qh                   Running   10.95.0.5    10.95.0.5    dev-cluster-01-qwwj6-5plbm
+
+-------------------------------------------------------------------------------------------
+| 6. SERVICE CLUSTER ADDRESSES - dev-cluster-01:dev-cluster-01                            |
+-------------------------------------------------------------------------------------------
+NAMESPACE            SERVICE                  TYPE        CLUSTER-IPS     PORTS        PROTOCOLS
+default              kubernetes               ClusterIP   10.96.0.1       443          TCP
+default              supervisor               ClusterIP   None            6443         TCP
+kube-system          antrea                   ClusterIP   10.97.172.178   443          TCP
+kube-system          kube-dns                 ClusterIP   10.96.0.10      53,53,9153   UDP,TCP,TCP
+kube-system          metrics-server           ClusterIP   10.103.155.69   443          TCP
+tkg-system           packaging-api            ClusterIP   10.99.174.115   443,8080     TCP,TCP
+vmware-system-csi    vsphere-csi-controller   ClusterIP   10.110.115.64   2112,2113    TCP,TCP
+vmware-system-helm   source-controller        ClusterIP   10.103.242.24   80           TCP
+
+-------------------------------------------------------------------------------------------
+| 7. SERVICE LOAD BALANCER ADDRESSES - dev-cluster-01:dev-cluster-01                      |
+-------------------------------------------------------------------------------------------
+NAMESPACE            SERVICE                  TYPE        LB-IPS   LB-HOSTNAMES
+default              kubernetes               ClusterIP   <none>   <none>
+default              supervisor               ClusterIP   <none>   <none>
+kube-system          antrea                   ClusterIP   <none>   <none>
+kube-system          kube-dns                 ClusterIP   <none>   <none>
+kube-system          metrics-server           ClusterIP   <none>   <none>
+tkg-system           packaging-api            ClusterIP   <none>   <none>
+vmware-system-csi    vsphere-csi-controller   ClusterIP   <none>   <none>
+vmware-system-helm   source-controller        ClusterIP   <none>   <none>
+A LoadBalancer service with no LB address has no assigned address reported yet.
+
+-------------------------------------------------------------------------------------------
+| 8. SERVICE EXTERNAL ADDRESSES - dev-cluster-01:dev-cluster-01                           |
+-------------------------------------------------------------------------------------------
+NAMESPACE            SERVICE                  TYPE        EXTERNAL-IPS   EXTERNAL-NAME
+default              kubernetes               ClusterIP   <none>         <none>
+default              supervisor               ClusterIP   <none>         <none>
+kube-system          antrea                   ClusterIP   <none>         <none>
+kube-system          kube-dns                 ClusterIP   <none>         <none>
+kube-system          metrics-server           ClusterIP   <none>         <none>
+tkg-system           packaging-api            ClusterIP   <none>         <none>
+vmware-system-csi    vsphere-csi-controller   ClusterIP   <none>         <none>
+vmware-system-helm   source-controller        ClusterIP   <none>         <none>
+
+-------------------------------------------------------------------------------------------
+| 9. ENDPOINT SLICE ADDRESSES - dev-cluster-01:dev-cluster-01                             |
+-------------------------------------------------------------------------------------------
+NAMESPACE            SERVICE                  SLICE                          ADDRESS-TYPE   ALL-ADDRESSES                      READY-ADDRESSES                    NOT-READY-ADDRESSES   PORTS
+default              kubernetes               kubernetes                     IPv4           172.30.0.2,172.30.0.6,172.30.0.7   172.30.0.2,172.30.0.6,172.30.0.7   <none>                6443
+default              supervisor               supervisor-pltq6               IPv4           192.168.208.4                      192.168.208.4                      <none>                6443
+kube-system          antrea                   antrea-cmnfd                   IPv4           172.30.0.2                         172.30.0.2                         <none>                10349
+kube-system          kube-dns                 kube-dns-mtgwh                 IPv4           10.95.0.3,10.95.0.10               10.95.0.3,10.95.0.10               <none>                53,53,9153
+kube-system          metrics-server           metrics-server-45wv7           IPv4           10.95.0.6                          10.95.0.6                          <none>                4443
+tkg-system           packaging-api            packaging-api-hsspt            IPv4           172.30.0.2                         172.30.0.2                         <none>                8080,10100
+vmware-system-csi    vsphere-csi-controller   vsphere-csi-controller-gx5kl   IPv4           10.95.0.2                          10.95.0.2                          <none>                2112,2113
+vmware-system-helm   source-controller        source-controller-prxnc        IPv4           10.95.0.5                          10.95.0.5                          <none>                9090
+Endpoints with unspecified readiness appear only in ALL-ADDRESSES.
+
+-------------------------------------------------------------------------------------------
+| 10. INGRESS ADDRESSES - dev-cluster-01:dev-cluster-01                                   |
+-------------------------------------------------------------------------------------------
+NAMESPACE   INGRESS   CLASS   HOSTS   IPS   HOSTNAMES
+
+-------------------------------------------------------------------------------------------
+| 11. SERVICE NODE PORTS - dev-cluster-01:dev-cluster-01                                  |
+-------------------------------------------------------------------------------------------
+NAMESPACE            SERVICE                  TYPE        PORTS        NODEPORTS   PROTOCOLS
+default              kubernetes               ClusterIP   443          <none>      TCP
+default              supervisor               ClusterIP   6443         <none>      TCP
+kube-system          antrea                   ClusterIP   443          <none>      TCP
+kube-system          kube-dns                 ClusterIP   53,53,9153   <none>      UDP,TCP,TCP
+kube-system          metrics-server           ClusterIP   443          <none>      TCP
+tkg-system           packaging-api            ClusterIP   443,8080     <none>      TCP,TCP
+vmware-system-csi    vsphere-csi-controller   ClusterIP   2112,2113    <none>      TCP,TCP
+vmware-system-helm   source-controller        ClusterIP   80           <none>      TCP
+
+-------------------------------------------------------------------------------------------
+| 12.1 NAMESPACE IP REPORT - default - dev-cluster-01:dev-cluster-01                      |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 0
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 0
+Active pods without an assigned IP: 0
+Services: 2
+Distinct service ClusterIPs: 1
+Headless services: 1
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+No pods returned.
+
+SERVICES AND PORTS
+SERVICE     TYPE       CLUSTER-IPS  EXTERNAL-IPS  EXTERNAL-NAME  PORT  TARGET  PROTOCOL  NODEPORT
+kubernetes  ClusterIP  10.96.0.1    <none>        <none>         443   6443    TCP       <none>
+supervisor  ClusterIP  None         <none>        <none>         6443  6443    TCP       <none>
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE      SLICE              TYPE   ADDRESSES                          READY-ADDRESSES                    NOT-READY-ADDRESSES   PORTS
+kubernetes   kubernetes         IPv4   172.30.0.2,172.30.0.6,172.30.0.7   172.30.0.2,172.30.0.6,172.30.0.7   <none>                6443
+supervisor   supervisor-pltq6   IPv4   192.168.208.4                      192.168.208.4                      <none>                6443
+
+-------------------------------------------------------------------------------------------
+| 12.2 NAMESPACE IP REPORT - flow-aggregator - dev-cluster-01:dev-cluster-01              |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 0
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 0
+Active pods without an assigned IP: 0
+Services: 0
+Distinct service ClusterIPs: 0
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+No pods returned.
+
+SERVICES AND PORTS
+No services returned.
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE   SLICE   TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+
+-------------------------------------------------------------------------------------------
+| 12.3 NAMESPACE IP REPORT - kube-node-lease - dev-cluster-01:dev-cluster-01              |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 0
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 0
+Active pods without an assigned IP: 0
+Services: 0
+Distinct service ClusterIPs: 0
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+No pods returned.
+
+SERVICES AND PORTS
+No services returned.
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE   SLICE   TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+
+-------------------------------------------------------------------------------------------
+| 12.4 NAMESPACE IP REPORT - kube-public - dev-cluster-01:dev-cluster-01                  |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 0
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 0
+Active pods without an assigned IP: 0
+Services: 0
+Distinct service ClusterIPs: 0
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+No pods returned.
+
+SERVICES AND PORTS
+No services returned.
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE   SLICE   TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+
+-------------------------------------------------------------------------------------------
+| 12.5 NAMESPACE IP REPORT - kube-system - dev-cluster-01:dev-cluster-01                  |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 29
+Active non-host-network pods: 4
+Distinct active pod IPs: 4
+Active host-network pods (share node addresses): 25
+Active pods without an assigned IP: 0
+Services: 3
+Distinct service ClusterIPs: 3
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+Node: dev-cluster-01-qwwj6-5plbm
+  Pod CIDRs: 10.95.0.0/24
+  Namespace pods: 4; distinct observed IPs: 4
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+POD                                                 PHASE    HOST-NETWORK  POD-IPS     NODE
+antrea-agent-6rsqc                                  Running  true          172.30.0.5  dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-qxp4l
+antrea-agent-b7bcr                                  Running  true          172.30.0.6  dev-cluster-01-qwwj6-xg5dx
+antrea-agent-mbjn5                                  Running  true          172.30.0.7  dev-cluster-01-qwwj6-zm9fl
+antrea-agent-mkxcp                                  Running  true          172.30.0.4  dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-ld9b6
+antrea-agent-tcfg6                                  Running  true          172.30.0.3  dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-9xhjj
+antrea-agent-v4s88                                  Running  true          172.30.0.2  dev-cluster-01-qwwj6-5plbm
+antrea-controller-6c968bf9d9-jhh99                  Running  true          172.30.0.2  dev-cluster-01-qwwj6-5plbm
+coredns-74754687d6-m2fl2                            Running  false         10.95.0.10  dev-cluster-01-qwwj6-5plbm
+coredns-74754687d6-n8sgq                            Running  false         10.95.0.3   dev-cluster-01-qwwj6-5plbm
+etcd-dev-cluster-01-qwwj6-5plbm                     Running  true          172.30.0.2  dev-cluster-01-qwwj6-5plbm
+etcd-dev-cluster-01-qwwj6-xg5dx                     Running  true          172.30.0.6  dev-cluster-01-qwwj6-xg5dx
+etcd-dev-cluster-01-qwwj6-zm9fl                     Running  true          172.30.0.7  dev-cluster-01-qwwj6-zm9fl
+kube-apiserver-dev-cluster-01-qwwj6-5plbm           Running  true          172.30.0.2  dev-cluster-01-qwwj6-5plbm
+kube-apiserver-dev-cluster-01-qwwj6-xg5dx           Running  true          172.30.0.6  dev-cluster-01-qwwj6-xg5dx
+kube-apiserver-dev-cluster-01-qwwj6-zm9fl           Running  true          172.30.0.7  dev-cluster-01-qwwj6-zm9fl
+kube-controller-manager-dev-cluster-01-qwwj6-5plbm  Running  true          172.30.0.2  dev-cluster-01-qwwj6-5plbm
+kube-controller-manager-dev-cluster-01-qwwj6-xg5dx  Running  true          172.30.0.6  dev-cluster-01-qwwj6-xg5dx
+kube-controller-manager-dev-cluster-01-qwwj6-zm9fl  Running  true          172.30.0.7  dev-cluster-01-qwwj6-zm9fl
+kube-proxy-4hg4d                                    Running  true          172.30.0.5  dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-qxp4l
+kube-proxy-mpv2q                                    Running  true          172.30.0.3  dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-9xhjj
+kube-proxy-qz8pp                                    Running  true          172.30.0.7  dev-cluster-01-qwwj6-zm9fl
+kube-proxy-v2w89                                    Running  true          172.30.0.2  dev-cluster-01-qwwj6-5plbm
+kube-proxy-x6tf6                                    Running  true          172.30.0.4  dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-ld9b6
+kube-proxy-zr6cr                                    Running  true          172.30.0.6  dev-cluster-01-qwwj6-xg5dx
+kube-scheduler-dev-cluster-01-qwwj6-5plbm           Running  true          172.30.0.2  dev-cluster-01-qwwj6-5plbm
+kube-scheduler-dev-cluster-01-qwwj6-xg5dx           Running  true          172.30.0.6  dev-cluster-01-qwwj6-xg5dx
+kube-scheduler-dev-cluster-01-qwwj6-zm9fl           Running  true          172.30.0.7  dev-cluster-01-qwwj6-zm9fl
+metrics-server-c85f58f65-t2hlh                      Running  false         10.95.0.6   dev-cluster-01-qwwj6-5plbm
+snapshot-controller-79597698fc-8cnfv                Running  false         10.95.0.7   dev-cluster-01-qwwj6-5plbm
+
+SERVICES AND PORTS
+SERVICE         TYPE       CLUSTER-IPS    EXTERNAL-IPS  EXTERNAL-NAME  PORT  TARGET  PROTOCOL  NODEPORT
+antrea          ClusterIP  10.97.172.178  <none>        <none>         443   api     TCP       <none>
+kube-dns        ClusterIP  10.96.0.10     <none>        <none>         53    53      UDP       <none>
+kube-dns        ClusterIP  10.96.0.10     <none>        <none>         53    53      TCP       <none>
+kube-dns        ClusterIP  10.96.0.10     <none>        <none>         9153  9153    TCP       <none>
+metrics-server  ClusterIP  10.103.155.69  <none>        <none>         443   https   TCP       <none>
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE          SLICE                  TYPE   ADDRESSES              READY-ADDRESSES        NOT-READY-ADDRESSES   PORTS
+antrea           antrea-cmnfd           IPv4   172.30.0.2             172.30.0.2             <none>                10349
+kube-dns         kube-dns-mtgwh         IPv4   10.95.0.3,10.95.0.10   10.95.0.3,10.95.0.10   <none>                53,53,9153
+metrics-server   metrics-server-45wv7   IPv4   10.95.0.6              10.95.0.6              <none>                4443
+
+-------------------------------------------------------------------------------------------
+| 12.6 NAMESPACE IP REPORT - secretgen-controller - dev-cluster-01:dev-cluster-01         |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 1
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 1
+Active pods without an assigned IP: 0
+Services: 0
+Distinct service ClusterIPs: 0
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+POD                                    PHASE    HOST-NETWORK  POD-IPS     NODE
+secretgen-controller-6567b5c7c8-86g6z  Running  true          172.30.0.2  dev-cluster-01-qwwj6-5plbm
+
+SERVICES AND PORTS
+No services returned.
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE   SLICE   TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+
+-------------------------------------------------------------------------------------------
+| 12.7 NAMESPACE IP REPORT - tkg-system - dev-cluster-01:dev-cluster-01                   |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 1
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 1
+Active pods without an assigned IP: 0
+Services: 1
+Distinct service ClusterIPs: 1
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+POD                               PHASE    HOST-NETWORK  POD-IPS     NODE
+kapp-controller-6b74c45d79-cnvrt  Running  true          172.30.0.2  dev-cluster-01-qwwj6-5plbm
+
+SERVICES AND PORTS
+SERVICE        TYPE       CLUSTER-IPS    EXTERNAL-IPS  EXTERNAL-NAME  PORT  TARGET   PROTOCOL  NODEPORT
+packaging-api  ClusterIP  10.99.174.115  <none>        <none>         443   api      TCP       <none>
+packaging-api  ClusterIP  10.99.174.115  <none>        <none>         8080  metrics  TCP       <none>
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE         SLICE                 TYPE   ADDRESSES    READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+packaging-api   packaging-api-hsspt   IPv4   172.30.0.2   172.30.0.2        <none>                8080,10100
+
+-------------------------------------------------------------------------------------------
+| 12.8 NAMESPACE IP REPORT - velero-vsphere-plugin-backupdriver -                         |
+| dev-cluster-01:dev-cluster-01                                                           |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 0
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 0
+Active pods without an assigned IP: 0
+Services: 0
+Distinct service ClusterIPs: 0
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+No pods returned.
+
+SERVICES AND PORTS
+No services returned.
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE   SLICE   TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+
+-------------------------------------------------------------------------------------------
+| 12.9 NAMESPACE IP REPORT - vmware-system-antrea - dev-cluster-01:dev-cluster-01         |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 0
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 0
+Active pods without an assigned IP: 0
+Services: 0
+Distinct service ClusterIPs: 0
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+No pods returned.
+
+SERVICES AND PORTS
+No services returned.
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE   SLICE   TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+
+-------------------------------------------------------------------------------------------
+| 12.10 NAMESPACE IP REPORT - vmware-system-auth - dev-cluster-01:dev-cluster-01          |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 3
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 3
+Active pods without an assigned IP: 0
+Services: 0
+Distinct service ClusterIPs: 0
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+POD                           PHASE    HOST-NETWORK  POD-IPS     NODE
+guest-cluster-auth-svc-42vv9  Running  true          172.30.0.2  dev-cluster-01-qwwj6-5plbm
+guest-cluster-auth-svc-d5qjq  Running  true          172.30.0.7  dev-cluster-01-qwwj6-zm9fl
+guest-cluster-auth-svc-ldqvd  Running  true          172.30.0.6  dev-cluster-01-qwwj6-xg5dx
+
+SERVICES AND PORTS
+No services returned.
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE   SLICE   TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+
+-------------------------------------------------------------------------------------------
+| 12.11 NAMESPACE IP REPORT - vmware-system-cloud-provider -                              |
+| dev-cluster-01:dev-cluster-01                                                           |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 1
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 1
+Active pods without an assigned IP: 0
+Services: 0
+Distinct service ClusterIPs: 0
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+POD                                           PHASE    HOST-NETWORK  POD-IPS     NODE
+guest-cluster-cloud-provider-96f979d74-lqfxr  Running  true          172.30.0.2  dev-cluster-01-qwwj6-5plbm
+
+SERVICES AND PORTS
+No services returned.
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE   SLICE   TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+
+-------------------------------------------------------------------------------------------
+| 12.12 NAMESPACE IP REPORT - vmware-system-csi - dev-cluster-01:dev-cluster-01           |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 7
+Active non-host-network pods: 1
+Distinct active pod IPs: 1
+Active host-network pods (share node addresses): 6
+Active pods without an assigned IP: 0
+Services: 1
+Distinct service ClusterIPs: 1
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+Node: dev-cluster-01-qwwj6-5plbm
+  Pod CIDRs: 10.95.0.0/24
+  Namespace pods: 1; distinct observed IPs: 1
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+POD                                      PHASE    HOST-NETWORK  POD-IPS     NODE
+vsphere-csi-controller-6c87cfb465-97sfd  Running  false         10.95.0.2   dev-cluster-01-qwwj6-5plbm
+vsphere-csi-node-d5jql                   Running  true          172.30.0.2  dev-cluster-01-qwwj6-5plbm
+vsphere-csi-node-d5q8r                   Running  true          172.30.0.4  dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-ld9b6
+vsphere-csi-node-d9ld5                   Running  true          172.30.0.5  dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-qxp4l
+vsphere-csi-node-nf6bc                   Running  true          172.30.0.3  dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-9xhjj
+vsphere-csi-node-tnwmp                   Running  true          172.30.0.6  dev-cluster-01-qwwj6-xg5dx
+vsphere-csi-node-xrlj5                   Running  true          172.30.0.7  dev-cluster-01-qwwj6-zm9fl
+
+SERVICES AND PORTS
+SERVICE                 TYPE       CLUSTER-IPS    EXTERNAL-IPS  EXTERNAL-NAME  PORT  TARGET  PROTOCOL  NODEPORT
+vsphere-csi-controller  ClusterIP  10.110.115.64  <none>        <none>         2112  2112    TCP       <none>
+vsphere-csi-controller  ClusterIP  10.110.115.64  <none>        <none>         2113  2113    TCP       <none>
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE                  SLICE                          TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+vsphere-csi-controller   vsphere-csi-controller-gx5kl   IPv4   10.95.0.2   10.95.0.2         <none>                2112,2113
+
+-------------------------------------------------------------------------------------------
+| 12.13 NAMESPACE IP REPORT - vmware-system-helm - dev-cluster-01:dev-cluster-01          |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 2
+Active non-host-network pods: 2
+Distinct active pod IPs: 2
+Active host-network pods (share node addresses): 0
+Active pods without an assigned IP: 0
+Services: 1
+Distinct service ClusterIPs: 1
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+Node: dev-cluster-01-qwwj6-5plbm
+  Pod CIDRs: 10.95.0.0/24
+  Namespace pods: 2; distinct observed IPs: 2
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+POD                                 PHASE    HOST-NETWORK  POD-IPS    NODE
+helm-controller-6594bb7cd4-gmrgd    Running  false         10.95.0.9  dev-cluster-01-qwwj6-5plbm
+source-controller-7997cbbd86-gm2qh  Running  false         10.95.0.5  dev-cluster-01-qwwj6-5plbm
+
+SERVICES AND PORTS
+SERVICE            TYPE       CLUSTER-IPS    EXTERNAL-IPS  EXTERNAL-NAME  PORT  TARGET  PROTOCOL  NODEPORT
+source-controller  ClusterIP  10.103.242.24  <none>        <none>         80    http    TCP       <none>
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE             SLICE                     TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+source-controller   source-controller-prxnc   IPv4   10.95.0.5   10.95.0.5         <none>                9090
+
+-------------------------------------------------------------------------------------------
+| 12.14 NAMESPACE IP REPORT - vmware-system-tkg - dev-cluster-01:dev-cluster-01           |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 0
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 0
+Active pods without an assigned IP: 0
+Services: 0
+Distinct service ClusterIPs: 0
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+No pods returned.
+
+SERVICES AND PORTS
+No services returned.
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE   SLICE   TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+
+-------------------------------------------------------------------------------------------
+| FINAL RESULT - dev-cluster-01:dev-cluster-01                                            |
+-------------------------------------------------------------------------------------------
+Collection status  : Completed
+Writes attempted   : 0

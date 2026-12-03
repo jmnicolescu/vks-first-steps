@@ -1,0 +1,16 @@
+{
+  "display_name": "vna-cl01",
+  "status": "UNKNOWN",
+  "member_status": [
+    {
+      "display_name": null,
+      "status": "NOT_AVAILABLE",
+      "management_ips": null
+    },
+    {
+      "display_name": null,
+      "status": "NOT_AVAILABLE",
+      "management_ips": null
+    }
+  ]
+}

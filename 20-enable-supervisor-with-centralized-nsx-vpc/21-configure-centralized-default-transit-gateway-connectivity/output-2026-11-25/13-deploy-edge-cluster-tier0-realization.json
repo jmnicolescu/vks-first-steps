@@ -1,0 +1,17 @@
+{
+  "consolidated_status": {
+    "consolidated_status": "SUCCESS"
+  },
+  "consolidated_status_per_enforcement_point": [
+    {
+      "resource_type": "ConsolidatedStatusPerEnforcementPoint",
+      "enforcement_point_id": "default",
+      "consolidated_status": {
+        "consolidated_status": "SUCCESS"
+      }
+    }
+  ],
+  "publish_status": "REALIZED",
+  "intent_version": "0",
+  "intent_path": "/infra/tier-0s/T0-MGMT"
+}

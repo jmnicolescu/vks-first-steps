@@ -1,0 +1,338 @@
+data.restful_resource.service_content: Reading...
+ephemeral.restful_resource.vcenter_session: Opening...
+data.restful_resource.service_content: Read complete after 0s [id=/sdk/vim25/9.1.1.0/ServiceInstance/ServiceInstance/content]
+ephemeral.restful_resource.vcenter_session: Opening complete after 1s
+data.restful_resource.lab_user_lookup["labadministrator"]: Reading...
+data.restful_resource.lab_group_lookup["administrators"]: Reading...
+data.restful_resource.lab_group_lookup["users"]: Reading...
+data.restful_resource.lab_user_lookup["labuser-ns-view"]: Reading...
+data.restful_resource.lab_user_lookup["labuser-ns-edit"]: Reading...
+data.restful_resource.lab_user_lookup["labuser"]: Reading...
+data.restful_resource.lab_user_lookup["labuser-ns-owners"]: Reading...
+data.vsphere_role.supervisor: Reading...
+data.vsphere_role.administrator: Reading...
+data.vsphere_folder.supervisor: Reading...
+data.vsphere_role.administrator: Read complete after 0s [id=-1]
+data.vsphere_folder.root: Reading...
+data.vsphere_folder.root: Read complete after 0s [id=group-d1]
+data.vsphere_sso_group.shared["administrators"]: Reading...
+data.vsphere_role.supervisor: Read complete after 0s [id=1035]
+data.vsphere_sso_group.shared["providers"]: Reading...
+data.vsphere_folder.supervisor: Read complete after 0s [id=group-v445]
+data.restful_resource.lab_group_lookup["administrators"]: Read complete after 0s [id=/sdk/vim25/9.1.1.0/UserDirectory/UserDirectory/RetrieveUserGroups]
+data.restful_resource.lab_group_lookup["users"]: Read complete after 0s [id=/sdk/vim25/9.1.1.0/UserDirectory/UserDirectory/RetrieveUserGroups]
+data.restful_resource.lab_permission_lookup["supervisor"]: Reading...
+data.restful_resource.lab_permission_lookup["root"]: Reading...
+data.restful_resource.lab_permission_lookup["root"]: Read complete after 0s [id=/api/vcenter/authorization/permissions]
+data.restful_resource.lab_permission_lookup["supervisor"]: Read complete after 0s [id=/api/vcenter/authorization/permissions]
+data.restful_resource.lab_user_lookup["labuser-ns-view"]: Read complete after 0s [id=/sdk/vim25/9.1.1.0/UserDirectory/UserDirectory/RetrieveUserGroups]
+data.restful_resource.lab_user_lookup["labuser"]: Read complete after 0s [id=/sdk/vim25/9.1.1.0/UserDirectory/UserDirectory/RetrieveUserGroups]
+data.restful_resource.lab_user_lookup["labuser-ns-owners"]: Read complete after 0s [id=/sdk/vim25/9.1.1.0/UserDirectory/UserDirectory/RetrieveUserGroups]
+data.restful_resource.lab_user_lookup["labadministrator"]: Read complete after 0s [id=/sdk/vim25/9.1.1.0/UserDirectory/UserDirectory/RetrieveUserGroups]
+data.restful_resource.lab_user_lookup["labuser-ns-edit"]: Read complete after 0s [id=/sdk/vim25/9.1.1.0/UserDirectory/UserDirectory/RetrieveUserGroups]
+data.vsphere_sso_group.shared["administrators"]: Read complete after 0s [id=Administrators@vsphere.local]
+data.vsphere_sso_group.shared["providers"]: Read complete after 0s [id=SupervisorProviderAdministrators@vsphere.local]
+vsphere_sso_group.shared["administrators"]: Preparing import... [id=Administrators@vsphere.local]
+vsphere_sso_group.shared["providers"]: Preparing import... [id=SupervisorProviderAdministrators@vsphere.local]
+vsphere_sso_group.shared["administrators"]: Refreshing state... [id=Administrators@vsphere.local]
+vsphere_sso_group.shared["providers"]: Refreshing state... [id=SupervisorProviderAdministrators@vsphere.local]
+ephemeral.restful_resource.vcenter_session: Closing...
+ephemeral.restful_resource.vcenter_session: Closing complete after 0s
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # restful_resource.root_permission will be created
+  + resource "restful_resource" "root_permission" {
+      + body                 = {
+          + object      = {
+              + id   = "group-d1"
+              + type = "Folder"
+            }
+          + principal   = {
+              + domain = "VSPHERE.LOCAL"
+              + name   = "LabAdministrators"
+              + type   = "GROUP"
+            }
+          + propagating = true
+          + role        = "-1"
+        }
+      + create_method        = "POST"
+      + delete_method        = "DELETE"
+      + ephemeral_body       = (write-only attribute)
+      + force_new_attrs      = [
+          + "object",
+          + "principal",
+        ]
+      + id                   = (known after apply)
+      + merge_patch_disabled = true
+      + output               = (known after apply)
+      + path                 = "/api/vcenter/authorization/permissions"
+      + read_path            = "$(path)/$(body)"
+      + sensitive_output     = (sensitive value)
+      + update_body_patches  = [
+          + {
+              + raw_json = jsonencode(
+                    {
+                      + is_propagating = true
+                      + role           = "-1"
+                    }
+                )
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + update_method        = "PATCH"
+    }
+
+  # restful_resource.supervisor_permission will be created
+  + resource "restful_resource" "supervisor_permission" {
+      + body                 = {
+          + object      = {
+              + id   = "group-v445"
+              + type = "Folder"
+            }
+          + principal   = {
+              + domain = "VSPHERE.LOCAL"
+              + name   = "LabAdministrators"
+              + type   = "GROUP"
+            }
+          + propagating = true
+          + role        = "1035"
+        }
+      + create_method        = "POST"
+      + delete_method        = "DELETE"
+      + ephemeral_body       = (write-only attribute)
+      + force_new_attrs      = [
+          + "object",
+          + "principal",
+        ]
+      + id                   = (known after apply)
+      + merge_patch_disabled = true
+      + output               = (known after apply)
+      + path                 = "/api/vcenter/authorization/permissions"
+      + read_path            = "$(path)/$(body)"
+      + sensitive_output     = (sensitive value)
+      + update_body_patches  = [
+          + {
+              + raw_json = jsonencode(
+                    {
+                      + is_propagating = true
+                      + role           = "1035"
+                    }
+                )
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + update_method        = "PATCH"
+    }
+
+  # vsphere_sso_group.lab_administrators will be created
+  + resource "vsphere_sso_group" "lab_administrators" {
+      + domain = (known after apply)
+      + id     = (known after apply)
+      + name   = "LabAdministrators"
+
+      + member_user {
+          + domain = "vsphere.local"
+          + name   = "labadministrator"
+        }
+    }
+
+  # vsphere_sso_group.lab_users will be created
+  + resource "vsphere_sso_group" "lab_users" {
+      + domain = (known after apply)
+      + id     = (known after apply)
+      + name   = "LabUsers"
+
+      + member_user {
+          + domain = "vsphere.local"
+          + name   = "labuser"
+        }
+      + member_user {
+          + domain = "vsphere.local"
+          + name   = "labuser-ns-edit"
+        }
+      + member_user {
+          + domain = "vsphere.local"
+          + name   = "labuser-ns-owners"
+        }
+      + member_user {
+          + domain = "vsphere.local"
+          + name   = "labuser-ns-view"
+        }
+    }
+
+  # vsphere_sso_group.shared["administrators"] will be updated in-place
+  # (imported from "Administrators@vsphere.local")
+  ~ resource "vsphere_sso_group" "shared" {
+        description = null
+        domain      = "vsphere.local"
+        id          = "Administrators@vsphere.local"
+        name        = "Administrators"
+
+        member_group {
+            domain = "vsphere.local"
+            name   = "vSphereClientSolutionUsers"
+        }
+
+        member_user {
+            domain = "vsphere.local"
+            name   = "Administrator"
+        }
+        member_user {
+            domain = "vsphere.local"
+            name   = "analytics-c3fcb402-8fd8-49e2-804a-132e52555a6e"
+        }
+        member_user {
+            domain = "vsphere.local"
+            name   = "cms-c3fcb402-8fd8-49e2-804a-132e52555a6e"
+        }
+        member_user {
+            domain = "vsphere.local"
+            name   = "machine-c3fcb402-8fd8-49e2-804a-132e52555a6e"
+        }
+        member_user {
+            domain = "vsphere.local"
+            name   = "serviceaccountmgmt-c3fcb402-8fd8-49e2-804a-132e52555a6e"
+        }
+        member_user {
+            domain = "vsphere.local"
+            name   = "sps-c3fcb402-8fd8-49e2-804a-132e52555a6e"
+        }
+        member_user {
+            domain = "vsphere.local"
+            name   = "sts-c3fcb402-8fd8-49e2-804a-132e52555a6e"
+        }
+        member_user {
+            domain = "vsphere.local"
+            name   = "svc-ops-vc-2bdced91-bdc6-47db-b690-df54c101fd28-21253903b11c409e-1"
+        }
+        member_user {
+            domain = "vsphere.local"
+            name   = "svc-sddc-mgmt-vcsa-1772"
+        }
+        member_user {
+            domain = "vsphere.local"
+            name   = "trustmanagement-c3fcb402-8fd8-49e2-804a-132e52555a6e"
+        }
+        member_user {
+            domain = "vsphere.local"
+            name   = "vmware-salt-c3fcb402-8fd8-49e2-804a-132e52555a6e"
+        }
+        member_user {
+            domain = "vsphere.local"
+            name   = "vpxd-svc-acct-c3fcb402-8fd8-49e2-804a-132e52555a6e"
+        }
+        member_user {
+            domain = "vsphere.local"
+            name   = "vpxd-svcs-user-c3fcb402-8fd8-49e2-804a-132e52555a6e"
+        }
+        member_user {
+            domain = "vsphere.local"
+            name   = "vsphere-ui-c3fcb402-8fd8-49e2-804a-132e52555a6e"
+        }
+        member_user {
+            domain = "vsphere.local"
+            name   = "vsphere-webclient-c3fcb402-8fd8-49e2-804a-132e52555a6e"
+        }
+        member_user {
+            domain = "vsphere.local"
+            name   = "vstats-c3fcb402-8fd8-49e2-804a-132e52555a6e"
+        }
+      + member_user {
+          + domain = "vsphere.local"
+          + name   = "labadministrator"
+        }
+    }
+
+  # vsphere_sso_group.shared["providers"] will be updated in-place
+  # (imported from "SupervisorProviderAdministrators@vsphere.local")
+  ~ resource "vsphere_sso_group" "shared" {
+        description = "SSO group to manage Supervisor administration from Provider"
+        domain      = "vsphere.local"
+        id          = "SupervisorProviderAdministrators@vsphere.local"
+        name        = "SupervisorProviderAdministrators"
+
+      + member_user {
+          + domain = "vsphere.local"
+          + name   = "labadministrator"
+        }
+    }
+
+  # vsphere_sso_user.lab_namespace_users["labadministrator"] will be created
+  + resource "vsphere_sso_user" "lab_namespace_users" {
+      + domain   = "vsphere.local"
+      + id       = (known after apply)
+      + name     = "labadministrator"
+      + password = (sensitive value)
+    }
+
+  # vsphere_sso_user.lab_namespace_users["labuser"] will be created
+  + resource "vsphere_sso_user" "lab_namespace_users" {
+      + domain   = "vsphere.local"
+      + id       = (known after apply)
+      + name     = "labuser"
+      + password = (sensitive value)
+    }
+
+  # vsphere_sso_user.lab_namespace_users["labuser-ns-edit"] will be created
+  + resource "vsphere_sso_user" "lab_namespace_users" {
+      + domain   = "vsphere.local"
+      + id       = (known after apply)
+      + name     = "labuser-ns-edit"
+      + password = (sensitive value)
+    }
+
+  # vsphere_sso_user.lab_namespace_users["labuser-ns-owners"] will be created
+  + resource "vsphere_sso_user" "lab_namespace_users" {
+      + domain   = "vsphere.local"
+      + id       = (known after apply)
+      + name     = "labuser-ns-owners"
+      + password = (sensitive value)
+    }
+
+  # vsphere_sso_user.lab_namespace_users["labuser-ns-view"] will be created
+  + resource "vsphere_sso_user" "lab_namespace_users" {
+      + domain   = "vsphere.local"
+      + id       = (known after apply)
+      + name     = "labuser-ns-view"
+      + password = (sensitive value)
+    }
+
+Plan: 2 to import, 9 to add, 2 to change, 0 to destroy.
+vsphere_sso_group.shared["administrators"]: Importing... [id=Administrators@vsphere.local]
+vsphere_sso_group.shared["administrators"]: Import complete [id=Administrators@vsphere.local]
+vsphere_sso_group.shared["providers"]: Importing... [id=SupervisorProviderAdministrators@vsphere.local]
+vsphere_sso_group.shared["providers"]: Import complete [id=SupervisorProviderAdministrators@vsphere.local]
+ephemeral.restful_resource.vcenter_session: Opening...
+ephemeral.restful_resource.vcenter_session: Opening complete after 0s
+vsphere_sso_user.lab_namespace_users["labuser-ns-edit"]: Creating...
+vsphere_sso_user.lab_namespace_users["labuser-ns-owners"]: Creating...
+vsphere_sso_user.lab_namespace_users["labuser-ns-view"]: Creating...
+vsphere_sso_user.lab_namespace_users["labuser"]: Creating...
+vsphere_sso_user.lab_namespace_users["labadministrator"]: Creating...
+vsphere_sso_user.lab_namespace_users["labadministrator"]: Creation complete after 0s [id=labadministrator@vsphere.local]
+vsphere_sso_user.lab_namespace_users["labuser"]: Creation complete after 0s [id=labuser@vsphere.local]
+vsphere_sso_user.lab_namespace_users["labuser-ns-owners"]: Creation complete after 0s [id=labuser-ns-owners@vsphere.local]
+vsphere_sso_user.lab_namespace_users["labuser-ns-edit"]: Creation complete after 0s [id=labuser-ns-edit@vsphere.local]
+vsphere_sso_user.lab_namespace_users["labuser-ns-view"]: Creation complete after 0s [id=labuser-ns-view@vsphere.local]
+vsphere_sso_group.lab_administrators: Creating...
+vsphere_sso_group.lab_users: Creating...
+vsphere_sso_group.lab_administrators: Creation complete after 0s [id=LabAdministrators@vsphere.local]
+restful_resource.supervisor_permission: Creating...
+restful_resource.supervisor_permission: Creation complete after 1s [id=/api/vcenter/authorization/permissions/Folder:7c87c768-ead7-470b-bff4-ae5355d71038]
+vsphere_sso_group.lab_users: Creation complete after 1s [id=LabUsers@vsphere.local]
+restful_resource.root_permission: Creating...
+restful_resource.root_permission: Creation complete after 0s [id=/api/vcenter/authorization/permissions/Folder:602cd1d9-61ac-41dc-b258-107eb2a0dc92]
+vsphere_sso_group.shared["providers"]: Modifying... [id=SupervisorProviderAdministrators@vsphere.local]
+vsphere_sso_group.shared["administrators"]: Modifying... [id=Administrators@vsphere.local]
+vsphere_sso_group.shared["providers"]: Modifications complete after 0s [id=SupervisorProviderAdministrators@vsphere.local]
+vsphere_sso_group.shared["administrators"]: Modifications complete after 0s [id=Administrators@vsphere.local]
+ephemeral.restful_resource.vcenter_session: Closing...
+ephemeral.restful_resource.vcenter_session: Closing complete after 0s
+
+Apply complete! Resources: 2 imported, 9 added, 2 changed, 0 destroyed.

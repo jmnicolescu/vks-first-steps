@@ -1,0 +1,6 @@
+[
+  {
+    "method": "DELETE",
+    "path": "/orgs/default/projects/default/vpc-connectivity-profiles/mgmt-vpc-centralized"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "resource_type": "VpcConnectivityProfile",
+  "id": "default",
+  "display_name": "default",
+  "_revision": 20,
+  "transit_gateway_path": "/orgs/default/projects/default/transit-gateways/default",
+  "external_ip_blocks": [
+    "/infra/ip-blocks/mgmt-vpc-external"
+  ],
+  "private_tgw_ip_blocks": [
+    "/infra/ip-blocks/mgmt-vpc-private-trgw"
+  ],
+  "service_gateway": {
+    "enable": true,
+    "nat_config": {
+      "enable_default_snat": true,
+      "auto_snat_ip_block": "/infra/ip-blocks/mgmt-vpc-external"
+    },
+    "edge_cluster_paths": [
+      "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/DA56E4A7-58C4-4E37-BDED-01B1D0FC6C3E"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "cluster_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "domain-c9"
+  },
+  "supervisor_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "8b4bcac8-c7d7-4188-a8b1-7f2f36307e8a"
+  }
+}

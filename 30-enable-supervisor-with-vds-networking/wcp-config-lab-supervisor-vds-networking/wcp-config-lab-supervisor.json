@@ -1,0 +1,103 @@
+{
+  "specVersion": "1.0",
+  "supervisorSpec": {
+    "supervisorName": "lab-supervisor"
+  },
+  "envSpec": {
+    "vcenterDetails": {
+      "vcenterAddress": "mgmt-vcsa.platformlab.vcf",
+      "vcenterDatacenter": "platformlab-dc01",
+      "vSphereZones": [
+        "lab-zone-01"
+      ]
+    }
+  },
+  "componentSpec": {
+    "foundationLoadBalancerComponents": {
+      "flbName": "flb-lab-supervisor",
+      "flbSize": "MEDIUM",
+      "flbAvailability": "ACTIVE_PASSIVE",
+      "flbVipRanges": [
+        "192.168.197.30 - 192.168.197.249"
+      ],
+      "flbDnsServers": [
+        "192.168.200.7",
+        "192.168.200.8"
+      ],
+      "flbNtpServers": [
+        "192.168.200.7",
+        "192.168.200.8"
+      ],
+      "flbManagementNetwork": {
+        "flbNetworkIpAssignmentMode": "STATICRANGE",
+        "flbNetworkName": "flb-vlan195-vks-management",
+        "flbNetworkPortgroupId": "dvportgroup-382",
+        "flbNetworkIpAddressRanges": "192.168.195.20 - 192.168.195.199",
+        "flbNetworkGateway": "192.168.195.1",
+        "flbNetworkSubnet": "255.255.255.0"
+      },
+      "flbVirtualServerNetwork": {
+        "flbNetworkIpAssignmentMode": "STATICRANGE",
+        "flbNetworkName": "flb-vlan197-vks-virtualserver",
+        "flbNetworkPortgroupId": "dvportgroup-384",
+        "flbNetworkIpAddressRanges": "192.168.197.20 - 192.168.197.29",
+        "flbNetworkGateway": "192.168.197.1",
+        "flbNetworkSubnet": "255.255.255.0"
+      },
+      "flbTransitNetwork": {
+        "flbNetworkIpAssignmentMode": "STATICRANGE",
+        "flbNetworkName": "vlan196-vks-workload",
+        "flbNetworkPortgroupId": "dvportgroup-383",
+        "flbNetworkIpAddressRanges": "192.168.196.11 - 192.168.196.199",
+        "flbNetworkGateway": "192.168.196.1",
+        "flbNetworkSubnet": "255.255.255.0"
+      }
+    },
+    "mgmtNetworkSpec": {
+      "mgmtIpAssignmentMode": "STATICRANGE",
+      "mgmtZoneNetworks": [
+        "vlan195-vks-management"
+      ],
+      "mgmtNetworkGatewayCidr": "192.168.195.1/24",
+      "mgmtNetworkStartingIp": "192.168.195.11 - 192.168.195.19",
+      "mgmtNetworkDnsServers": [
+        "192.168.200.7",
+        "192.168.200.8"
+      ],
+      "mgmtNetworkSearchDomains": [
+        "platformlab.vcf"
+      ],
+      "mgmtNetworkNtpServers": [
+        "192.168.200.7",
+        "192.168.200.8"
+      ]
+    },
+    "storagePolicySpec": {
+      "masterStoragePolicy": "vSAN Default Storage Policy",
+      "ephemeralStoragePolicy": "vSAN Default Storage Policy",
+      "imageStoragePolicy": "vSAN Default Storage Policy"
+    },
+    "primaryWorkloadNetwork": {
+      "primaryWorkloadIpAssignmentMode": "STATICRANGE",
+      "primaryWorkloadPortgroupName": "vlan196-vks-workload",
+      "primaryWorkloadNetworkName": "vlan196-vks-workload",
+      "primaryWorkloadNetworkGatewayCidr": "192.168.196.1/24",
+      "primaryWorkloadNetworkStartRange": "192.168.196.11",
+      "primaryWorkloadNetworkEndRange": "192.168.196.199",
+      "workloadDnsServers": [
+        "192.168.200.7",
+        "192.168.200.8"
+      ],
+      "workloadNtpServers": [
+        "192.168.200.7",
+        "192.168.200.8"
+      ],
+      "workloadServiceCidr": "10.199.0.0/16"
+    },
+    "controlPlaneSize": "MEDIUM",
+    "apiServerDnsNames": [
+      "supervisor.platformlab.vcf"
+    ],
+    "cpvmCount": 3
+  }
+}

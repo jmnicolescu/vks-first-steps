@@ -1,0 +1,14 @@
+{
+  "resource_type": "TransitGateway",
+  "id": "default",
+  "display_name": "Default Transit Gateway",
+  "_revision": 12,
+  "span": {
+    "span_path": "/infra/network-spans/default--a146454b-56d7-448f-9ccf-3d623566693b",
+    "type": "ClusterBasedSpan"
+  },
+  "transit_subnets": [
+    "100.64.0.0/21"
+  ],
+  "external_ip_signaling_mode": "NONE"
+}

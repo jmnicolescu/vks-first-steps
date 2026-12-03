@@ -1,0 +1,1 @@
+Transit gateway Distributed TGW is already absent.

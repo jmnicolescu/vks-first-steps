@@ -1,0 +1,5 @@
+{
+  "resource_type": "TransitGateway",
+  "id": "mgmt-vpc-centralized-tgw",
+  "display_name": "Centralized TGW"
+}

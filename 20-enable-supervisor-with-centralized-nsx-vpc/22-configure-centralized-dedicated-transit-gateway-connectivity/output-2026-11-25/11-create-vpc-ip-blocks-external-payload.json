@@ -1,0 +1,8 @@
+{
+  "resource_type": "IpAddressBlock",
+  "display_name": "mgmt-vpc-external",
+  "visibility": "EXTERNAL",
+  "cidrs": [
+    "10.55.16.0/20"
+  ]
+}

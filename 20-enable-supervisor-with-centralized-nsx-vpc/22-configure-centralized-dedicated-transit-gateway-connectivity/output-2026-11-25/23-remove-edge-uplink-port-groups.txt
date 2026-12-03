@@ -1,0 +1,2 @@
+Deleted dvportgroup-341: task task-2708 succeeded.
+Deleted dvportgroup-342: task task-2709 succeeded.

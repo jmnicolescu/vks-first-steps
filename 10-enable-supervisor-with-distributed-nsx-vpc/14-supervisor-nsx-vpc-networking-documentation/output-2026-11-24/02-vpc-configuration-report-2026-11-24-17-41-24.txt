@@ -1,0 +1,508 @@
+NSX CONFIGURATION REPORT
+
+Started         : 2026-11-24 16:41:24 GMT
+NSX             : mgmt-nsx.platformlab.vcf
+vCenter         : mgmt-vcsa.platformlab.vcf
+NSX version     : 9.1.1.0.25691509
+vCenter version : 9.1.1 (build 25712839)
+
++-----------------------------------------------------------------------------------------+
+| VPC SUMMARY                                                                             |
++-----------------------------------------------------------------------------------------+
+
+VPC 1                        : kube-system_dlogi
+Organization / Project       : default / Default
+Configured private CIDRs     : 172.30.0.0/16
+
+VPC 2                        : vmware-system-supervisor-services-vpc_ed4o0
+Organization / Project       : default / Default
+Configured private CIDRs     : 172.30.0.0/16
+
+Sections follow each VPC: networks, gateway services, then upstream transit details.
+
++-----------------------------------------------------------------------------------------+
+| 1.1 VPC OVERVIEW - kube-system_dlogi                                                    |
++-----------------------------------------------------------------------------------------+
+VPC name                     : kube-system_dlogi
+Organization / Project       : default / Default
+Namespace                    : kube-system
+Configured VPC CIDRs         : 172.30.0.0/16
+VPC subnet CIDRs used        : 100.64.32.0/24, 172.30.0.0/29
+VPC networks                 : 2
+Realization                  : SUCCESS
+
++-----------------------------------------------------------------------------------------+
+| 1.2 VPC NETWORKS AND SUBNET SERVICES - kube-system_dlogi                                |
++-----------------------------------------------------------------------------------------+
+VPC service profile          : Default VPC Service Profile
+Distributed DHCP             : true
+DHCP lease (seconds)         : 86400
+Service subnet ranges        : 100.64.32.0/24
+
++-----------------------------------------------------------------------------------------+
+| 1.3 VPC WORKLOAD NETWORKS - kube-system_dlogi                                           |
++-----------------------------------------------------------------------------------------+
+
+Subnet                       : vm-default-72fb6699_dlogi
+Access mode                  : Private
+Configured networks          : 172.30.0.0/29
+Connectivity                 : CONNECTED
+DHCP mode                    : DHCP_DEACTIVATED
+Static IP allocation         : true
+Realization                  : SUCCESS
+Realized network             : 172.30.0.0/29
+Gateway                      : 172.30.0.1/29
+Connected ports              : 3
+vm-277  admin=UP
+vm-278  admin=UP
+vm-279  admin=UP
+
++-----------------------------------------------------------------------------------------+
+| 1.4 SERVICE SUBNET - kube-system_dlogi                                                  |
++-----------------------------------------------------------------------------------------+
+
+Subnet                       : Services Subnet
+Access mode                  : Private
+Configured networks          : 100.64.32.0/24
+Connectivity                 : CONNECTED
+DHCP mode                    : DHCP_SERVER
+Realization                  : SUCCESS
+Realized network             : 100.64.32.0/24
+Gateway                      : 100.64.32.1/24
+DHCP server                  : 100.64.32.2/24
+DHCP range                   : 100.64.32.7-100.64.32.254
+Connected ports              : 0
+
++-----------------------------------------------------------------------------------------+
+| 1.5 PRIVATE GATEWAY SUBNETS (PRIVATE_TGW) - kube-system_dlogi                           |
++-----------------------------------------------------------------------------------------+
+Subnets                      : None returned
+
++-----------------------------------------------------------------------------------------+
+| 1.6 VPC GATEWAY - kube-system_dlogi                                                     |
++-----------------------------------------------------------------------------------------+
+VPC gateway                  : kube-system_dlogi
+Gateway scope                : Logical gateway belonging to this VPC
+Network stack                : FULL_STACK_VPC
+VPC realization              : SUCCESS
+Attachment                   : default
+Connectivity profile         : distributed-tgw-connectivity-profile
+Transit gateway              : Distributed TGW
+Profile service gateway      : Enabled
+Profile default SNAT         : true
+Service appliance clusters   : 450CB292-7D97-46A1-8A5C-D34485B58F59
+FAAFC2F4-6407-456D-8BCA-98DC4F04FED3  STANDBY  service IP=100.64.32.3/24
+3F6A4282-F1C0-4E3F-B00D-77B8A629CADC  ACTIVE  service IP=100.64.32.3/24
+Address block                : mgmt-vpc-external
+Visibility / CIDRs           : EXTERNAL / 192.168.208.0/24
+Address block                : mgmt-vpc-private-trgw
+Visibility / CIDRs           : PRIVATE / 172.21.0.0/16
+
++-----------------------------------------------------------------------------------------+
+| 1.7 SERVICES FOR VPC GATEWAY - kube-system_dlogi                                        |
++-----------------------------------------------------------------------------------------+
+Gateway                      : kube-system_dlogi
+NAT rules                    : 1
+Load balancers               : 1
+Virtual servers              : 6
+Backend pools                : 6
+Gateway firewall rules       : 0
+Static routes                : 0
+
++-----------------------------------------------------------------------------------------+
+| 1.8 GATEWAY NAT RULES - kube-system_dlogi                                               |
++-----------------------------------------------------------------------------------------+
+
+Rule                         : default-kube-system_dlogi-172_30_0_0_16
+NAT section                  : DEFAULT
+Action                       : SNAT
+Enabled                      : true
+Priority / sequence          : 512
+Source                       : 172.30.0.0/16
+Destination                  : Any
+Service match                : Any
+Translated address           : 192.168.208.2
+Translated ports             : Not returned
+Firewall match               : MATCH_INTERNAL_ADDRESS
+
++-----------------------------------------------------------------------------------------+
+| 1.9 GATEWAY LOAD BALANCERS - kube-system_dlogi                                          |
++-----------------------------------------------------------------------------------------+
+Load balancer services       : 1
+
+Load balancer                : default
+Size                         : SMALL
+Enabled                      : true
+Connectivity path            : /orgs/default/projects/default/vpcs/kube-system_dlogi
+Virtual servers              : 6
+
+Virtual server               : docker-registry_5000_TCP
+Load balancer                : default
+VIP address                  : 192.168.208.5
+Listener ports               : 5000
+Enabled                      : true
+Backend pool                 : docker-registry_5000
+
+Virtual server               : kube-apiserver-lb-svc_443_TCP
+Load balancer                : default
+VIP address                  : 192.168.208.6
+Listener ports               : 443
+Enabled                      : true
+Backend pool                 : kube-apiserver-lb-svc_443
+
+Virtual server               : kube-apiserver-lb-svc_6443_TCP
+Load balancer                : default
+VIP address                  : 192.168.208.6
+Listener ports               : 6443
+Enabled                      : true
+Backend pool                 : kube-apiserver-lb-svc_6443
+
+Virtual server               : kube-dns-lb_53_TCP
+Load balancer                : default
+VIP address                  : 192.168.208.4
+Listener ports               : 53
+Enabled                      : true
+Backend pool                 : kube-dns-lb_53
+
+Virtual server               : kube-dns-lb_53_UDP
+Load balancer                : default
+VIP address                  : 192.168.208.4
+Listener ports               : 53
+Enabled                      : true
+Backend pool                 : kube-dns-lb_53
+
+Virtual server               : mgmt-image-proxy_443_TCP
+Load balancer                : default
+VIP address                  : 192.168.208.7
+Listener ports               : 443
+Enabled                      : true
+Backend pool                 : mgmt-image-proxy_443
+Backend pools                : 6
+
+Pool                         : docker-registry_5000
+Algorithm                    : ROUND_ROBIN
+Member group                 : Not returned
+Static members               : 3
+Backend                      : 172.30.0.2:5000 / ENABLED
+Backend                      : 172.30.0.3:5000 / ENABLED
+Backend                      : 172.30.0.4:5000 / ENABLED
+
+Pool                         : kube-apiserver-lb-svc_443
+Algorithm                    : ROUND_ROBIN
+Member group                 : Not returned
+Static members               : 3
+Backend                      : 172.30.0.2:443 / ENABLED
+Backend                      : 172.30.0.3:443 / ENABLED
+Backend                      : 172.30.0.4:443 / ENABLED
+
+Pool                         : kube-apiserver-lb-svc_6443
+Algorithm                    : ROUND_ROBIN
+Member group                 : Not returned
+Static members               : 3
+Backend                      : 172.30.0.2:6443 / ENABLED
+Backend                      : 172.30.0.3:6443 / ENABLED
+Backend                      : 172.30.0.4:6443 / ENABLED
+
+Pool                         : kube-dns-lb_53
+Algorithm                    : ROUND_ROBIN
+Member group                 : Not returned
+Static members               : 3
+Backend                      : 172.30.0.2:53 / ENABLED
+Backend                      : 172.30.0.3:53 / ENABLED
+Backend                      : 172.30.0.4:53 / ENABLED
+
+Pool                         : kube-dns-lb_53
+Algorithm                    : ROUND_ROBIN
+Member group                 : Not returned
+Static members               : 3
+Backend                      : 172.30.0.2:53 / ENABLED
+Backend                      : 172.30.0.3:53 / ENABLED
+Backend                      : 172.30.0.4:53 / ENABLED
+
+Pool                         : mgmt-image-proxy_443
+Algorithm                    : ROUND_ROBIN
+Member group                 : Not returned
+Static members               : 3
+Backend                      : 172.30.0.2:5000 / ENABLED
+Backend                      : 172.30.0.3:5000 / ENABLED
+Backend                      : 172.30.0.4:5000 / ENABLED
+
+Configured objects and member settings do not establish runtime service health.
+
++-----------------------------------------------------------------------------------------+
+| 1.10 VPC STATIC ROUTES - kube-system_dlogi                                              |
++-----------------------------------------------------------------------------------------+
+Not configured: no matching objects were returned.
+Advice: No explicit static routes were returned for this VPC.
+
++-----------------------------------------------------------------------------------------+
+| 1.11 GATEWAY FIREWALL - kube-system_dlogi                                               |
++-----------------------------------------------------------------------------------------+
+Not configured: no matching objects were returned.
+Advice: Check gateway policy requirements; an empty rule list does not establish effective access.
+Gateway firewall rules       : 0
+
++-----------------------------------------------------------------------------------------+
+| 1.12 DISTRIBUTED SECURITY - kube-system_dlogi                                           |
++-----------------------------------------------------------------------------------------+
+Distributed firewall rules   : 0
+Not configured: no matching objects were returned.
+Advice: Check distributed policy requirements and inherited rules.
+
++-----------------------------------------------------------------------------------------+
+| 1.13 TRANSIT GATEWAY: DISTRIBUTED TGW - kube-system_dlogi                               |
++-----------------------------------------------------------------------------------------+
+TGW realization              : SUCCESS
+TGW network stack            : FULL_STACK_VPC
+Default TGW                  : false
+Transit networks             : 100.64.0.0/21
+External IP signaling        : NONE
+Span type                    : ClusterBasedSpan
+Connectivity policies        : 0
+Span name                    : Default Span
+
++-----------------------------------------------------------------------------------------+
+| 1.14 TRANSIT GATEWAY ROUTING - kube-system_dlogi                                        |
++-----------------------------------------------------------------------------------------+
+Configured TGW static routes : 0
+TGW DR routing table         : 14 unique entries
+0.0.0.0/0 -> next hop not supplied  type=STATIC  distance=1
+100.64.0.0/31 -> directly connected  type=CONNECTED  distance=0
+100.64.0.2/31 -> directly connected  type=CONNECTED  distance=0
+169.254.0.0/28 -> directly connected  type=CONNECTED  distance=0
+172.21.0.0/28 -> 100.64.0.3  type=T1_DOWNLINK  distance=3
+192.168.208.2/32 -> 100.64.0.1  type=T1_NAT  distance=3
+192.168.208.3/32 -> 100.64.0.3  type=T1_NAT  distance=3
+192.168.208.4/32 -> 100.64.0.1  type=T1_LB_VIP  distance=3
+192.168.208.5/32 -> 100.64.0.1  type=T1_LB_VIP  distance=3
+192.168.208.6/32 -> 100.64.0.1  type=T1_LB_VIP  distance=3
+192.168.208.7/32 -> 100.64.0.1  type=T1_LB_VIP  distance=3
+fcc0:df3b:1a57:7c00::/64 -> directly connected  type=CONNECTED  distance=0
+fcc0:df3b:1a57:c00::/64 -> directly connected  type=CONNECTED  distance=0
+fe80::/64 -> directly connected  type=CONNECTED  distance=0
+TGW DR forwarding table      : Matches routing table above
+TGW NAT rules                : 0
+
++-----------------------------------------------------------------------------------------+
+| 1.15 TRANSIT GATEWAY EXTERNAL CONNECTIVITY - kube-system_dlogi                          |
++-----------------------------------------------------------------------------------------+
+External attachments         : 1
+External attachment          : distributed-vlan-connection-208
+External connection          : distributed-vlan-connection-208
+Reverse-path filtering       : STRICT
+Connection type              : DistributedVlanConnection
+External VLAN                : 208
+External gateways            : 192.168.208.1/24
+Subnet extension             : DISABLED
+
++-----------------------------------------------------------------------------------------+
+| 2.1 VPC OVERVIEW - vmware-system-supervisor-services-vpc_ed4o0                          |
++-----------------------------------------------------------------------------------------+
+VPC name                     : vmware-system-supervisor-services-vpc_ed4o0
+Organization / Project       : default / Default
+Namespace                    : vmware-system-supervisor-services-vpc
+Configured VPC CIDRs         : 172.30.0.0/16
+VPC subnet CIDRs used        : 100.64.32.0/24, 172.21.0.0/28
+VPC networks                 : 2
+Realization                  : SUCCESS
+
++-----------------------------------------------------------------------------------------+
+| 2.2 VPC NETWORKS AND SUBNET SERVICES - vmware-system-supervisor-services-vpc_ed4o0      |
++-----------------------------------------------------------------------------------------+
+VPC service profile          : Default VPC Service Profile
+Distributed DHCP             : true
+DHCP lease (seconds)         : 86400
+Service subnet ranges        : 100.64.32.0/24
+
++-----------------------------------------------------------------------------------------+
+| 2.3 VPC WORKLOAD NETWORKS - vmware-system-supervisor-services-vpc_ed4o0                 |
++-----------------------------------------------------------------------------------------+
+Subnets                      : None returned
+
++-----------------------------------------------------------------------------------------+
+| 2.4 SERVICE SUBNET - vmware-system-supervisor-services-vpc_ed4o0                        |
++-----------------------------------------------------------------------------------------+
+
+Subnet                       : Services Subnet
+Access mode                  : Private
+Configured networks          : 100.64.32.0/24
+Connectivity                 : CONNECTED
+DHCP mode                    : DHCP_SERVER
+Realization                  : SUCCESS
+Realized network             : 100.64.32.0/24
+Gateway                      : 100.64.32.1/24
+DHCP server                  : 100.64.32.2/24
+DHCP range                   : 100.64.32.7-100.64.32.254
+Connected ports              : 0
+
++-----------------------------------------------------------------------------------------+
+| 2.5 PRIVATE GATEWAY SUBNETS (PRIVATE_TGW) - vmware-system-supervisor-services-vpc_ed4o0 |
++-----------------------------------------------------------------------------------------+
+
+Subnet                       : pod-default-6ae42b38_peogh
+Access mode                  : Private_TGW
+Configured networks          : 172.21.0.0/28
+Connectivity                 : CONNECTED
+DHCP mode                    : DHCP_DEACTIVATED
+Static IP allocation         : true
+Realization                  : SUCCESS
+Realized network             : 172.21.0.0/28
+Gateway                      : 172.21.0.1/28
+Connected ports              : 1
+cci-ns-controller-manager-5d96bd96c6-fl9f4  admin=UP
+
++-----------------------------------------------------------------------------------------+
+| 2.6 VPC GATEWAY - vmware-system-supervisor-services-vpc_ed4o0                           |
++-----------------------------------------------------------------------------------------+
+VPC gateway                  : vmware-system-supervisor-services-vpc_ed4o0
+Gateway scope                : Logical gateway belonging to this VPC
+Network stack                : FULL_STACK_VPC
+VPC realization              : SUCCESS
+Attachment                   : default
+Connectivity profile         : distributed-tgw-connectivity-profile
+Transit gateway              : Distributed TGW
+Profile service gateway      : Enabled
+Profile default SNAT         : true
+Service appliance clusters   : 450CB292-7D97-46A1-8A5C-D34485B58F59
+FAAFC2F4-6407-456D-8BCA-98DC4F04FED3  STANDBY  service IP=100.64.32.3/24
+3F6A4282-F1C0-4E3F-B00D-77B8A629CADC  ACTIVE  service IP=100.64.32.3/24
+Address block                : mgmt-vpc-external
+Visibility / CIDRs           : EXTERNAL / 192.168.208.0/24
+Address block                : mgmt-vpc-private-trgw
+Visibility / CIDRs           : PRIVATE / 172.21.0.0/16
+
++-----------------------------------------------------------------------------------------+
+| 2.7 SERVICES FOR VPC GATEWAY - vmware-system-supervisor-services-vpc_ed4o0              |
++-----------------------------------------------------------------------------------------+
+Gateway                      : vmware-system-supervisor-services-vpc_ed4o0
+NAT rules                    : 2
+Load balancers               : 1
+Virtual servers              : 0
+Backend pools                : 0
+Gateway firewall rules       : 0
+Static routes                : 0
+
++-----------------------------------------------------------------------------------------+
+| 2.8 GATEWAY NAT RULES - vmware-system-supervisor-services-vpc_ed4o0                     |
++-----------------------------------------------------------------------------------------+
+
+Rule                         : default-vmware-system-supervisor-services-vpc_ed4o0-172_30_0
+                               _0_16
+NAT section                  : DEFAULT
+Action                       : SNAT
+Enabled                      : true
+Priority / sequence          : 512
+Source                       : 172.30.0.0/16
+Destination                  : Any
+Service match                : Any
+Translated address           : 192.168.208.3
+Translated ports             : Not returned
+Firewall match               : MATCH_INTERNAL_ADDRESS
+
+Rule                         : default-vmware-system-supervisor-services-vpc_ed4o0-pod-defa
+                               ult-6ae42b38_peogh-172_21_0_0_28
+NAT section                  : DEFAULT
+Action                       : SNAT
+Enabled                      : true
+Priority / sequence          : 512
+Source                       : 172.21.0.0/28
+Destination                  : Any
+Service match                : Any
+Translated address           : 192.168.208.3
+Translated ports             : Not returned
+Firewall match               : MATCH_INTERNAL_ADDRESS
+
++-----------------------------------------------------------------------------------------+
+| 2.9 GATEWAY LOAD BALANCERS - vmware-system-supervisor-services-vpc_ed4o0                |
++-----------------------------------------------------------------------------------------+
+Load balancer services       : 1
+
+Load balancer                : default
+Size                         : SMALL
+Enabled                      : true
+Connectivity path            : /orgs/default/projects/default/vpcs/vmware-system-supervisor
+                               -services-vpc_ed4o0
+Virtual servers              : 0
+Backend pools                : 0
+
+Configured objects and member settings do not establish runtime service health.
+
++-----------------------------------------------------------------------------------------+
+| 2.10 VPC STATIC ROUTES - vmware-system-supervisor-services-vpc_ed4o0                    |
++-----------------------------------------------------------------------------------------+
+Not configured: no matching objects were returned.
+Advice: No explicit static routes were returned for this VPC.
+
++-----------------------------------------------------------------------------------------+
+| 2.11 GATEWAY FIREWALL - vmware-system-supervisor-services-vpc_ed4o0                     |
++-----------------------------------------------------------------------------------------+
+Not configured: no matching objects were returned.
+Advice: Check gateway policy requirements; an empty rule list does not establish effective access.
+Gateway firewall rules       : 0
+
++-----------------------------------------------------------------------------------------+
+| 2.12 DISTRIBUTED SECURITY - vmware-system-supervisor-services-vpc_ed4o0                 |
++-----------------------------------------------------------------------------------------+
+Distributed firewall rules   : 0
+Not configured: no matching objects were returned.
+Advice: Check distributed policy requirements and inherited rules.
+
++-----------------------------------------------------------------------------------------+
+| 2.13 TRANSIT GATEWAY: DISTRIBUTED TGW - vmware-system-supervisor-services-vpc_ed4o0     |
++-----------------------------------------------------------------------------------------+
+TGW realization              : SUCCESS
+TGW network stack            : FULL_STACK_VPC
+Default TGW                  : false
+Transit networks             : 100.64.0.0/21
+External IP signaling        : NONE
+Span type                    : ClusterBasedSpan
+Connectivity policies        : 0
+Span name                    : Default Span
+
++-----------------------------------------------------------------------------------------+
+| 2.14 TRANSIT GATEWAY ROUTING - vmware-system-supervisor-services-vpc_ed4o0              |
++-----------------------------------------------------------------------------------------+
+Configured TGW static routes : 0
+TGW DR routing table         : 14 unique entries
+0.0.0.0/0 -> next hop not supplied  type=STATIC  distance=1
+100.64.0.0/31 -> directly connected  type=CONNECTED  distance=0
+100.64.0.2/31 -> directly connected  type=CONNECTED  distance=0
+169.254.0.0/28 -> directly connected  type=CONNECTED  distance=0
+172.21.0.0/28 -> 100.64.0.3  type=T1_DOWNLINK  distance=3
+192.168.208.2/32 -> 100.64.0.1  type=T1_NAT  distance=3
+192.168.208.3/32 -> 100.64.0.3  type=T1_NAT  distance=3
+192.168.208.4/32 -> 100.64.0.1  type=T1_LB_VIP  distance=3
+192.168.208.5/32 -> 100.64.0.1  type=T1_LB_VIP  distance=3
+192.168.208.6/32 -> 100.64.0.1  type=T1_LB_VIP  distance=3
+192.168.208.7/32 -> 100.64.0.1  type=T1_LB_VIP  distance=3
+fcc0:df3b:1a57:7c00::/64 -> directly connected  type=CONNECTED  distance=0
+fcc0:df3b:1a57:c00::/64 -> directly connected  type=CONNECTED  distance=0
+fe80::/64 -> directly connected  type=CONNECTED  distance=0
+TGW DR forwarding table      : Matches routing table above
+TGW NAT rules                : 0
+
++-----------------------------------------------------------------------------------------+
+| 2.15 TRANSIT GATEWAY EXTERNAL CONNECTIVITY -                                            |
+| vmware-system-supervisor-services-vpc_ed4o0                                             |
++-----------------------------------------------------------------------------------------+
+External attachments         : 1
+External attachment          : distributed-vlan-connection-208
+External connection          : distributed-vlan-connection-208
+Reverse-path filtering       : STRICT
+Connection type              : DistributedVlanConnection
+External VLAN                : 208
+External gateways            : 192.168.208.1/24
+Subnet extension             : DISABLED
+
++-----------------------------------------------------------------------------------------+
+| COLLECTION SUMMARY                                                                      |
++-----------------------------------------------------------------------------------------+
+VPCs                         : 2
+Service subnets              : 2
+Private gateway subnets      : 1
+Other workload subnets       : 1
+
++-----------------------------------------------------------------------------------------+
+| REPORT STATUS                                                                           |
++-----------------------------------------------------------------------------------------+
+Completed.

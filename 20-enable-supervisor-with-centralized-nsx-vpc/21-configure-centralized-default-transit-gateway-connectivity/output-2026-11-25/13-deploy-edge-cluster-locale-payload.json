@@ -1,0 +1,15 @@
+{
+  "resource_type": "LocaleServices",
+  "edge_cluster_path": "/infra/sites/default/enforcement-points/default/edge-clusters/mgmt-nsx-eg-cl01",
+  "route_redistribution_config": {
+    "bgp_enabled": true,
+    "redistribution_rules": [
+      {
+        "name": "Advertise transit gateway routes",
+        "route_redistribution_types": [
+          "TGW_STATIC"
+        ]
+      }
+    ]
+  }
+}

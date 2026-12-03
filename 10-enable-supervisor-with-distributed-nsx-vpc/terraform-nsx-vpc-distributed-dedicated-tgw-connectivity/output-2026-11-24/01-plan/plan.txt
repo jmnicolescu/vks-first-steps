@@ -1,0 +1,195 @@
+data.vsphere_datacenter.placement: Reading...
+data.vsphere_datacenter.placement: Read complete after 0s [id=datacenter-3]
+data.vsphere_datastore.placement: Reading...
+data.vsphere_compute_cluster.placement: Reading...
+data.vsphere_network.management: Reading...
+data.vsphere_network.management: Read complete after 0s [id=dvportgroup-25]
+data.vsphere_datastore.placement: Read complete after 0s [id=datastore-16]
+data.vsphere_compute_cluster.placement: Read complete after 0s [id=domain-c9]
+data.nsxt_compute_manager.vcenter: Reading...
+data.nsxt_policy_network_span.gateway: Reading...
+data.nsxt_policy_transport_zone.overlay: Reading...
+data.nsxt_policy_project.gateway: Reading...
+data.nsxt_compute_manager.vcenter: Read complete after 0s [id=0824d935-5bbb-4f3d-8106-e168513ea707]
+data.nsxt_policy_project.gateway: Read complete after 0s [id=default]
+data.nsxt_policy_transport_zone.overlay: Read complete after 0s [id=9525f7a4-3daf-40c1-89db-4b0663354c84]
+data.nsxt_policy_edge_high_availability_profile.vna: Reading...
+data.nsxt_policy_edge_high_availability_profile.vna: Read complete after 0s [id=019a9fc9-f1ab-76b9-b515-d73348fdf2fe]
+data.nsxt_policy_network_span.gateway: Read complete after 0s [id=default--a146454b-56d7-448f-9ccf-3d623566693b]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"] will be read during apply
+  # (config refers to values not yet known)
+ <= data "nsxt_policy_virtual_network_appliance_realization" "node" {
+      + id    = (known after apply)
+      + path  = (known after apply)
+      + state = (known after apply)
+    }
+
+  # data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna02.platformlab.vcf"] will be read during apply
+  # (config refers to values not yet known)
+ <= data "nsxt_policy_virtual_network_appliance_realization" "node" {
+      + id    = (known after apply)
+      + path  = (known after apply)
+      + state = (known after apply)
+    }
+
+  # nsxt_policy_distributed_vlan_connection.external will be created
+  + resource "nsxt_policy_distributed_vlan_connection" "external" {
+      + display_name                = "distributed-vlan-connection-208"
+      + gateway_addresses           = [
+          + "192.168.208.1/24",
+        ]
+      + id                          = (known after apply)
+      + nsx_id                      = (known after apply)
+      + path                        = (known after apply)
+      + revision                    = (known after apply)
+      + subnet_extension_connection = "DISABLED"
+      + vlan_id                     = 208
+    }
+
+  # nsxt_policy_ip_block.external will be created
+  + resource "nsxt_policy_ip_block" "external" {
+      + cidrs        = [
+          + "192.168.208.0/24",
+        ]
+      + display_name = "mgmt-vpc-external"
+      + id           = (known after apply)
+      + nsx_id       = "mgmt-vpc-external"
+      + path         = (known after apply)
+      + revision     = (known after apply)
+      + visibility   = "EXTERNAL"
+    }
+
+  # nsxt_policy_ip_block.private will be created
+  + resource "nsxt_policy_ip_block" "private" {
+      + cidrs        = [
+          + "172.21.0.0/16",
+        ]
+      + display_name = "mgmt-vpc-private-trgw"
+      + id           = (known after apply)
+      + nsx_id       = "mgmt-vpc-private-trgw"
+      + path         = (known after apply)
+      + revision     = (known after apply)
+      + visibility   = "PRIVATE"
+    }
+
+  # nsxt_policy_transit_gateway.distributed will be created
+  + resource "nsxt_policy_transit_gateway" "distributed" {
+      + display_name    = "Distributed TGW"
+      + id              = (known after apply)
+      + nsx_id          = (known after apply)
+      + path            = (known after apply)
+      + revision        = (known after apply)
+      + transit_subnets = (known after apply)
+
+      + context {
+          + project_id = "default"
+        }
+
+      + span {
+          + cluster_based_span {
+              + span_path = "/infra/network-spans/default--a146454b-56d7-448f-9ccf-3d623566693b"
+            }
+        }
+    }
+
+  # nsxt_policy_transit_gateway_attachment.external will be created
+  + resource "nsxt_policy_transit_gateway_attachment" "external" {
+      + connection_path = (known after apply)
+      + display_name    = "distributed-vlan-connection-208"
+      + id              = (known after apply)
+      + nsx_id          = (known after apply)
+      + parent_path     = (known after apply)
+      + path            = (known after apply)
+      + revision        = (known after apply)
+    }
+
+  # nsxt_policy_virtual_network_appliance_cluster.vna will be created
+  + resource "nsxt_policy_virtual_network_appliance_cluster" "vna" {
+      + appliance_form_factor   = "LARGE"
+      + appliance_type          = (known after apply)
+      + display_name            = "vna-cl01"
+      + enforcement_point       = "default"
+      + id                      = (known after apply)
+      + nsx_id                  = (known after apply)
+      + password_managed_by_vcf = true
+      + path                    = (known after apply)
+      + revision                = (known after apply)
+      + service_type            = "VPC_SERVICES"
+      + site_path               = "/infra/sites/default"
+
+      + advanced_configuration {
+          + core_allocation_profile     = (known after apply)
+          + high_availability_profile   = "/infra/sites/default/enforcement-points/default/edge-cluster-high-availability-profiles/019a9fc9-f1ab-76b9-b515-d73348fdf2fe"
+          + overlay_transport_zone_path = "/infra/sites/default/enforcement-points/default/transport-zones/9525f7a4-3daf-40c1-89db-4b0663354c84"
+        }
+    }
+
+  # restapi_object.distributed_profile will be created
+  + resource "restapi_object" "distributed_profile" {
+      + api_data                  = (known after apply)
+      + api_response              = (known after apply)
+      + create_method             = "PATCH"
+      + create_path               = "/orgs/default/projects/default/vpc-connectivity-profiles/{id}"
+      + create_response           = (known after apply)
+      + data                      = (known after apply)
+      + id                        = (known after apply)
+      + ignore_all_server_changes = false
+      + object_id                 = "distributed-tgw-connectivity-profile"
+      + path                      = "/orgs/default/projects/default/vpc-connectivity-profiles"
+      + update_method             = "PATCH"
+    }
+
+  # restapi_object.node["mgmt-nsx-vna01.platformlab.vcf"] will be created
+  + resource "restapi_object" "node" {
+      + api_data                  = (known after apply)
+      + api_response              = (known after apply)
+      + create_method             = "PATCH"
+      + create_path               = (known after apply)
+      + create_response           = (known after apply)
+      + data                      = (known after apply)
+      + id                        = (known after apply)
+      + ignore_all_server_changes = false
+      + object_id                 = (known after apply)
+      + path                      = (known after apply)
+      + update_method             = "PATCH"
+    }
+
+  # restapi_object.node["mgmt-nsx-vna02.platformlab.vcf"] will be created
+  + resource "restapi_object" "node" {
+      + api_data                  = (known after apply)
+      + api_response              = (known after apply)
+      + create_method             = "PATCH"
+      + create_path               = (known after apply)
+      + create_response           = (known after apply)
+      + data                      = (known after apply)
+      + id                        = (known after apply)
+      + ignore_all_server_changes = false
+      + object_id                 = (known after apply)
+      + path                      = (known after apply)
+      + update_method             = "PATCH"
+    }
+
+  # terraform_data.node_id["mgmt-nsx-vna01.platformlab.vcf"] will be created
+  + resource "terraform_data" "node_id" {
+      + id = (known after apply)
+    }
+
+  # terraform_data.node_id["mgmt-nsx-vna02.platformlab.vcf"] will be created
+  + resource "terraform_data" "node_id" {
+      + id = (known after apply)
+    }
+
+Plan: 11 to add, 0 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

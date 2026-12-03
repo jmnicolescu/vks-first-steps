@@ -1,0 +1,54 @@
+[
+  {
+    "method": "DELETE",
+    "path": "/orgs/default/projects/default/transit-gateways/default/attachments/T0-MGMT"
+  },
+  {
+    "method": "DELETE",
+    "path": "/orgs/default/projects/default/transit-gateways/default/centralized-configs/default"
+  },
+  {
+    "method": "DELETE",
+    "path": "/infra/gateway-connections/T0-MGMT"
+  },
+  {
+    "method": "DELETE",
+    "path": "/infra/tier-0s/T0-MGMT/locale-services/default/bgp/neighbors/upstream-vlan206"
+  },
+  {
+    "method": "DELETE",
+    "path": "/infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge1-uplink"
+  },
+  {
+    "method": "DELETE",
+    "path": "/infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge2-uplink"
+  },
+  {
+    "method": "DELETE",
+    "path": "/infra/tier-0s/T0-MGMT/locale-services/default"
+  },
+  {
+    "method": "DELETE",
+    "path": "/infra/tier-0s/T0-MGMT"
+  },
+  {
+    "method": "DELETE",
+    "path": "/infra/segments/mgmt-nsx-eg-uplink-vlan206"
+  },
+  {
+    "method": "DELETE",
+    "path": "/infra/sites/default/enforcement-points/default/edge-clusters/mgmt-nsx-eg-cl01"
+  },
+  {
+    "method": "DELETE",
+    "path": "/infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg01"
+  },
+  {
+    "method": "DELETE",
+    "path": "/infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg02"
+  },
+  {
+    "method": "DELETE",
+    "path": "/infra/host-switch-profiles/mgmt-nsx-eg-cl01-uplinks"
+  }
+]

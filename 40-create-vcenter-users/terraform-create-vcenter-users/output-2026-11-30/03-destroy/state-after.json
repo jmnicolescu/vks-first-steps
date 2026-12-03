@@ -1,0 +1,17 @@
+{
+  "version": 4,
+  "terraform_version": "1.16.6",
+  "serial": 41,
+  "lineage": "83ffd1be-e676-599d-fbbf-55112d8c0d56",
+  "outputs": {},
+  "resources": [],
+  "check_results": [
+    {
+      "object_kind": "var",
+      "config_addr": "var.lab_admin",
+      "status": "unknown",
+      "objects": null
+    }
+  ]
+}
+

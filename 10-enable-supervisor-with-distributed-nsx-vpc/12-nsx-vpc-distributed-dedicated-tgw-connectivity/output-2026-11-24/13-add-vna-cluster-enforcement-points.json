@@ -1,0 +1,30 @@
+[
+  {
+    "connection_info": {
+      "transport_zone_ids": [],
+      "edge_cluster_ids": [],
+      "enforcement_point_address": "127.0.0.1:7440/nsxapi",
+      "resource_type": "NSXTConnectionInfo"
+    },
+    "auto_enforce": true,
+    "resource_type": "EnforcementPoint",
+    "id": "default",
+    "display_name": "default",
+    "path": "/infra/sites/default/enforcement-points/default",
+    "relative_path": "default",
+    "parent_path": "/infra/sites/default",
+    "remote_path": "",
+    "unique_id": "0b41b64d-2daa-41c2-bc0a-316ab1884229",
+    "realization_id": "0b41b64d-2daa-41c2-bc0a-316ab1884229",
+    "owner_id": "a146454b-56d7-448f-9ccf-3d623566693b",
+    "marked_for_delete": false,
+    "overridden": false,
+    "_system_owned": false,
+    "_protection": "NOT_PROTECTED",
+    "_create_time": 1795126991027,
+    "_create_user": "system",
+    "_last_modified_time": 1795126991027,
+    "_last_modified_user": "system",
+    "_revision": 0
+  }
+]

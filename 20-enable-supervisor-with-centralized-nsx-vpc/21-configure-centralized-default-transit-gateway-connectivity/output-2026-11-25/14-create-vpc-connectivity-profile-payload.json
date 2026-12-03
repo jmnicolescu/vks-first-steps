@@ -1,0 +1,22 @@
+{
+  "resource_type": "VpcConnectivityProfile",
+  "id": "mgmt-vpc-centralized",
+  "display_name": "mgmt-vpc-centralized",
+  "transit_gateway_path": "/orgs/default/projects/default/transit-gateways/default",
+  "external_ip_blocks": [
+    "/infra/ip-blocks/mgmt-vpc-external"
+  ],
+  "private_tgw_ip_blocks": [
+    "/infra/ip-blocks/mgmt-vpc-private-trgw"
+  ],
+  "service_gateway": {
+    "enable": true,
+    "edge_cluster_paths": [
+      "/infra/sites/default/enforcement-points/default/edge-clusters/mgmt-nsx-eg-cl01"
+    ],
+    "nat_config": {
+      "enable_default_snat": true,
+      "auto_snat_ip_block": "/infra/ip-blocks/mgmt-vpc-external"
+    }
+  }
+}

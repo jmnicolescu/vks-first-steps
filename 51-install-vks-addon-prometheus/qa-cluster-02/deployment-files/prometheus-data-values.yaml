@@ -1,0 +1,181 @@
+namespace: tanzu-system-monitoring
+
+deploycomponents:
+  alertmanager: false
+  kube-state-metrics: true
+  node-exporter: true
+  prometheus: true
+  prometheus-operator: false
+  pushgateway: false
+
+nsLimitRange:
+  defaultRequests:
+    cpu: 100m
+    memory: 128Mi
+
+priorityClassName: ""
+
+prometheus:
+  deployment:
+    replicas: 1
+    updateStrategy: Recreate
+    containers:
+      # The package exposes container args as a list; retain the stock required flags.
+      args:
+        - --storage.tsdb.retention.time=7d
+        - --config.file=/etc/config/prometheus.yml
+        - --storage.tsdb.path=/data
+        - --web.console.libraries=/etc/prometheus/console_libraries
+        - --web.console.templates=/etc/prometheus/consoles
+        - --web.enable-lifecycle
+      resources:
+        requests:
+          cpu: 250m
+          memory: 512Mi
+  pvc:
+    accessMode: ReadWriteOnce
+    storage: 30Gi
+    storageClassName: vsan-default-storage-policy
+  service:
+    type: ClusterIP
+    port: 80
+    targetPort: 9090
+
+  config:
+    # Replaces the packaged prometheus.yml. The exported default referenced the
+    # nonexistent 'prometheus' namespace for kube-state-metrics and node-exporter.
+    # Scrape Services in tanzu-system-monitoring instead.
+    prometheus_yml: |
+      global:
+        scrape_interval: 1m
+        scrape_timeout: 10s
+        evaluation_interval: 1m
+
+      rule_files:
+        - /etc/config/alerting_rules.yml
+        - /etc/config/recording_rules.yml
+        - /etc/config/alerts
+        - /etc/config/rules
+
+      scrape_configs:
+        - job_name: prometheus
+          scrape_interval: 15s
+          static_configs:
+            - targets: ['localhost:9090']
+
+        # The headless Service resolves to Pods that expose metrics on port 8080.
+        - job_name: kube-state-metrics
+          static_configs:
+            - targets:
+                - prometheus-kube-state-metrics.tanzu-system-monitoring.svc.cluster.local:8080
+
+        # Discover each node-exporter Pod endpoint, rather than load-balancing
+        # all node scrapes through a single ClusterIP Service address.
+        - job_name: node-exporter
+          kubernetes_sd_configs:
+            - role: endpoints
+              namespaces:
+                names:
+                  - tanzu-system-monitoring
+          relabel_configs:
+            - action: keep
+              source_labels: [__meta_kubernetes_service_name]
+              regex: prometheus-node-exporter
+            - action: replace
+              source_labels: [__meta_kubernetes_endpoint_node_name]
+              target_label: node
+
+        # Scrape application Pods explicitly annotated for Prometheus discovery.
+        - job_name: kubernetes-pods
+          kubernetes_sd_configs:
+            - role: pod
+          relabel_configs:
+            - action: keep
+              source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]
+              regex: 'true'
+            # The dedicated node-exporter job already scrapes these pods.
+            - action: drop
+              source_labels: [__meta_kubernetes_namespace, __meta_kubernetes_pod_label_app, __meta_kubernetes_pod_label_component]
+              regex: 'tanzu-system-monitoring;prometheus;node-exporter'
+            - action: replace
+              source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scheme]
+              target_label: __scheme__
+              regex: (https?)
+            - action: replace
+              source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_path]
+              target_label: __metrics_path__
+              regex: (.+)
+            - action: replace
+              source_labels: [__address__, __meta_kubernetes_pod_annotation_prometheus_io_port]
+              target_label: __address__
+              regex: '([^:]+)(?::\d+)?;(\d+)'
+              replacement: '$1:$2'
+            - action: replace
+              source_labels: [__meta_kubernetes_namespace]
+              target_label: kubernetes_namespace
+            - action: replace
+              source_labels: [__meta_kubernetes_pod_name]
+              target_label: kubernetes_pod_name
+
+        # Container CPU, memory, filesystem and network usage via the API proxy.
+        - job_name: kubernetes-nodes-cadvisor
+          kubernetes_sd_configs:
+            - role: node
+          scheme: https
+          bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+          tls_config:
+            ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+          relabel_configs:
+            - action: labelmap
+              regex: __meta_kubernetes_node_label_(.+)
+            - action: replace
+              target_label: __address__
+              replacement: kubernetes.default.svc:443
+            - action: replace
+              source_labels: [__meta_kubernetes_node_name]
+              target_label: __metrics_path__
+              regex: (.+)
+              replacement: /api/v1/nodes/$1/proxy/metrics/cadvisor
+
+        # Scrape kubelet volume usage and capacity metrics.
+        - job_name: kubelet
+          kubernetes_sd_configs:
+            - role: node
+          scheme: https
+          bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+          tls_config:
+            ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+          relabel_configs:
+            - action: labelmap
+              regex: __meta_kubernetes_node_label_(.+)
+            - action: replace
+              target_label: __address__
+              replacement: kubernetes.default.svc:443
+            - action: replace
+              source_labels: [__meta_kubernetes_node_name]
+              target_label: __metrics_path__
+              regex: (.+)
+              replacement: /api/v1/nodes/$1/proxy/metrics
+            - action: replace
+              source_labels: [__meta_kubernetes_node_name]
+              target_label: node
+            - action: replace
+              target_label: metrics_path
+              replacement: /metrics
+
+        # Kubernetes API Server metrics.
+        - job_name: kubernetes-apiservers
+          kubernetes_sd_configs:
+            - role: endpointslice
+          scheme: https
+          bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+          tls_config:
+            ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+          relabel_configs:
+            - action: keep
+              source_labels:
+                - __meta_kubernetes_namespace
+                - __meta_kubernetes_service_name
+                - __meta_kubernetes_endpointslice_port_name
+              separator: ';'
+              regex: default;kubernetes;https

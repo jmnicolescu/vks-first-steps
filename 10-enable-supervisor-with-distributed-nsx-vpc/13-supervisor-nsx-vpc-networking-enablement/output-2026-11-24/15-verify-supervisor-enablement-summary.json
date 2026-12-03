@@ -1,0 +1,319 @@
+{
+  "complete": true,
+  "deployment_script": 13,
+  "source": "/Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/13-supervisor-nsx-vpc-networking-enablement/output-2026-11-24/13-enable-supervisor-on-zones",
+  "supervisor_id": "9509ccf3-c73a-406e-8638-7b4bf5b7ec5a",
+  "supervisor": {
+    "name": "lab-supervisor",
+    "config_status": "RUNNING",
+    "kubernetes_status": "READY",
+    "apiendpoint": "192.168.208.6",
+    "messages": []
+  },
+  "pass": 32,
+  "fail": 1,
+  "error": 0,
+  "verified": false,
+  "checks": [
+    {
+      "name": "Supervisor name",
+      "status": "PASS",
+      "expected": "lab-supervisor",
+      "observed": "lab-supervisor"
+    },
+    {
+      "name": "Supervisor configuration",
+      "status": "PASS",
+      "expected": "RUNNING",
+      "observed": "RUNNING"
+    },
+    {
+      "name": "Kubernetes readiness",
+      "status": "PASS",
+      "expected": "READY",
+      "observed": "READY"
+    },
+    {
+      "name": "Supervisor API endpoint assigned",
+      "status": "PASS",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "name": "Supervisor placement",
+      "status": "PASS",
+      "expected": [
+        {
+          "zone": "lab-zone-01",
+          "clusters": [
+            "domain-c9"
+          ]
+        }
+      ],
+      "observed": [
+        {
+          "zone": "lab-zone-01",
+          "clusters": [
+            "domain-c9"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Zone cluster association",
+      "status": "PASS",
+      "expected": [
+        "domain-c9"
+      ],
+      "observed": [
+        "domain-c9"
+      ]
+    },
+    {
+      "name": "Script 11 zone output",
+      "status": "PASS",
+      "expected": {
+        "zone": "lab-zone-01",
+        "cluster_id": "domain-c9",
+        "cluster_name": "platformlab-cl01"
+      },
+      "observed": {
+        "zone": "lab-zone-01",
+        "cluster_name": "platformlab-cl01",
+        "cluster_id": "domain-c9"
+      }
+    },
+    {
+      "name": "InfrastructureInitialized",
+      "status": "PASS",
+      "expected": [
+        "TRUE"
+      ],
+      "observed": [
+        "TRUE"
+      ]
+    },
+    {
+      "name": "ControlPlaneVMsDeployed",
+      "status": "PASS",
+      "expected": [
+        "TRUE"
+      ],
+      "observed": [
+        "TRUE"
+      ]
+    },
+    {
+      "name": "ControlPlaneVMsConfigured",
+      "status": "PASS",
+      "expected": [
+        "TRUE"
+      ],
+      "observed": [
+        "TRUE"
+      ]
+    },
+    {
+      "name": "CoreServicesConfigured",
+      "status": "PASS",
+      "expected": [
+        "TRUE"
+      ],
+      "observed": [
+        "TRUE"
+      ]
+    },
+    {
+      "name": "LoadbalancerConfigured",
+      "status": "PASS",
+      "expected": [
+        "TRUE"
+      ],
+      "observed": [
+        "TRUE"
+      ]
+    },
+    {
+      "name": "Control-plane size",
+      "status": "PASS",
+      "expected": "MEDIUM",
+      "observed": "MEDIUM"
+    },
+    {
+      "name": "Control-plane VM count",
+      "status": "PASS",
+      "expected": 3,
+      "observed": 3
+    },
+    {
+      "name": "Management network backing",
+      "status": "PASS",
+      "expected": [
+        "dvportgroup-25"
+      ],
+      "observed": [
+        "dvportgroup-25"
+      ]
+    },
+    {
+      "name": "Management IP assignment",
+      "status": "PASS",
+      "expected": "STATICRANGE",
+      "observed": "STATICRANGE"
+    },
+    {
+      "name": "Management IP start",
+      "status": "PASS",
+      "expected": "192.168.200.111",
+      "observed": "192.168.200.111"
+    },
+    {
+      "name": "Management IP count",
+      "status": "PASS",
+      "expected": 5,
+      "observed": 5
+    },
+    {
+      "name": "Management gateway",
+      "status": "PASS",
+      "expected": "192.168.200.1",
+      "observed": "192.168.200.1"
+    },
+    {
+      "name": "Management subnet mask",
+      "status": "PASS",
+      "expected": "255.255.255.0",
+      "observed": "255.255.255.0"
+    },
+    {
+      "name": "Management DNS servers",
+      "status": "PASS",
+      "expected": [
+        "192.168.200.7",
+        "192.168.200.8"
+      ],
+      "observed": [
+        "192.168.200.7",
+        "192.168.200.8"
+      ]
+    },
+    {
+      "name": "Management DNS search domains",
+      "status": "PASS",
+      "expected": [
+        "platformlab.vcf"
+      ],
+      "observed": [
+        "platformlab.vcf"
+      ]
+    },
+    {
+      "name": "Management NTP servers",
+      "status": "PASS",
+      "expected": [
+        "192.168.200.7",
+        "192.168.200.8"
+      ],
+      "observed": [
+        "192.168.200.7",
+        "192.168.200.8"
+      ]
+    },
+    {
+      "name": "Workload DNS servers",
+      "status": "PASS",
+      "expected": [
+        "192.168.200.7",
+        "192.168.200.8"
+      ],
+      "observed": [
+        "192.168.200.7",
+        "192.168.200.8"
+      ]
+    },
+    {
+      "name": "Workload NTP servers",
+      "status": "PASS",
+      "expected": [
+        "192.168.200.7",
+        "192.168.200.8"
+      ],
+      "observed": [
+        "192.168.200.7",
+        "192.168.200.8"
+      ]
+    },
+    {
+      "name": "Workload network provider",
+      "status": "PASS",
+      "expected": "NSX_VPC",
+      "observed": "NSX_VPC"
+    },
+    {
+      "name": "NSX project",
+      "status": "PASS",
+      "expected": "/orgs/default/projects/default",
+      "observed": "/orgs/default/projects/default"
+    },
+    {
+      "name": "VPC connectivity profile",
+      "status": "PASS",
+      "expected": "/orgs/default/projects/default/vpc-connectivity-profiles/66773936-D597-47D4-BB17-E4A398D7B367",
+      "observed": "/orgs/default/projects/default/vpc-connectivity-profiles/66773936-D597-47D4-BB17-E4A398D7B367"
+    },
+    {
+      "name": "Default private VPC CIDRs",
+      "status": "PASS",
+      "expected": [
+        {
+          "address": "172.30.0.0",
+          "prefix": 16
+        }
+      ],
+      "observed": [
+        {
+          "address": "172.30.0.0",
+          "prefix": 16
+        }
+      ]
+    },
+    {
+      "name": "Kubernetes service IP range",
+      "status": "PASS",
+      "expected": {
+        "address": "10.199.0.0",
+        "count": 65536
+      },
+      "observed": {
+        "address": "10.199.0.0",
+        "count": 65536
+      }
+    },
+    {
+      "name": "Control-plane storage policy",
+      "status": "PASS",
+      "expected": "aa6d5a82-1c88-45da-85d3-3d74b91a5bad",
+      "observed": "aa6d5a82-1c88-45da-85d3-3d74b91a5bad"
+    },
+    {
+      "name": "Workload storage policies",
+      "status": "PASS",
+      "expected": {
+        "ephemeral_storage_policy": "aa6d5a82-1c88-45da-85d3-3d74b91a5bad",
+        "image_storage_policy": "aa6d5a82-1c88-45da-85d3-3d74b91a5bad"
+      },
+      "observed": {
+        "ephemeral_storage_policy": "aa6d5a82-1c88-45da-85d3-3d74b91a5bad",
+        "image_storage_policy": "aa6d5a82-1c88-45da-85d3-3d74b91a5bad"
+      }
+    },
+    {
+      "name": "Kubernetes API certificate DNS names",
+      "status": "FAIL",
+      "expected": [
+        "supervisor.platformlab.vcf"
+      ],
+      "observed": []
+    }
+  ]
+}

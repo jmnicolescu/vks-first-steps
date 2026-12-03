@@ -1,0 +1,831 @@
+-------------------------------------------------------------------------------------------
+| VKS Cluster IP Report — qa-cluster-02                                                   |
+-------------------------------------------------------------------------------------------
+Cluster            : qa-cluster-02
+Context            : qa-cluster-02:qa-cluster-02
+API server         : https://192.168.208.9:6443
+Mode               : Read-only discovery
+TLS verification   : Enabled (kubeconfig)
+Namespace          : All namespaces
+
+-------------------------------------------------------------------------------------------
+| 1. NETWORK CIDR AND IP SUMMARY - qa-cluster-02:qa-cluster-02                            |
+-------------------------------------------------------------------------------------------
+NETWORK              CIDRs / IPs
+Node IPs             172.30.0.2,172.30.0.3,172.30.0.4,172.30.0.5,172.30.0.6
+Pod CIDRs            10.95.0.0/24,10.95.1.0/24,10.95.2.0/24,10.95.3.0/24,10.95.4.0/24
+Service CIDRs        10.96.0.0/12
+Load balancer IPs    <none>
+Ingress IPs          <none>
+
+Pod CIDRs are the ranges allocated to nodes; the full cluster pod range may be larger.
+
+-------------------------------------------------------------------------------------------
+| 2. NODE ADDRESSES - qa-cluster-02:qa-cluster-02                                         |
+-------------------------------------------------------------------------------------------
+NODE                                                 INTERNAL-IP   EXTERNAL-IP   HOSTNAME
+qa-cluster-02-4bcqt-fp65t                            172.30.0.2    <none>        
+qa-cluster-02-4bcqt-l5nnf                            172.30.0.6    <none>        
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b   172.30.0.5    <none>        
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2   172.30.0.3    <none>        
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb   172.30.0.4    <none>        
+
+-------------------------------------------------------------------------------------------
+| 3. NODE POD CIDRs - qa-cluster-02:qa-cluster-02                                         |
+-------------------------------------------------------------------------------------------
+NODE                                                 POD-CIDR       POD-CIDRS
+qa-cluster-02-4bcqt-fp65t                            10.95.0.0/24   10.95.0.0/24
+qa-cluster-02-4bcqt-l5nnf                            10.95.4.0/24   10.95.4.0/24
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b   10.95.1.0/24   10.95.1.0/24
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2   10.95.3.0/24   10.95.3.0/24
+qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb   10.95.2.0/24   10.95.2.0/24
+
+-------------------------------------------------------------------------------------------
+| 4. CLUSTER SERVICE CIDRs - qa-cluster-02:qa-cluster-02                                  |
+-------------------------------------------------------------------------------------------
+NAME         SERVICE-CIDRS
+kubernetes   10.96.0.0/12
+
+-------------------------------------------------------------------------------------------
+| 5. POD ADDRESSES - qa-cluster-02:qa-cluster-02                                          |
+-------------------------------------------------------------------------------------------
+NAMESPACE                      POD                                                 PHASE     POD-IP       POD-IPS      NODE
+kube-system                    antrea-agent-64mm7                                  Running   172.30.0.5   172.30.0.5   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b
+kube-system                    antrea-agent-759zk                                  Running   172.30.0.3   172.30.0.3   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2
+kube-system                    antrea-agent-dvb6k                                  Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+kube-system                    antrea-agent-kzf6m                                  Running   172.30.0.4   172.30.0.4   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb
+kube-system                    antrea-agent-tctkt                                  Running   172.30.0.6   172.30.0.6   qa-cluster-02-4bcqt-l5nnf
+kube-system                    antrea-controller-79b5754985-ssbg5                  Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+kube-system                    coredns-74754687d6-98xzx                            Running   10.95.0.6    10.95.0.6    qa-cluster-02-4bcqt-fp65t
+kube-system                    coredns-74754687d6-krzhv                            Running   10.95.0.10   10.95.0.10   qa-cluster-02-4bcqt-fp65t
+kube-system                    etcd-qa-cluster-02-4bcqt-fp65t                      Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+kube-system                    etcd-qa-cluster-02-4bcqt-l5nnf                      Running   172.30.0.6   172.30.0.6   qa-cluster-02-4bcqt-l5nnf
+kube-system                    kube-apiserver-qa-cluster-02-4bcqt-fp65t            Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+kube-system                    kube-apiserver-qa-cluster-02-4bcqt-l5nnf            Running   172.30.0.6   172.30.0.6   qa-cluster-02-4bcqt-l5nnf
+kube-system                    kube-controller-manager-qa-cluster-02-4bcqt-fp65t   Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+kube-system                    kube-controller-manager-qa-cluster-02-4bcqt-l5nnf   Running   172.30.0.6   172.30.0.6   qa-cluster-02-4bcqt-l5nnf
+kube-system                    kube-proxy-6fc6q                                    Running   172.30.0.3   172.30.0.3   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2
+kube-system                    kube-proxy-9qpwp                                    Running   172.30.0.5   172.30.0.5   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b
+kube-system                    kube-proxy-bjsnj                                    Running   172.30.0.6   172.30.0.6   qa-cluster-02-4bcqt-l5nnf
+kube-system                    kube-proxy-dshnh                                    Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+kube-system                    kube-proxy-sr6xf                                    Running   172.30.0.4   172.30.0.4   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb
+kube-system                    kube-scheduler-qa-cluster-02-4bcqt-fp65t            Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+kube-system                    kube-scheduler-qa-cluster-02-4bcqt-l5nnf            Running   172.30.0.6   172.30.0.6   qa-cluster-02-4bcqt-l5nnf
+kube-system                    metrics-server-5f4545cf6c-p2d8c                     Running   10.95.0.5    10.95.0.5    qa-cluster-02-4bcqt-fp65t
+kube-system                    snapshot-controller-6b9d846488-9m2kb                Running   10.95.0.7    10.95.0.7    qa-cluster-02-4bcqt-fp65t
+secretgen-controller           secretgen-controller-67dd765c8d-7zcn2               Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+tkg-system                     kapp-controller-6f6777c4-vsls6                      Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+vmware-system-auth             guest-cluster-auth-svc-ktx26                        Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+vmware-system-auth             guest-cluster-auth-svc-wnf85                        Running   172.30.0.6   172.30.0.6   qa-cluster-02-4bcqt-l5nnf
+vmware-system-cloud-provider   guest-cluster-cloud-provider-8579d77b7-z88wf        Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+vmware-system-csi              vsphere-csi-controller-6b46cffd58-hmzr5             Running   10.95.0.2    10.95.0.2    qa-cluster-02-4bcqt-fp65t
+vmware-system-csi              vsphere-csi-node-8l7kx                              Running   172.30.0.5   172.30.0.5   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b
+vmware-system-csi              vsphere-csi-node-hvpd5                              Running   172.30.0.3   172.30.0.3   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2
+vmware-system-csi              vsphere-csi-node-mbb2l                              Running   172.30.0.2   172.30.0.2   qa-cluster-02-4bcqt-fp65t
+vmware-system-csi              vsphere-csi-node-xhh2n                              Running   172.30.0.4   172.30.0.4   qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb
+vmware-system-csi              vsphere-csi-node-zd67m                              Running   172.30.0.6   172.30.0.6   qa-cluster-02-4bcqt-l5nnf
+vmware-system-helm             helm-controller-86d7c998d6-jhg8k                    Running   10.95.0.9    10.95.0.9    qa-cluster-02-4bcqt-fp65t
+vmware-system-helm             source-controller-678df766b8-rkzh4                  Running   10.95.0.4    10.95.0.4    qa-cluster-02-4bcqt-fp65t
+
+-------------------------------------------------------------------------------------------
+| 6. SERVICE CLUSTER ADDRESSES - qa-cluster-02:qa-cluster-02                              |
+-------------------------------------------------------------------------------------------
+NAMESPACE            SERVICE                  TYPE        CLUSTER-IPS      PORTS        PROTOCOLS
+default              kubernetes               ClusterIP   10.96.0.1        443          TCP
+default              supervisor               ClusterIP   None             6443         TCP
+kube-system          antrea                   ClusterIP   10.109.190.121   443          TCP
+kube-system          kube-dns                 ClusterIP   10.96.0.10       53,53,9153   UDP,TCP,TCP
+kube-system          metrics-server           ClusterIP   10.101.70.150    443          TCP
+tkg-system           packaging-api            ClusterIP   10.106.109.11    443,8080     TCP,TCP
+vmware-system-csi    vsphere-csi-controller   ClusterIP   10.107.220.98    2112,2113    TCP,TCP
+vmware-system-helm   source-controller        ClusterIP   10.101.70.146    80           TCP
+
+-------------------------------------------------------------------------------------------
+| 7. SERVICE LOAD BALANCER ADDRESSES - qa-cluster-02:qa-cluster-02                        |
+-------------------------------------------------------------------------------------------
+NAMESPACE            SERVICE                  TYPE        LB-IPS   LB-HOSTNAMES
+default              kubernetes               ClusterIP   <none>   <none>
+default              supervisor               ClusterIP   <none>   <none>
+kube-system          antrea                   ClusterIP   <none>   <none>
+kube-system          kube-dns                 ClusterIP   <none>   <none>
+kube-system          metrics-server           ClusterIP   <none>   <none>
+tkg-system           packaging-api            ClusterIP   <none>   <none>
+vmware-system-csi    vsphere-csi-controller   ClusterIP   <none>   <none>
+vmware-system-helm   source-controller        ClusterIP   <none>   <none>
+A LoadBalancer service with no LB address has no assigned address reported yet.
+
+-------------------------------------------------------------------------------------------
+| 8. SERVICE EXTERNAL ADDRESSES - qa-cluster-02:qa-cluster-02                             |
+-------------------------------------------------------------------------------------------
+NAMESPACE            SERVICE                  TYPE        EXTERNAL-IPS   EXTERNAL-NAME
+default              kubernetes               ClusterIP   <none>         <none>
+default              supervisor               ClusterIP   <none>         <none>
+kube-system          antrea                   ClusterIP   <none>         <none>
+kube-system          kube-dns                 ClusterIP   <none>         <none>
+kube-system          metrics-server           ClusterIP   <none>         <none>
+tkg-system           packaging-api            ClusterIP   <none>         <none>
+vmware-system-csi    vsphere-csi-controller   ClusterIP   <none>         <none>
+vmware-system-helm   source-controller        ClusterIP   <none>         <none>
+
+-------------------------------------------------------------------------------------------
+| 9. ENDPOINT SLICE ADDRESSES - qa-cluster-02:qa-cluster-02                               |
+-------------------------------------------------------------------------------------------
+NAMESPACE            SERVICE                  SLICE                          ADDRESS-TYPE   ALL-ADDRESSES           READY-ADDRESSES         NOT-READY-ADDRESSES   PORTS
+default              kubernetes               kubernetes                     IPv4           172.30.0.2,172.30.0.6   172.30.0.2,172.30.0.6   <none>                6443
+default              supervisor               supervisor-kd7kq               IPv4           192.168.208.4           192.168.208.4           <none>                6443
+kube-system          antrea                   antrea-dqqh2                   IPv4           172.30.0.2              172.30.0.2              <none>                10349
+kube-system          kube-dns                 kube-dns-4tqg5                 IPv4           10.95.0.6,10.95.0.10    10.95.0.6,10.95.0.10    <none>                53,53,9153
+kube-system          metrics-server           metrics-server-qmq9h           IPv4           10.95.0.5               10.95.0.5               <none>                4443
+tkg-system           packaging-api            packaging-api-kz4l2            IPv4           172.30.0.2              172.30.0.2              <none>                8080,10100
+vmware-system-csi    vsphere-csi-controller   vsphere-csi-controller-5rbvr   IPv4           10.95.0.2               10.95.0.2               <none>                2112,2113
+vmware-system-helm   source-controller        source-controller-jkswr        IPv4           10.95.0.4               10.95.0.4               <none>                9090
+Endpoints with unspecified readiness appear only in ALL-ADDRESSES.
+
+-------------------------------------------------------------------------------------------
+| 10. INGRESS ADDRESSES - qa-cluster-02:qa-cluster-02                                     |
+-------------------------------------------------------------------------------------------
+NAMESPACE   INGRESS   CLASS   HOSTS   IPS   HOSTNAMES
+
+-------------------------------------------------------------------------------------------
+| 11. SERVICE NODE PORTS - qa-cluster-02:qa-cluster-02                                    |
+-------------------------------------------------------------------------------------------
+NAMESPACE            SERVICE                  TYPE        PORTS        NODEPORTS   PROTOCOLS
+default              kubernetes               ClusterIP   443          <none>      TCP
+default              supervisor               ClusterIP   6443         <none>      TCP
+kube-system          antrea                   ClusterIP   443          <none>      TCP
+kube-system          kube-dns                 ClusterIP   53,53,9153   <none>      UDP,TCP,TCP
+kube-system          metrics-server           ClusterIP   443          <none>      TCP
+tkg-system           packaging-api            ClusterIP   443,8080     <none>      TCP,TCP
+vmware-system-csi    vsphere-csi-controller   ClusterIP   2112,2113    <none>      TCP,TCP
+vmware-system-helm   source-controller        ClusterIP   80           <none>      TCP
+
+-------------------------------------------------------------------------------------------
+| 12.1 NAMESPACE IP REPORT - default - qa-cluster-02:qa-cluster-02                        |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 0
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 0
+Active pods without an assigned IP: 0
+Services: 2
+Distinct service ClusterIPs: 1
+Headless services: 1
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+No pods returned.
+
+SERVICES AND PORTS
+SERVICE     TYPE       CLUSTER-IPS  EXTERNAL-IPS  EXTERNAL-NAME  PORT  TARGET  PROTOCOL  NODEPORT
+kubernetes  ClusterIP  10.96.0.1    <none>        <none>         443   6443    TCP       <none>
+supervisor  ClusterIP  None         <none>        <none>         6443  6443    TCP       <none>
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE      SLICE              TYPE   ADDRESSES               READY-ADDRESSES         NOT-READY-ADDRESSES   PORTS
+kubernetes   kubernetes         IPv4   172.30.0.2,172.30.0.6   172.30.0.2,172.30.0.6   <none>                6443
+supervisor   supervisor-kd7kq   IPv4   192.168.208.4           192.168.208.4           <none>                6443
+
+-------------------------------------------------------------------------------------------
+| 12.2 NAMESPACE IP REPORT - flow-aggregator - qa-cluster-02:qa-cluster-02                |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 0
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 0
+Active pods without an assigned IP: 0
+Services: 0
+Distinct service ClusterIPs: 0
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+No pods returned.
+
+SERVICES AND PORTS
+No services returned.
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE   SLICE   TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+
+-------------------------------------------------------------------------------------------
+| 12.3 NAMESPACE IP REPORT - kube-node-lease - qa-cluster-02:qa-cluster-02                |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 0
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 0
+Active pods without an assigned IP: 0
+Services: 0
+Distinct service ClusterIPs: 0
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+No pods returned.
+
+SERVICES AND PORTS
+No services returned.
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE   SLICE   TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+
+-------------------------------------------------------------------------------------------
+| 12.4 NAMESPACE IP REPORT - kube-public - qa-cluster-02:qa-cluster-02                    |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 0
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 0
+Active pods without an assigned IP: 0
+Services: 0
+Distinct service ClusterIPs: 0
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+No pods returned.
+
+SERVICES AND PORTS
+No services returned.
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE   SLICE   TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+
+-------------------------------------------------------------------------------------------
+| 12.5 NAMESPACE IP REPORT - kube-system - qa-cluster-02:qa-cluster-02                    |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 23
+Active non-host-network pods: 4
+Distinct active pod IPs: 4
+Active host-network pods (share node addresses): 19
+Active pods without an assigned IP: 0
+Services: 3
+Distinct service ClusterIPs: 3
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+Node: qa-cluster-02-4bcqt-fp65t
+  Pod CIDRs: 10.95.0.0/24
+  Namespace pods: 4; distinct observed IPs: 4
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+POD                                                PHASE    HOST-NETWORK  POD-IPS     NODE
+antrea-agent-64mm7                                 Running  true          172.30.0.5  qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b
+antrea-agent-759zk                                 Running  true          172.30.0.3  qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2
+antrea-agent-dvb6k                                 Running  true          172.30.0.2  qa-cluster-02-4bcqt-fp65t
+antrea-agent-kzf6m                                 Running  true          172.30.0.4  qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb
+antrea-agent-tctkt                                 Running  true          172.30.0.6  qa-cluster-02-4bcqt-l5nnf
+antrea-controller-79b5754985-ssbg5                 Running  true          172.30.0.2  qa-cluster-02-4bcqt-fp65t
+coredns-74754687d6-98xzx                           Running  false         10.95.0.6   qa-cluster-02-4bcqt-fp65t
+coredns-74754687d6-krzhv                           Running  false         10.95.0.10  qa-cluster-02-4bcqt-fp65t
+etcd-qa-cluster-02-4bcqt-fp65t                     Running  true          172.30.0.2  qa-cluster-02-4bcqt-fp65t
+etcd-qa-cluster-02-4bcqt-l5nnf                     Running  true          172.30.0.6  qa-cluster-02-4bcqt-l5nnf
+kube-apiserver-qa-cluster-02-4bcqt-fp65t           Running  true          172.30.0.2  qa-cluster-02-4bcqt-fp65t
+kube-apiserver-qa-cluster-02-4bcqt-l5nnf           Running  true          172.30.0.6  qa-cluster-02-4bcqt-l5nnf
+kube-controller-manager-qa-cluster-02-4bcqt-fp65t  Running  true          172.30.0.2  qa-cluster-02-4bcqt-fp65t
+kube-controller-manager-qa-cluster-02-4bcqt-l5nnf  Running  true          172.30.0.6  qa-cluster-02-4bcqt-l5nnf
+kube-proxy-6fc6q                                   Running  true          172.30.0.3  qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2
+kube-proxy-9qpwp                                   Running  true          172.30.0.5  qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b
+kube-proxy-bjsnj                                   Running  true          172.30.0.6  qa-cluster-02-4bcqt-l5nnf
+kube-proxy-dshnh                                   Running  true          172.30.0.2  qa-cluster-02-4bcqt-fp65t
+kube-proxy-sr6xf                                   Running  true          172.30.0.4  qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb
+kube-scheduler-qa-cluster-02-4bcqt-fp65t           Running  true          172.30.0.2  qa-cluster-02-4bcqt-fp65t
+kube-scheduler-qa-cluster-02-4bcqt-l5nnf           Running  true          172.30.0.6  qa-cluster-02-4bcqt-l5nnf
+metrics-server-5f4545cf6c-p2d8c                    Running  false         10.95.0.5   qa-cluster-02-4bcqt-fp65t
+snapshot-controller-6b9d846488-9m2kb               Running  false         10.95.0.7   qa-cluster-02-4bcqt-fp65t
+
+SERVICES AND PORTS
+SERVICE         TYPE       CLUSTER-IPS     EXTERNAL-IPS  EXTERNAL-NAME  PORT  TARGET  PROTOCOL  NODEPORT
+antrea          ClusterIP  10.109.190.121  <none>        <none>         443   api     TCP       <none>
+kube-dns        ClusterIP  10.96.0.10      <none>        <none>         53    53      UDP       <none>
+kube-dns        ClusterIP  10.96.0.10      <none>        <none>         53    53      TCP       <none>
+kube-dns        ClusterIP  10.96.0.10      <none>        <none>         9153  9153    TCP       <none>
+metrics-server  ClusterIP  10.101.70.150   <none>        <none>         443   https   TCP       <none>
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE          SLICE                  TYPE   ADDRESSES              READY-ADDRESSES        NOT-READY-ADDRESSES   PORTS
+antrea           antrea-dqqh2           IPv4   172.30.0.2             172.30.0.2             <none>                10349
+kube-dns         kube-dns-4tqg5         IPv4   10.95.0.6,10.95.0.10   10.95.0.6,10.95.0.10   <none>                53,53,9153
+metrics-server   metrics-server-qmq9h   IPv4   10.95.0.5              10.95.0.5              <none>                4443
+
+-------------------------------------------------------------------------------------------
+| 12.6 NAMESPACE IP REPORT - secretgen-controller - qa-cluster-02:qa-cluster-02           |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 1
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 1
+Active pods without an assigned IP: 0
+Services: 0
+Distinct service ClusterIPs: 0
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+POD                                    PHASE    HOST-NETWORK  POD-IPS     NODE
+secretgen-controller-67dd765c8d-7zcn2  Running  true          172.30.0.2  qa-cluster-02-4bcqt-fp65t
+
+SERVICES AND PORTS
+No services returned.
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE   SLICE   TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+
+-------------------------------------------------------------------------------------------
+| 12.7 NAMESPACE IP REPORT - tkg-system - qa-cluster-02:qa-cluster-02                     |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 1
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 1
+Active pods without an assigned IP: 0
+Services: 1
+Distinct service ClusterIPs: 1
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+POD                             PHASE    HOST-NETWORK  POD-IPS     NODE
+kapp-controller-6f6777c4-vsls6  Running  true          172.30.0.2  qa-cluster-02-4bcqt-fp65t
+
+SERVICES AND PORTS
+SERVICE        TYPE       CLUSTER-IPS    EXTERNAL-IPS  EXTERNAL-NAME  PORT  TARGET   PROTOCOL  NODEPORT
+packaging-api  ClusterIP  10.106.109.11  <none>        <none>         443   api      TCP       <none>
+packaging-api  ClusterIP  10.106.109.11  <none>        <none>         8080  metrics  TCP       <none>
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE         SLICE                 TYPE   ADDRESSES    READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+packaging-api   packaging-api-kz4l2   IPv4   172.30.0.2   172.30.0.2        <none>                8080,10100
+
+-------------------------------------------------------------------------------------------
+| 12.8 NAMESPACE IP REPORT - velero-vsphere-plugin-backupdriver -                         |
+| qa-cluster-02:qa-cluster-02                                                             |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 0
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 0
+Active pods without an assigned IP: 0
+Services: 0
+Distinct service ClusterIPs: 0
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+No pods returned.
+
+SERVICES AND PORTS
+No services returned.
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE   SLICE   TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+
+-------------------------------------------------------------------------------------------
+| 12.9 NAMESPACE IP REPORT - vmware-system-antrea - qa-cluster-02:qa-cluster-02           |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 0
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 0
+Active pods without an assigned IP: 0
+Services: 0
+Distinct service ClusterIPs: 0
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+No pods returned.
+
+SERVICES AND PORTS
+No services returned.
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE   SLICE   TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+
+-------------------------------------------------------------------------------------------
+| 12.10 NAMESPACE IP REPORT - vmware-system-auth - qa-cluster-02:qa-cluster-02            |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 2
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 2
+Active pods without an assigned IP: 0
+Services: 0
+Distinct service ClusterIPs: 0
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+POD                           PHASE    HOST-NETWORK  POD-IPS     NODE
+guest-cluster-auth-svc-ktx26  Running  true          172.30.0.2  qa-cluster-02-4bcqt-fp65t
+guest-cluster-auth-svc-wnf85  Running  true          172.30.0.6  qa-cluster-02-4bcqt-l5nnf
+
+SERVICES AND PORTS
+No services returned.
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE   SLICE   TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+
+-------------------------------------------------------------------------------------------
+| 12.11 NAMESPACE IP REPORT - vmware-system-cloud-provider - qa-cluster-02:qa-cluster-02  |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 1
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 1
+Active pods without an assigned IP: 0
+Services: 0
+Distinct service ClusterIPs: 0
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+POD                                           PHASE    HOST-NETWORK  POD-IPS     NODE
+guest-cluster-cloud-provider-8579d77b7-z88wf  Running  true          172.30.0.2  qa-cluster-02-4bcqt-fp65t
+
+SERVICES AND PORTS
+No services returned.
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE   SLICE   TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+
+-------------------------------------------------------------------------------------------
+| 12.12 NAMESPACE IP REPORT - vmware-system-csi - qa-cluster-02:qa-cluster-02             |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 6
+Active non-host-network pods: 1
+Distinct active pod IPs: 1
+Active host-network pods (share node addresses): 5
+Active pods without an assigned IP: 0
+Services: 1
+Distinct service ClusterIPs: 1
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+Node: qa-cluster-02-4bcqt-fp65t
+  Pod CIDRs: 10.95.0.0/24
+  Namespace pods: 1; distinct observed IPs: 1
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+POD                                      PHASE    HOST-NETWORK  POD-IPS     NODE
+vsphere-csi-controller-6b46cffd58-hmzr5  Running  false         10.95.0.2   qa-cluster-02-4bcqt-fp65t
+vsphere-csi-node-8l7kx                   Running  true          172.30.0.5  qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-7wh7b
+vsphere-csi-node-hvpd5                   Running  true          172.30.0.3  qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-gnmk2
+vsphere-csi-node-mbb2l                   Running  true          172.30.0.2  qa-cluster-02-4bcqt-fp65t
+vsphere-csi-node-xhh2n                   Running  true          172.30.0.4  qa-cluster-02-qa-cluster-02-np01-rc2m9-w5t46-jhdpb
+vsphere-csi-node-zd67m                   Running  true          172.30.0.6  qa-cluster-02-4bcqt-l5nnf
+
+SERVICES AND PORTS
+SERVICE                 TYPE       CLUSTER-IPS    EXTERNAL-IPS  EXTERNAL-NAME  PORT  TARGET  PROTOCOL  NODEPORT
+vsphere-csi-controller  ClusterIP  10.107.220.98  <none>        <none>         2112  2112    TCP       <none>
+vsphere-csi-controller  ClusterIP  10.107.220.98  <none>        <none>         2113  2113    TCP       <none>
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE                  SLICE                          TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+vsphere-csi-controller   vsphere-csi-controller-5rbvr   IPv4   10.95.0.2   10.95.0.2         <none>                2112,2113
+
+-------------------------------------------------------------------------------------------
+| 12.13 NAMESPACE IP REPORT - vmware-system-helm - qa-cluster-02:qa-cluster-02            |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 2
+Active non-host-network pods: 2
+Distinct active pod IPs: 2
+Active host-network pods (share node addresses): 0
+Active pods without an assigned IP: 0
+Services: 1
+Distinct service ClusterIPs: 1
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+Node: qa-cluster-02-4bcqt-fp65t
+  Pod CIDRs: 10.95.0.0/24
+  Namespace pods: 2; distinct observed IPs: 2
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+POD                                 PHASE    HOST-NETWORK  POD-IPS    NODE
+helm-controller-86d7c998d6-jhg8k    Running  false         10.95.0.9  qa-cluster-02-4bcqt-fp65t
+source-controller-678df766b8-rkzh4  Running  false         10.95.0.4  qa-cluster-02-4bcqt-fp65t
+
+SERVICES AND PORTS
+SERVICE            TYPE       CLUSTER-IPS    EXTERNAL-IPS  EXTERNAL-NAME  PORT  TARGET  PROTOCOL  NODEPORT
+source-controller  ClusterIP  10.101.70.146  <none>        <none>         80    http    TCP       <none>
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE             SLICE                     TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+source-controller   source-controller-jkswr   IPv4   10.95.0.4   10.95.0.4         <none>                9090
+
+-------------------------------------------------------------------------------------------
+| 12.14 NAMESPACE IP REPORT - vmware-system-tkg - qa-cluster-02:qa-cluster-02             |
+-------------------------------------------------------------------------------------------
+
+IP USAGE SUMMARY
+Pods returned: 0
+Active non-host-network pods: 0
+Distinct active pod IPs: 0
+Active host-network pods (share node addresses): 0
+Active pods without an assigned IP: 0
+Services: 0
+Distinct service ClusterIPs: 0
+Headless services: 0
+LoadBalancer services: 0
+Distinct assigned LB IPs: 0
+Distinct assigned LB hostnames: 0
+LB services without a published address: 0
+Ingress objects: 0
+Distinct ingress IPs: 0
+Distinct ingress hostnames: 0
+
+CIDR USAGE CONTEXT
+Shared cluster service CIDRs: 10.96.0.0/12
+Node pod CIDRs are shared across namespaces; these are placement associations, not reserved namespace ranges.
+Counts exclude host-network and terminal pods. Addresses are observed, not a free-IP or utilization estimate.
+No active non-host-network pods assigned to nodes.
+LB and ingress addresses may be shared; their backing pool CIDRs are not exposed by these objects.
+
+POD IP ADDRESSES
+No pods returned.
+
+SERVICES AND PORTS
+No services returned.
+
+LOAD BALANCERS
+No LoadBalancer services returned.
+
+INGRESS ROUTES
+No ingress objects returned.
+
+SERVICE ENDPOINTS
+SERVICE   SLICE   TYPE   ADDRESSES   READY-ADDRESSES   NOT-READY-ADDRESSES   PORTS
+
+-------------------------------------------------------------------------------------------
+| FINAL RESULT - qa-cluster-02:qa-cluster-02                                              |
+-------------------------------------------------------------------------------------------
+Collection status  : Completed
+Writes attempted   : 0

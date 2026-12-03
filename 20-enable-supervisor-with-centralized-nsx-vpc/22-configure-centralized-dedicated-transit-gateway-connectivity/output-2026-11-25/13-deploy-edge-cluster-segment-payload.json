@@ -1,0 +1,8 @@
+{
+  "resource_type": "Segment",
+  "display_name": "mgmt-nsx-eg-uplink-vlan206",
+  "transport_zone_path": "/infra/sites/default/enforcement-points/default/transport-zones/a95c914d-748d-497c-94ab-10d4647daeba",
+  "vlan_ids": [
+    "206"
+  ]
+}

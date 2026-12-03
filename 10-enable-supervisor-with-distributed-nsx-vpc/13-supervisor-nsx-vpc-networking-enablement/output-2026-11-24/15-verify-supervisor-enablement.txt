@@ -1,0 +1,41 @@
+Supervisor enablement verification: script 13
+Payload: /Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/13-supervisor-nsx-vpc-networking-enablement/output-2026-11-24/13-enable-supervisor-on-zones-payload.json
+Report: /Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/13-supervisor-nsx-vpc-networking-enablement/output-2026-11-24/13-enable-supervisor-on-zones.txt
+Started: 2026-11-24-16-44-59
+Supervisor: lab-supervisor | Configuration: RUNNING | Kubernetes: READY | API endpoint: 192.168.208.6
+PASS  Supervisor name
+PASS  Supervisor configuration
+PASS  Kubernetes readiness
+PASS  Supervisor API endpoint assigned
+PASS  Supervisor placement
+PASS  Zone cluster association
+PASS  Script 11 zone output
+PASS  InfrastructureInitialized
+PASS  ControlPlaneVMsDeployed
+PASS  ControlPlaneVMsConfigured
+PASS  CoreServicesConfigured
+PASS  LoadbalancerConfigured
+PASS  Control-plane size
+PASS  Control-plane VM count
+PASS  Management network backing
+PASS  Management IP assignment
+PASS  Management IP start
+PASS  Management IP count
+PASS  Management gateway
+PASS  Management subnet mask
+PASS  Management DNS servers
+PASS  Management DNS search domains
+PASS  Management NTP servers
+PASS  Workload DNS servers
+PASS  Workload NTP servers
+PASS  Workload network provider
+PASS  NSX project
+PASS  VPC connectivity profile
+PASS  Default private VPC CIDRs
+PASS  Kubernetes service IP range
+PASS  Control-plane storage policy
+PASS  Workload storage policies
+FAIL  Kubernetes API certificate DNS names
+  Expected: ["supervisor.platformlab.vcf"]
+  Observed: []
+Summary: PASS=32 FAIL=1 ERROR=0

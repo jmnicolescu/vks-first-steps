@@ -1,0 +1,113 @@
+{
+  "zones": [
+    "lab-zone-01"
+  ],
+  "name": "lab-supervisor",
+  "control_plane": {
+    "size_v2": "MEDIUM",
+    "count": 3,
+    "storage_policy": "aa6d5a82-1c88-45da-85d3-3d74b91a5bad",
+    "network": {
+      "backing": {
+        "backing": "NETWORK_SEGMENT",
+        "network_segment": {
+          "networks": [
+            "dvportgroup-25"
+          ]
+        }
+      },
+      "services": {
+        "dns": {
+          "servers": [
+            "192.168.200.7",
+            "192.168.200.8"
+          ],
+          "search_domains": [
+            "platformlab.vcf"
+          ]
+        },
+        "ntp": {
+          "servers": [
+            "192.168.200.7",
+            "192.168.200.8"
+          ]
+        }
+      },
+      "ip_management": {
+        "dhcp_enabled": false,
+        "gateway_address": "192.168.200.1/24",
+        "ip_assignments": [
+          {
+            "assignee": "NODE",
+            "ranges": [
+              {
+                "address": "192.168.200.111",
+                "count": 5
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "workloads": {
+    "network": {
+      "network_type": "NSX_VPC",
+      "nsx_vpc": {
+        "nsx_project": "/orgs/default/projects/default",
+        "vpc_connectivity_profile": "/orgs/default/projects/default/vpc-connectivity-profiles/mgmt-vpc-centralized",
+        "default_private_cidrs": [
+          {
+            "address": "172.30.0.0",
+            "prefix": 16
+          }
+        ]
+      },
+      "services": {
+        "dns": {
+          "servers": [
+            "192.168.200.7",
+            "192.168.200.8"
+          ],
+          "search_domains": [
+            "platformlab.vcf"
+          ]
+        },
+        "ntp": {
+          "servers": [
+            "192.168.200.7",
+            "192.168.200.8"
+          ]
+        }
+      },
+      "ip_management": {
+        "dhcp_enabled": false,
+        "ip_assignments": [
+          {
+            "assignee": "SERVICE",
+            "ranges": [
+              {
+                "address": "10.199.0.0",
+                "count": 65536
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "edge": {
+      "provider": "NSX_VPC"
+    },
+    "kube_api_server_options": {
+      "security": {
+        "certificate_dns_names": [
+          "supervisor.platformlab.vcf"
+        ]
+      }
+    },
+    "storage": {
+      "ephemeral_storage_policy": "aa6d5a82-1c88-45da-85d3-3d74b91a5bad",
+      "image_storage_policy": "aa6d5a82-1c88-45da-85d3-3d74b91a5bad"
+    }
+  }
+}

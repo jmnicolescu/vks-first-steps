@@ -1,0 +1,11 @@
+{
+  "resource_type": "VirtualNetworkApplianceCluster",
+  "display_name": "vna-cl01",
+  "appliance_form_factor": "LARGE",
+  "password_managed_by_vcf": true,
+  "service_type": "VPC_SERVICES",
+  "advanced_configuration": {
+    "overlay_transport_zone_path": "/infra/sites/default/enforcement-points/default/transport-zones/9525f7a4-3daf-40c1-89db-4b0663354c84",
+    "high_availability_profile": "/infra/sites/default/enforcement-points/default/edge-cluster-high-availability-profiles/019a9fc9-f1ab-76b9-b515-d73348fdf2fe"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "display_name": "default",
+  "transit_gateway_path": "/orgs/default/projects/default/transit-gateways/default",
+  "external_ip_blocks": null,
+  "private_tgw_ip_blocks": null,
+  "service_gateway": {
+    "enable": false,
+    "nat_config": {
+      "enable_default_snat": false
+    }
+  }
+}

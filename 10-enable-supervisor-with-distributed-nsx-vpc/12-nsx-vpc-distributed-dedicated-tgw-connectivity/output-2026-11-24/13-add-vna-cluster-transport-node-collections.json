@@ -1,0 +1,49 @@
+[
+  {
+    "compute_collection_id": "0824d935-5bbb-4f3d-8106-e168513ea707:domain-c9",
+    "transport_node_profile_id": "/infra/host-transport-node-profiles/6067bd4d-3a4e-44ae-bffe-0a12d4ca872c",
+    "enable_nsx_on_dvpg": false,
+    "network_span_paths": [],
+    "resource_type": "HostTransportNodeCollection",
+    "id": "d7ee08bd-0b00-4447-b5b8-92f40bbc0350",
+    "display_name": "d7ee08bd-0b00-4447-b5b8-92f40bbc0350",
+    "tags": [
+      {
+        "scope": "vcf-orchestration/vm-mgmt-dvpg-moid",
+        "tag": "dvportgroup-25"
+      },
+      {
+        "scope": "vcf-orchestration/mgmt-gw-cidr-ipv4",
+        "tag": "192.168.200.1/24"
+      },
+      {
+        "scope": "vcf-orchestration/mgmt-dvpg-moid",
+        "tag": "dvportgroup-22"
+      },
+      {
+        "scope": "vcf-orchestration/primary-ds-moid",
+        "tag": "datastore-16"
+      },
+      {
+        "scope": "Created by",
+        "tag": "VCF"
+      }
+    ],
+    "path": "/infra/sites/default/enforcement-points/default/transport-node-collections/d7ee08bd-0b00-4447-b5b8-92f40bbc0350",
+    "relative_path": "d7ee08bd-0b00-4447-b5b8-92f40bbc0350",
+    "parent_path": "/infra/sites/default/enforcement-points/default",
+    "remote_path": "",
+    "unique_id": "d7ee08bd-0b00-4447-b5b8-92f40bbc0350",
+    "realization_id": "d7ee08bd-0b00-4447-b5b8-92f40bbc0350",
+    "owner_id": "a146454b-56d7-448f-9ccf-3d623566693b",
+    "marked_for_delete": false,
+    "overridden": false,
+    "_system_owned": false,
+    "_protection": "NOT_PROTECTED",
+    "_create_time": 1795127328357,
+    "_create_user": "svc-sddc-mgmt-nsx-9871",
+    "_last_modified_time": 1795127328357,
+    "_last_modified_user": "svc-sddc-mgmt-nsx-9871",
+    "_revision": 0
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "method": "DELETE",
+    "path": "/infra/ip-blocks/mgmt-vpc-external"
+  },
+  {
+    "method": "DELETE",
+    "path": "/infra/ip-blocks/mgmt-vpc-private-trgw"
+  }
+]

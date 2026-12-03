@@ -1,0 +1,21 @@
+Supervisor enablement with centralized NSX VPC
+
+Script name                         What it does
+----------------------------------  ------------------------------------------------------------------------------
+11-create-supervisor-zone.sh        Creates or reuses the configured vSphere zone. Attaches the configured cluster
+                                    if the zone is empty and verifies that it is the sole member.
+
+12-delete-supervisor-zone.sh        Checks that no Supervisor references the zone or cluster. Detaches the
+                                    configured cluster if attached, deletes the empty zone and verifies its
+                                    absence.
+
+21-enable-supervisor-on-zones.sh    Verifies that the existing zone contains only the configured cluster, then
+                                    requests Supervisor enablement with centralized NSX VPC networking. Prints the
+                                    Supervisor ID returned by vCenter.
+
+22-enable-supervisor-on-cluster.sh  Requests Supervisor enablement with centralized NSX VPC networking directly on
+                                    the configured cluster. vCenter creates a zone if needed. Prints the
+                                    Supervisor ID returned by vCenter.
+
+23-disable-supervisor.sh            Finds one Supervisor by its configured name and requests asynchronous removal
+                                    of its control plane, namespaces, workloads and Supervisor configuration.

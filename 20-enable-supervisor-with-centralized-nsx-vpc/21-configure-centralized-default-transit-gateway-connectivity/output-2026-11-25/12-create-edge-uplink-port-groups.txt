@@ -1,0 +1,141 @@
+{
+  "userName": "administrator@vsphere.local",
+  "password": "***"
+}
+{
+  "spec": {
+    "_typeName": "DVPortgroupConfigSpec",
+    "name": "platformlab-cl01-vds01-pg-edge-uplink1",
+    "type": "earlyBinding",
+    "numPorts": 8,
+    "autoExpand": true,
+    "defaultPortConfig": {
+      "_typeName": "VMwareDVSPortSetting",
+      "vlan": {
+        "_typeName": "VmwareDistributedVirtualSwitchTrunkVlanSpec",
+        "inherited": false,
+        "vlanId": [
+          {
+            "_typeName": "NumericRange",
+            "start": 204,
+            "end": 204
+          },
+          {
+            "_typeName": "NumericRange",
+            "start": 206,
+            "end": 206
+          }
+        ]
+      },
+      "uplinkTeamingPolicy": {
+        "_typeName": "VmwareUplinkPortTeamingPolicy",
+        "inherited": false,
+        "policy": {
+          "_typeName": "StringPolicy",
+          "inherited": false,
+          "value": "failover_explicit"
+        },
+        "notifySwitches": {
+          "_typeName": "BoolPolicy",
+          "inherited": false,
+          "value": true
+        },
+        "rollingOrder": {
+          "_typeName": "BoolPolicy",
+          "inherited": false,
+          "value": false
+        },
+        "uplinkPortOrder": {
+          "_typeName": "VMwareUplinkPortOrderPolicy",
+          "inherited": false,
+          "activeUplinkPort": [
+            "uplink0"
+          ],
+          "standbyUplinkPort": [
+            "uplink1"
+          ]
+        }
+      }
+    }
+  }
+}
+{
+  "spec": {
+    "_typeName": "DVPortgroupConfigSpec",
+    "name": "platformlab-cl01-vds01-pg-edge-uplink2",
+    "type": "earlyBinding",
+    "numPorts": 8,
+    "autoExpand": true,
+    "defaultPortConfig": {
+      "_typeName": "VMwareDVSPortSetting",
+      "vlan": {
+        "_typeName": "VmwareDistributedVirtualSwitchTrunkVlanSpec",
+        "inherited": false,
+        "vlanId": [
+          {
+            "_typeName": "NumericRange",
+            "start": 204,
+            "end": 204
+          },
+          {
+            "_typeName": "NumericRange",
+            "start": 206,
+            "end": 206
+          }
+        ]
+      },
+      "uplinkTeamingPolicy": {
+        "_typeName": "VmwareUplinkPortTeamingPolicy",
+        "inherited": false,
+        "policy": {
+          "_typeName": "StringPolicy",
+          "inherited": false,
+          "value": "failover_explicit"
+        },
+        "notifySwitches": {
+          "_typeName": "BoolPolicy",
+          "inherited": false,
+          "value": true
+        },
+        "rollingOrder": {
+          "_typeName": "BoolPolicy",
+          "inherited": false,
+          "value": false
+        },
+        "uplinkPortOrder": {
+          "_typeName": "VMwareUplinkPortOrderPolicy",
+          "inherited": false,
+          "activeUplinkPort": [
+            "uplink1"
+          ],
+          "standbyUplinkPort": [
+            "uplink0"
+          ]
+        }
+      }
+    }
+  }
+}
+{
+  "task": "task-2665",
+  "state": "success",
+  "result": {
+    "_typeName": "ManagedObjectReference",
+    "value": "dvportgroup-341",
+    "type": "DistributedVirtualPortgroup"
+  },
+  "error": null
+}
+{
+  "task": "task-2666",
+  "state": "success",
+  "result": {
+    "_typeName": "ManagedObjectReference",
+    "value": "dvportgroup-342",
+    "type": "DistributedVirtualPortgroup"
+  },
+  "error": null
+}
+EDGE_UPLINK1_NETWORK_ID=dvportgroup-341
+EDGE_UPLINK2_NETWORK_ID=dvportgroup-342
+Saved payload manifest: /Users/juliusn/Documents/Projects/vcf-journey/20-enable-supervisor-with-centralized-nsx-vpc/21-configure-centralized-default-transit-gateway-connectivity/output-2026-11-25/12-create-edge-uplink-port-groups-payloads.json

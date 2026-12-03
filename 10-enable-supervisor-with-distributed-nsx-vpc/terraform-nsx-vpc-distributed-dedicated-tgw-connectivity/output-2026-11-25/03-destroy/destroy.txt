@@ -1,0 +1,774 @@
+terraform_data.node_id["mgmt-nsx-vna02.platformlab.vcf"]: Refreshing state... [id=514b0b07-d429-5652-97ae-ad76213dfb75]
+terraform_data.node_id["mgmt-nsx-vna01.platformlab.vcf"]: Refreshing state... [id=3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a]
+data.vsphere_datacenter.placement: Reading...
+data.vsphere_datacenter.placement: Read complete after 0s [id=datacenter-3]
+data.vsphere_datastore.placement: Reading...
+data.vsphere_compute_cluster.placement: Reading...
+data.vsphere_network.management: Reading...
+data.vsphere_network.management: Read complete after 0s [id=dvportgroup-25]
+data.vsphere_compute_cluster.placement: Read complete after 0s [id=domain-c9]
+data.vsphere_datastore.placement: Read complete after 0s [id=datastore-16]
+data.nsxt_compute_manager.vcenter: Reading...
+data.nsxt_policy_network_span.gateway: Reading...
+data.nsxt_policy_project.gateway: Reading...
+data.nsxt_policy_transport_zone.overlay: Reading...
+nsxt_policy_ip_block.private: Refreshing state... [id=mgmt-vpc-private-trgw]
+nsxt_policy_distributed_vlan_connection.external: Refreshing state... [id=9dc1104a-8f3b-417c-b95f-138d84d3ff9c]
+nsxt_policy_ip_block.external: Refreshing state... [id=mgmt-vpc-external]
+data.nsxt_compute_manager.vcenter: Read complete after 0s [id=0824d935-5bbb-4f3d-8106-e168513ea707]
+data.nsxt_policy_transport_zone.overlay: Read complete after 0s [id=9525f7a4-3daf-40c1-89db-4b0663354c84]
+data.nsxt_policy_project.gateway: Read complete after 0s [id=default]
+data.nsxt_policy_edge_high_availability_profile.vna: Reading...
+data.nsxt_policy_edge_high_availability_profile.vna: Read complete after 0s [id=019a9fc9-f1ab-76b9-b515-d73348fdf2fe]
+nsxt_policy_virtual_network_appliance_cluster.vna: Refreshing state... [id=314bcfb5-89fd-41c4-96de-cdc291602c39]
+restapi_object.node["mgmt-nsx-vna02.platformlab.vcf"]: Refreshing state... [id=514b0b07-d429-5652-97ae-ad76213dfb75]
+restapi_object.node["mgmt-nsx-vna01.platformlab.vcf"]: Refreshing state... [id=3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a]
+data.nsxt_policy_network_span.gateway: Read complete after 1s [id=default--a146454b-56d7-448f-9ccf-3d623566693b]
+nsxt_policy_transit_gateway.distributed: Refreshing state... [id=5406b5de-1255-44bf-a893-23483934b0f6]
+nsxt_policy_transit_gateway_attachment.external: Refreshing state... [id=fc4564aa-c68b-46e0-82f1-39f90be04fd6]
+restapi_object.distributed_profile: Refreshing state... [id=distributed-tgw-connectivity-profile]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # nsxt_policy_distributed_vlan_connection.external will be destroyed
+  - resource "nsxt_policy_distributed_vlan_connection" "external" {
+      - associated_ip_block_paths   = [] -> null
+      - display_name                = "distributed-vlan-connection-208" -> null
+      - gateway_addresses           = [
+          - "192.168.208.1/24",
+        ] -> null
+      - id                          = "9dc1104a-8f3b-417c-b95f-138d84d3ff9c" -> null
+      - nsx_id                      = "9dc1104a-8f3b-417c-b95f-138d84d3ff9c" -> null
+      - path                        = "/infra/distributed-vlan-connections/9dc1104a-8f3b-417c-b95f-138d84d3ff9c" -> null
+      - revision                    = 0 -> null
+      - subnet_extension_connection = "DISABLED" -> null
+      - vlan_id                     = 208 -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # nsxt_policy_ip_block.external will be destroyed
+  - resource "nsxt_policy_ip_block" "external" {
+      - cidrs            = [
+          - "192.168.208.0/24",
+        ] -> null
+      - display_name     = "mgmt-vpc-external" -> null
+      - id               = "mgmt-vpc-external" -> null
+      - nsx_id           = "mgmt-vpc-external" -> null
+      - path             = "/infra/ip-blocks/mgmt-vpc-external" -> null
+      - revision         = 12 -> null
+      - subnet_exclusive = false -> null
+      - visibility       = "EXTERNAL" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # nsxt_policy_ip_block.private will be destroyed
+  - resource "nsxt_policy_ip_block" "private" {
+      - cidrs            = [
+          - "172.21.0.0/16",
+        ] -> null
+      - display_name     = "mgmt-vpc-private-trgw" -> null
+      - id               = "mgmt-vpc-private-trgw" -> null
+      - nsx_id           = "mgmt-vpc-private-trgw" -> null
+      - path             = "/infra/ip-blocks/mgmt-vpc-private-trgw" -> null
+      - revision         = 2 -> null
+      - subnet_exclusive = false -> null
+      - visibility       = "PRIVATE" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # nsxt_policy_transit_gateway.distributed will be destroyed
+  - resource "nsxt_policy_transit_gateway" "distributed" {
+      - display_name    = "Distributed TGW" -> null
+      - id              = "5406b5de-1255-44bf-a893-23483934b0f6" -> null
+      - nsx_id          = "5406b5de-1255-44bf-a893-23483934b0f6" -> null
+      - path            = "/orgs/default/projects/default/transit-gateways/5406b5de-1255-44bf-a893-23483934b0f6" -> null
+      - revision        = 0 -> null
+      - transit_subnets = [
+          - "100.64.0.0/21",
+        ] -> null
+        # (1 unchanged attribute hidden)
+
+      - context {
+          - project_id = "default" -> null
+        }
+
+      - span {
+          - cluster_based_span {
+              - span_path = "/infra/network-spans/default--a146454b-56d7-448f-9ccf-3d623566693b" -> null
+            }
+        }
+    }
+
+  # nsxt_policy_transit_gateway_attachment.external will be destroyed
+  - resource "nsxt_policy_transit_gateway_attachment" "external" {
+      - connection_path = "/infra/distributed-vlan-connections/9dc1104a-8f3b-417c-b95f-138d84d3ff9c" -> null
+      - display_name    = "distributed-vlan-connection-208" -> null
+      - id              = "fc4564aa-c68b-46e0-82f1-39f90be04fd6" -> null
+      - nsx_id          = "fc4564aa-c68b-46e0-82f1-39f90be04fd6" -> null
+      - parent_path     = "/orgs/default/projects/default/transit-gateways/5406b5de-1255-44bf-a893-23483934b0f6" -> null
+      - path            = "/orgs/default/projects/default/transit-gateways/5406b5de-1255-44bf-a893-23483934b0f6/attachments/fc4564aa-c68b-46e0-82f1-39f90be04fd6" -> null
+      - revision        = 0 -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # nsxt_policy_virtual_network_appliance_cluster.vna will be destroyed
+  - resource "nsxt_policy_virtual_network_appliance_cluster" "vna" {
+      - appliance_form_factor   = "LARGE" -> null
+      - appliance_type          = "VirtualNetworkAppliance" -> null
+      - display_name            = "vna-cl01" -> null
+      - enforcement_point       = "default" -> null
+      - id                      = "314bcfb5-89fd-41c4-96de-cdc291602c39" -> null
+      - nsx_id                  = "314bcfb5-89fd-41c4-96de-cdc291602c39" -> null
+      - password_managed_by_vcf = true -> null
+      - path                    = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39" -> null
+      - revision                = 2 -> null
+      - service_type            = "VPC_SERVICES" -> null
+      - site_path               = "/infra/sites/default" -> null
+        # (1 unchanged attribute hidden)
+
+      - advanced_configuration {
+          - high_availability_profile   = "/infra/sites/default/enforcement-points/default/edge-cluster-high-availability-profiles/019a9fc9-f1ab-76b9-b515-d73348fdf2fe" -> null
+          - overlay_transport_zone_path = "/infra/sites/default/enforcement-points/default/transport-zones/9525f7a4-3daf-40c1-89db-4b0663354c84" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # restapi_object.distributed_profile will be destroyed
+  - resource "restapi_object" "distributed_profile" {
+      - api_data                  = {
+          - "_create_time"          = "1.795544583583e+12"
+          - "_create_user"          = "admin"
+          - "_last_modified_time"   = "1.795544583583e+12"
+          - "_last_modified_user"   = "admin"
+          - "_protection"           = "NOT_PROTECTED"
+          - "_revision"             = "0"
+          - "_system_owned"         = "false"
+          - "display_name"          = "distributed-tgw-connectivity-profile"
+          - "external_ip_blocks"    = "[/infra/ip-blocks/mgmt-vpc-external]"
+          - "id"                    = "distributed-tgw-connectivity-profile"
+          - "is_default"            = "false"
+          - "marked_for_delete"     = "false"
+          - "overridden"            = "false"
+          - "owner_id"              = "a146454b-56d7-448f-9ccf-3d623566693b"
+          - "parent_path"           = "/orgs/default/projects/default"
+          - "path"                  = "/orgs/default/projects/default/vpc-connectivity-profiles/distributed-tgw-connectivity-profile"
+          - "private_tgw_ip_blocks" = "[/infra/ip-blocks/mgmt-vpc-private-trgw]"
+          - "realization_id"        = "53f4672a-fbed-460d-9d63-fbd70e3c165c"
+          - "relative_path"         = "distributed-tgw-connectivity-profile"
+          - "remote_path"           = null
+          - "resource_type"         = "VpcConnectivityProfile"
+          - "service_gateway"       = "map[edge_cluster_paths:[/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39] enable:true nat_config:map[auto_snat_ip_block:/infra/ip-blocks/mgmt-vpc-external enable_default_snat:true]]"
+          - "transit_gateway_path"  = "/orgs/default/projects/default/transit-gateways/5406b5de-1255-44bf-a893-23483934b0f6"
+          - "unique_id"             = "53f4672a-fbed-460d-9d63-fbd70e3c165c"
+        } -> null
+      - api_response              = jsonencode(
+            {
+              - _create_time          = 1795544583583
+              - _create_user          = "admin"
+              - _last_modified_time   = 1795544583583
+              - _last_modified_user   = "admin"
+              - _protection           = "NOT_PROTECTED"
+              - _revision             = 0
+              - _system_owned         = false
+              - display_name          = "distributed-tgw-connectivity-profile"
+              - external_ip_blocks    = [
+                  - "/infra/ip-blocks/mgmt-vpc-external",
+                ]
+              - id                    = "distributed-tgw-connectivity-profile"
+              - is_default            = false
+              - marked_for_delete     = false
+              - overridden            = false
+              - owner_id              = "a146454b-56d7-448f-9ccf-3d623566693b"
+              - parent_path           = "/orgs/default/projects/default"
+              - path                  = "/orgs/default/projects/default/vpc-connectivity-profiles/distributed-tgw-connectivity-profile"
+              - private_tgw_ip_blocks = [
+                  - "/infra/ip-blocks/mgmt-vpc-private-trgw",
+                ]
+              - realization_id        = "53f4672a-fbed-460d-9d63-fbd70e3c165c"
+              - relative_path         = "distributed-tgw-connectivity-profile"
+              - remote_path           = ""
+              - resource_type         = "VpcConnectivityProfile"
+              - service_gateway       = {
+                  - edge_cluster_paths = [
+                      - "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39",
+                    ]
+                  - enable             = true
+                  - nat_config         = {
+                      - auto_snat_ip_block  = "/infra/ip-blocks/mgmt-vpc-external"
+                      - enable_default_snat = true
+                    }
+                }
+              - transit_gateway_path  = "/orgs/default/projects/default/transit-gateways/5406b5de-1255-44bf-a893-23483934b0f6"
+              - unique_id             = "53f4672a-fbed-460d-9d63-fbd70e3c165c"
+            }
+        ) -> null
+      - create_method             = "PATCH" -> null
+      - create_path               = "/orgs/default/projects/default/vpc-connectivity-profiles/{id}" -> null
+      - create_response           = jsonencode(
+            {
+              - _create_time          = 1795544583583
+              - _create_user          = "admin"
+              - _last_modified_time   = 1795544583583
+              - _last_modified_user   = "admin"
+              - _protection           = "NOT_PROTECTED"
+              - _revision             = 0
+              - _system_owned         = false
+              - display_name          = "distributed-tgw-connectivity-profile"
+              - external_ip_blocks    = [
+                  - "/infra/ip-blocks/mgmt-vpc-external",
+                ]
+              - id                    = "distributed-tgw-connectivity-profile"
+              - is_default            = false
+              - marked_for_delete     = false
+              - overridden            = false
+              - owner_id              = "a146454b-56d7-448f-9ccf-3d623566693b"
+              - parent_path           = "/orgs/default/projects/default"
+              - path                  = "/orgs/default/projects/default/vpc-connectivity-profiles/distributed-tgw-connectivity-profile"
+              - private_tgw_ip_blocks = [
+                  - "/infra/ip-blocks/mgmt-vpc-private-trgw",
+                ]
+              - realization_id        = "53f4672a-fbed-460d-9d63-fbd70e3c165c"
+              - relative_path         = "distributed-tgw-connectivity-profile"
+              - remote_path           = ""
+              - resource_type         = "VpcConnectivityProfile"
+              - service_gateway       = {
+                  - edge_cluster_paths = [
+                      - "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39",
+                    ]
+                  - enable             = true
+                  - nat_config         = {
+                      - auto_snat_ip_block  = "/infra/ip-blocks/mgmt-vpc-external"
+                      - enable_default_snat = true
+                    }
+                }
+              - transit_gateway_path  = "/orgs/default/projects/default/transit-gateways/5406b5de-1255-44bf-a893-23483934b0f6"
+              - unique_id             = "53f4672a-fbed-460d-9d63-fbd70e3c165c"
+            }
+        ) -> null
+      - data                      = jsonencode(
+            {
+              - _create_time          = 1795544583583
+              - _create_user          = "admin"
+              - _last_modified_time   = 1795544583583
+              - _last_modified_user   = "admin"
+              - _protection           = "NOT_PROTECTED"
+              - _revision             = 0
+              - _system_owned         = false
+              - display_name          = "distributed-tgw-connectivity-profile"
+              - external_ip_blocks    = [
+                  - "/infra/ip-blocks/mgmt-vpc-external",
+                ]
+              - id                    = "distributed-tgw-connectivity-profile"
+              - is_default            = false
+              - marked_for_delete     = false
+              - overridden            = false
+              - owner_id              = "a146454b-56d7-448f-9ccf-3d623566693b"
+              - parent_path           = "/orgs/default/projects/default"
+              - path                  = "/orgs/default/projects/default/vpc-connectivity-profiles/distributed-tgw-connectivity-profile"
+              - private_tgw_ip_blocks = [
+                  - "/infra/ip-blocks/mgmt-vpc-private-trgw",
+                ]
+              - realization_id        = "53f4672a-fbed-460d-9d63-fbd70e3c165c"
+              - relative_path         = "distributed-tgw-connectivity-profile"
+              - remote_path           = ""
+              - resource_type         = "VpcConnectivityProfile"
+              - service_gateway       = {
+                  - edge_cluster_paths = [
+                      - "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39",
+                    ]
+                  - enable             = true
+                  - nat_config         = {
+                      - auto_snat_ip_block  = "/infra/ip-blocks/mgmt-vpc-external"
+                      - enable_default_snat = true
+                    }
+                }
+              - transit_gateway_path  = "/orgs/default/projects/default/transit-gateways/5406b5de-1255-44bf-a893-23483934b0f6"
+              - unique_id             = "53f4672a-fbed-460d-9d63-fbd70e3c165c"
+            }
+        ) -> null
+      - id                        = "distributed-tgw-connectivity-profile" -> null
+      - ignore_all_server_changes = false -> null
+      - object_id                 = "distributed-tgw-connectivity-profile" -> null
+      - path                      = "/orgs/default/projects/default/vpc-connectivity-profiles" -> null
+      - update_method             = "PATCH" -> null
+    }
+
+  # restapi_object.node["mgmt-nsx-vna01.platformlab.vcf"] will be destroyed
+  - resource "restapi_object" "node" {
+      - api_data                  = {
+          - "_create_time"         = "1.795544205668e+12"
+          - "_create_user"         = "admin"
+          - "_last_modified_time"  = "1.795544205668e+12"
+          - "_last_modified_user"  = "admin"
+          - "_protection"          = "NOT_PROTECTED"
+          - "_revision"            = "0"
+          - "_system_owned"        = "false"
+          - "credentials"          = "map[audit_username:audit cli_username:admin]"
+          - "display_name"         = "mgmt-nsx-vna01"
+          - "failure_domain_path"  = "/infra/sites/default/enforcement-points/default/failure-domains/4fc1e3b0-1cd4-4339-86c8-f76baddbaafb"
+          - "hostname"             = "mgmt-nsx-vna01.platformlab.vcf"
+          - "id"                   = "3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a"
+          - "management_interface" = "map[ip_assignment_specs:[map[default_gateway:[192.168.200.1] ip_assignment_type:StaticIpv4 management_port_subnets:[map[ip_addresses:[192.168.200.47] prefix_length:24]]]] network_id:dvportgroup-25]"
+          - "marked_for_delete"    = "false"
+          - "overridden"           = "false"
+          - "owner_id"             = "a146454b-56d7-448f-9ccf-3d623566693b"
+          - "parent_path"          = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39"
+          - "path"                 = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances/3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a"
+          - "realization_id"       = "950bac02-338d-4a50-bae0-ad32e72df0a9"
+          - "relative_path"        = "3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a"
+          - "remote_path"          = null
+          - "resource_type"        = "VirtualNetworkAppliance"
+          - "unique_id"            = "950bac02-338d-4a50-bae0-ad32e72df0a9"
+          - "vm_deployment_config" = "map[cluster_or_resource_pool_id:domain-c9 compute_manager_id:0824d935-5bbb-4f3d-8106-e168513ea707 datastore_id:datastore-16 reservation_info:map[cpu_reservation:map[reservation_in_shares:HIGH_PRIORITY] memory_reservation:map[reservation_percentage:100]]]"
+        } -> null
+      - api_response              = jsonencode(
+            {
+              - _create_time         = 1795544205668
+              - _create_user         = "admin"
+              - _last_modified_time  = 1795544205668
+              - _last_modified_user  = "admin"
+              - _protection          = "NOT_PROTECTED"
+              - _revision            = 0
+              - _system_owned        = false
+              - credentials          = {
+                  - audit_username = "audit"
+                  - cli_username   = "admin"
+                }
+              - display_name         = "mgmt-nsx-vna01"
+              - failure_domain_path  = "/infra/sites/default/enforcement-points/default/failure-domains/4fc1e3b0-1cd4-4339-86c8-f76baddbaafb"
+              - hostname             = "mgmt-nsx-vna01.platformlab.vcf"
+              - id                   = "3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a"
+              - management_interface = {
+                  - ip_assignment_specs = [
+                      - {
+                          - default_gateway         = [
+                              - "192.168.200.1",
+                            ]
+                          - ip_assignment_type      = "StaticIpv4"
+                          - management_port_subnets = [
+                              - {
+                                  - ip_addresses  = [
+                                      - "192.168.200.47",
+                                    ]
+                                  - prefix_length = 24
+                                },
+                            ]
+                        },
+                    ]
+                  - network_id          = "dvportgroup-25"
+                }
+              - marked_for_delete    = false
+              - overridden           = false
+              - owner_id             = "a146454b-56d7-448f-9ccf-3d623566693b"
+              - parent_path          = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39"
+              - path                 = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances/3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a"
+              - realization_id       = "950bac02-338d-4a50-bae0-ad32e72df0a9"
+              - relative_path        = "3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a"
+              - remote_path          = ""
+              - resource_type        = "VirtualNetworkAppliance"
+              - unique_id            = "950bac02-338d-4a50-bae0-ad32e72df0a9"
+              - vm_deployment_config = {
+                  - cluster_or_resource_pool_id = "domain-c9"
+                  - compute_manager_id          = "0824d935-5bbb-4f3d-8106-e168513ea707"
+                  - datastore_id                = "datastore-16"
+                  - reservation_info            = {
+                      - cpu_reservation    = {
+                          - reservation_in_shares = "HIGH_PRIORITY"
+                        }
+                      - memory_reservation = {
+                          - reservation_percentage = 100
+                        }
+                    }
+                }
+            }
+        ) -> null
+      - create_method             = "PATCH" -> null
+      - create_path               = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances/{id}" -> null
+      - create_response           = jsonencode(
+            {
+              - _create_time         = 1795544205668
+              - _create_user         = "admin"
+              - _last_modified_time  = 1795544205668
+              - _last_modified_user  = "admin"
+              - _protection          = "NOT_PROTECTED"
+              - _revision            = 0
+              - _system_owned        = false
+              - credentials          = {
+                  - audit_username = "audit"
+                  - cli_username   = "admin"
+                }
+              - display_name         = "mgmt-nsx-vna01"
+              - failure_domain_path  = "/infra/sites/default/enforcement-points/default/failure-domains/4fc1e3b0-1cd4-4339-86c8-f76baddbaafb"
+              - hostname             = "mgmt-nsx-vna01.platformlab.vcf"
+              - id                   = "3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a"
+              - management_interface = {
+                  - ip_assignment_specs = [
+                      - {
+                          - default_gateway         = [
+                              - "192.168.200.1",
+                            ]
+                          - ip_assignment_type      = "StaticIpv4"
+                          - management_port_subnets = [
+                              - {
+                                  - ip_addresses  = [
+                                      - "192.168.200.47",
+                                    ]
+                                  - prefix_length = 24
+                                },
+                            ]
+                        },
+                    ]
+                  - network_id          = "dvportgroup-25"
+                }
+              - marked_for_delete    = false
+              - overridden           = false
+              - owner_id             = "a146454b-56d7-448f-9ccf-3d623566693b"
+              - parent_path          = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39"
+              - path                 = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances/3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a"
+              - realization_id       = "950bac02-338d-4a50-bae0-ad32e72df0a9"
+              - relative_path        = "3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a"
+              - remote_path          = ""
+              - resource_type        = "VirtualNetworkAppliance"
+              - unique_id            = "950bac02-338d-4a50-bae0-ad32e72df0a9"
+              - vm_deployment_config = {
+                  - cluster_or_resource_pool_id = "domain-c9"
+                  - compute_manager_id          = "0824d935-5bbb-4f3d-8106-e168513ea707"
+                  - datastore_id                = "datastore-16"
+                  - reservation_info            = {
+                      - cpu_reservation    = {
+                          - reservation_in_shares = "HIGH_PRIORITY"
+                        }
+                      - memory_reservation = {
+                          - reservation_percentage = 100
+                        }
+                    }
+                }
+            }
+        ) -> null
+      - data                      = jsonencode(
+            {
+              - _create_time         = 1795544205668
+              - _create_user         = "admin"
+              - _last_modified_time  = 1795544205668
+              - _last_modified_user  = "admin"
+              - _protection          = "NOT_PROTECTED"
+              - _revision            = 0
+              - _system_owned        = false
+              - credentials          = {
+                  - audit_username = "audit"
+                  - cli_username   = "admin"
+                }
+              - display_name         = "mgmt-nsx-vna01"
+              - failure_domain_path  = "/infra/sites/default/enforcement-points/default/failure-domains/4fc1e3b0-1cd4-4339-86c8-f76baddbaafb"
+              - hostname             = "mgmt-nsx-vna01.platformlab.vcf"
+              - id                   = "3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a"
+              - management_interface = {
+                  - ip_assignment_specs = [
+                      - {
+                          - default_gateway         = [
+                              - "192.168.200.1",
+                            ]
+                          - ip_assignment_type      = "StaticIpv4"
+                          - management_port_subnets = [
+                              - {
+                                  - ip_addresses  = [
+                                      - "192.168.200.47",
+                                    ]
+                                  - prefix_length = 24
+                                },
+                            ]
+                        },
+                    ]
+                  - network_id          = "dvportgroup-25"
+                }
+              - marked_for_delete    = false
+              - overridden           = false
+              - owner_id             = "a146454b-56d7-448f-9ccf-3d623566693b"
+              - parent_path          = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39"
+              - path                 = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances/3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a"
+              - realization_id       = "950bac02-338d-4a50-bae0-ad32e72df0a9"
+              - relative_path        = "3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a"
+              - remote_path          = ""
+              - resource_type        = "VirtualNetworkAppliance"
+              - unique_id            = "950bac02-338d-4a50-bae0-ad32e72df0a9"
+              - vm_deployment_config = {
+                  - cluster_or_resource_pool_id = "domain-c9"
+                  - compute_manager_id          = "0824d935-5bbb-4f3d-8106-e168513ea707"
+                  - datastore_id                = "datastore-16"
+                  - reservation_info            = {
+                      - cpu_reservation    = {
+                          - reservation_in_shares = "HIGH_PRIORITY"
+                        }
+                      - memory_reservation = {
+                          - reservation_percentage = 100
+                        }
+                    }
+                }
+            }
+        ) -> null
+      - id                        = "3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a" -> null
+      - ignore_all_server_changes = false -> null
+      - object_id                 = "3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a" -> null
+      - path                      = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances" -> null
+      - update_method             = "PATCH" -> null
+    }
+
+  # restapi_object.node["mgmt-nsx-vna02.platformlab.vcf"] will be destroyed
+  - resource "restapi_object" "node" {
+      - api_data                  = {
+          - "_create_time"         = "1.795544206293e+12"
+          - "_create_user"         = "admin"
+          - "_last_modified_time"  = "1.795544206293e+12"
+          - "_last_modified_user"  = "admin"
+          - "_protection"          = "NOT_PROTECTED"
+          - "_revision"            = "0"
+          - "_system_owned"        = "false"
+          - "credentials"          = "map[audit_username:audit cli_username:admin]"
+          - "display_name"         = "mgmt-nsx-vna02"
+          - "failure_domain_path"  = "/infra/sites/default/enforcement-points/default/failure-domains/4fc1e3b0-1cd4-4339-86c8-f76baddbaafb"
+          - "hostname"             = "mgmt-nsx-vna02.platformlab.vcf"
+          - "id"                   = "514b0b07-d429-5652-97ae-ad76213dfb75"
+          - "management_interface" = "map[ip_assignment_specs:[map[default_gateway:[192.168.200.1] ip_assignment_type:StaticIpv4 management_port_subnets:[map[ip_addresses:[192.168.200.48] prefix_length:24]]]] network_id:dvportgroup-25]"
+          - "marked_for_delete"    = "false"
+          - "overridden"           = "false"
+          - "owner_id"             = "a146454b-56d7-448f-9ccf-3d623566693b"
+          - "parent_path"          = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39"
+          - "path"                 = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances/514b0b07-d429-5652-97ae-ad76213dfb75"
+          - "realization_id"       = "b13c0a34-2395-4d57-b951-375baed1358c"
+          - "relative_path"        = "514b0b07-d429-5652-97ae-ad76213dfb75"
+          - "remote_path"          = null
+          - "resource_type"        = "VirtualNetworkAppliance"
+          - "unique_id"            = "b13c0a34-2395-4d57-b951-375baed1358c"
+          - "vm_deployment_config" = "map[cluster_or_resource_pool_id:domain-c9 compute_manager_id:0824d935-5bbb-4f3d-8106-e168513ea707 datastore_id:datastore-16 reservation_info:map[cpu_reservation:map[reservation_in_shares:HIGH_PRIORITY] memory_reservation:map[reservation_percentage:100]]]"
+        } -> null
+      - api_response              = jsonencode(
+            {
+              - _create_time         = 1795544206293
+              - _create_user         = "admin"
+              - _last_modified_time  = 1795544206293
+              - _last_modified_user  = "admin"
+              - _protection          = "NOT_PROTECTED"
+              - _revision            = 0
+              - _system_owned        = false
+              - credentials          = {
+                  - audit_username = "audit"
+                  - cli_username   = "admin"
+                }
+              - display_name         = "mgmt-nsx-vna02"
+              - failure_domain_path  = "/infra/sites/default/enforcement-points/default/failure-domains/4fc1e3b0-1cd4-4339-86c8-f76baddbaafb"
+              - hostname             = "mgmt-nsx-vna02.platformlab.vcf"
+              - id                   = "514b0b07-d429-5652-97ae-ad76213dfb75"
+              - management_interface = {
+                  - ip_assignment_specs = [
+                      - {
+                          - default_gateway         = [
+                              - "192.168.200.1",
+                            ]
+                          - ip_assignment_type      = "StaticIpv4"
+                          - management_port_subnets = [
+                              - {
+                                  - ip_addresses  = [
+                                      - "192.168.200.48",
+                                    ]
+                                  - prefix_length = 24
+                                },
+                            ]
+                        },
+                    ]
+                  - network_id          = "dvportgroup-25"
+                }
+              - marked_for_delete    = false
+              - overridden           = false
+              - owner_id             = "a146454b-56d7-448f-9ccf-3d623566693b"
+              - parent_path          = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39"
+              - path                 = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances/514b0b07-d429-5652-97ae-ad76213dfb75"
+              - realization_id       = "b13c0a34-2395-4d57-b951-375baed1358c"
+              - relative_path        = "514b0b07-d429-5652-97ae-ad76213dfb75"
+              - remote_path          = ""
+              - resource_type        = "VirtualNetworkAppliance"
+              - unique_id            = "b13c0a34-2395-4d57-b951-375baed1358c"
+              - vm_deployment_config = {
+                  - cluster_or_resource_pool_id = "domain-c9"
+                  - compute_manager_id          = "0824d935-5bbb-4f3d-8106-e168513ea707"
+                  - datastore_id                = "datastore-16"
+                  - reservation_info            = {
+                      - cpu_reservation    = {
+                          - reservation_in_shares = "HIGH_PRIORITY"
+                        }
+                      - memory_reservation = {
+                          - reservation_percentage = 100
+                        }
+                    }
+                }
+            }
+        ) -> null
+      - create_method             = "PATCH" -> null
+      - create_path               = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances/{id}" -> null
+      - create_response           = jsonencode(
+            {
+              - _create_time         = 1795544206293
+              - _create_user         = "admin"
+              - _last_modified_time  = 1795544206293
+              - _last_modified_user  = "admin"
+              - _protection          = "NOT_PROTECTED"
+              - _revision            = 0
+              - _system_owned        = false
+              - credentials          = {
+                  - audit_username = "audit"
+                  - cli_username   = "admin"
+                }
+              - display_name         = "mgmt-nsx-vna02"
+              - failure_domain_path  = "/infra/sites/default/enforcement-points/default/failure-domains/4fc1e3b0-1cd4-4339-86c8-f76baddbaafb"
+              - hostname             = "mgmt-nsx-vna02.platformlab.vcf"
+              - id                   = "514b0b07-d429-5652-97ae-ad76213dfb75"
+              - management_interface = {
+                  - ip_assignment_specs = [
+                      - {
+                          - default_gateway         = [
+                              - "192.168.200.1",
+                            ]
+                          - ip_assignment_type      = "StaticIpv4"
+                          - management_port_subnets = [
+                              - {
+                                  - ip_addresses  = [
+                                      - "192.168.200.48",
+                                    ]
+                                  - prefix_length = 24
+                                },
+                            ]
+                        },
+                    ]
+                  - network_id          = "dvportgroup-25"
+                }
+              - marked_for_delete    = false
+              - overridden           = false
+              - owner_id             = "a146454b-56d7-448f-9ccf-3d623566693b"
+              - parent_path          = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39"
+              - path                 = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances/514b0b07-d429-5652-97ae-ad76213dfb75"
+              - realization_id       = "b13c0a34-2395-4d57-b951-375baed1358c"
+              - relative_path        = "514b0b07-d429-5652-97ae-ad76213dfb75"
+              - remote_path          = ""
+              - resource_type        = "VirtualNetworkAppliance"
+              - unique_id            = "b13c0a34-2395-4d57-b951-375baed1358c"
+              - vm_deployment_config = {
+                  - cluster_or_resource_pool_id = "domain-c9"
+                  - compute_manager_id          = "0824d935-5bbb-4f3d-8106-e168513ea707"
+                  - datastore_id                = "datastore-16"
+                  - reservation_info            = {
+                      - cpu_reservation    = {
+                          - reservation_in_shares = "HIGH_PRIORITY"
+                        }
+                      - memory_reservation = {
+                          - reservation_percentage = 100
+                        }
+                    }
+                }
+            }
+        ) -> null
+      - data                      = jsonencode(
+            {
+              - _create_time         = 1795544206293
+              - _create_user         = "admin"
+              - _last_modified_time  = 1795544206293
+              - _last_modified_user  = "admin"
+              - _protection          = "NOT_PROTECTED"
+              - _revision            = 0
+              - _system_owned        = false
+              - credentials          = {
+                  - audit_username = "audit"
+                  - cli_username   = "admin"
+                }
+              - display_name         = "mgmt-nsx-vna02"
+              - failure_domain_path  = "/infra/sites/default/enforcement-points/default/failure-domains/4fc1e3b0-1cd4-4339-86c8-f76baddbaafb"
+              - hostname             = "mgmt-nsx-vna02.platformlab.vcf"
+              - id                   = "514b0b07-d429-5652-97ae-ad76213dfb75"
+              - management_interface = {
+                  - ip_assignment_specs = [
+                      - {
+                          - default_gateway         = [
+                              - "192.168.200.1",
+                            ]
+                          - ip_assignment_type      = "StaticIpv4"
+                          - management_port_subnets = [
+                              - {
+                                  - ip_addresses  = [
+                                      - "192.168.200.48",
+                                    ]
+                                  - prefix_length = 24
+                                },
+                            ]
+                        },
+                    ]
+                  - network_id          = "dvportgroup-25"
+                }
+              - marked_for_delete    = false
+              - overridden           = false
+              - owner_id             = "a146454b-56d7-448f-9ccf-3d623566693b"
+              - parent_path          = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39"
+              - path                 = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances/514b0b07-d429-5652-97ae-ad76213dfb75"
+              - realization_id       = "b13c0a34-2395-4d57-b951-375baed1358c"
+              - relative_path        = "514b0b07-d429-5652-97ae-ad76213dfb75"
+              - remote_path          = ""
+              - resource_type        = "VirtualNetworkAppliance"
+              - unique_id            = "b13c0a34-2395-4d57-b951-375baed1358c"
+              - vm_deployment_config = {
+                  - cluster_or_resource_pool_id = "domain-c9"
+                  - compute_manager_id          = "0824d935-5bbb-4f3d-8106-e168513ea707"
+                  - datastore_id                = "datastore-16"
+                  - reservation_info            = {
+                      - cpu_reservation    = {
+                          - reservation_in_shares = "HIGH_PRIORITY"
+                        }
+                      - memory_reservation = {
+                          - reservation_percentage = 100
+                        }
+                    }
+                }
+            }
+        ) -> null
+      - id                        = "514b0b07-d429-5652-97ae-ad76213dfb75" -> null
+      - ignore_all_server_changes = false -> null
+      - object_id                 = "514b0b07-d429-5652-97ae-ad76213dfb75" -> null
+      - path                      = "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances" -> null
+      - update_method             = "PATCH" -> null
+    }
+
+  # terraform_data.node_id["mgmt-nsx-vna01.platformlab.vcf"] will be destroyed
+  - resource "terraform_data" "node_id" {
+      - id = "3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a" -> null
+    }
+
+  # terraform_data.node_id["mgmt-nsx-vna02.platformlab.vcf"] will be destroyed
+  - resource "terraform_data" "node_id" {
+      - id = "514b0b07-d429-5652-97ae-ad76213dfb75" -> null
+    }
+
+Plan: 0 to add, 0 to change, 11 to destroy.
+restapi_object.distributed_profile: Destroying... [id=distributed-tgw-connectivity-profile]
+restapi_object.distributed_profile: Destruction complete after 0s
+restapi_object.node["mgmt-nsx-vna01.platformlab.vcf"]: Destroying... [id=3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a]
+restapi_object.node["mgmt-nsx-vna02.platformlab.vcf"]: Destroying... [id=514b0b07-d429-5652-97ae-ad76213dfb75]
+nsxt_policy_transit_gateway_attachment.external: Destroying... [id=fc4564aa-c68b-46e0-82f1-39f90be04fd6]
+nsxt_policy_ip_block.private: Destroying... [id=mgmt-vpc-private-trgw]
+nsxt_policy_ip_block.external: Destroying... [id=mgmt-vpc-external]
+nsxt_policy_ip_block.external: Destruction complete after 0s
+nsxt_policy_ip_block.private: Destruction complete after 0s
+nsxt_policy_transit_gateway_attachment.external: Destruction complete after 0s
+nsxt_policy_distributed_vlan_connection.external: Destroying... [id=9dc1104a-8f3b-417c-b95f-138d84d3ff9c]
+nsxt_policy_transit_gateway.distributed: Destroying... [id=5406b5de-1255-44bf-a893-23483934b0f6]
+nsxt_policy_distributed_vlan_connection.external: Destruction complete after 0s
+restapi_object.node["mgmt-nsx-vna02.platformlab.vcf"]: Destruction complete after 0s
+nsxt_policy_transit_gateway.distributed: Destruction complete after 0s
+restapi_object.node["mgmt-nsx-vna01.platformlab.vcf"]: Destruction complete after 1s
+terraform_data.node_id["mgmt-nsx-vna02.platformlab.vcf"]: Destroying... [id=514b0b07-d429-5652-97ae-ad76213dfb75]
+terraform_data.node_id["mgmt-nsx-vna01.platformlab.vcf"]: Destroying... [id=3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a]
+nsxt_policy_virtual_network_appliance_cluster.vna: Destroying... [id=314bcfb5-89fd-41c4-96de-cdc291602c39]
+terraform_data.node_id["mgmt-nsx-vna01.platformlab.vcf"]: Destruction complete after 0s
+terraform_data.node_id["mgmt-nsx-vna02.platformlab.vcf"]: Destruction complete after 0s
+nsxt_policy_virtual_network_appliance_cluster.vna: Destruction complete after 0s
+
+Destroy complete! Resources: 11 destroyed.

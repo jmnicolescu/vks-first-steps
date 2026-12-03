@@ -1,0 +1,274 @@
+data.restful_resource.service_content: Reading...
+ephemeral.restful_resource.vcenter_session: Opening...
+data.restful_resource.service_content: Read complete after 0s [id=/sdk/vim25/9.1.1.0/ServiceInstance/ServiceInstance/content]
+ephemeral.restful_resource.vcenter_session: Opening complete after 0s
+data.restful_resource.lab_group_lookup["users"]: Reading...
+data.restful_resource.lab_user_lookup["labuser-ns-owners"]: Reading...
+data.restful_resource.lab_user_lookup["labuser-ns-edit"]: Reading...
+data.restful_resource.lab_user_lookup["labadministrator"]: Reading...
+data.restful_resource.lab_group_lookup["administrators"]: Reading...
+data.restful_resource.lab_user_lookup["labuser-ns-view"]: Reading...
+data.restful_resource.lab_user_lookup["labuser"]: Reading...
+data.restful_resource.lab_user_lookup["labuser-ns-view"]: Read complete after 0s [id=/sdk/vim25/9.1.1.0/UserDirectory/UserDirectory/RetrieveUserGroups]
+data.vsphere_folder.root: Reading...
+data.vsphere_role.administrator: Reading...
+data.vsphere_folder.supervisor: Reading...
+data.vsphere_role.supervisor: Reading...
+data.vsphere_folder.root: Read complete after 0s [id=group-d1]
+data.vsphere_sso_group.shared["administrators"]: Reading...
+data.vsphere_role.administrator: Read complete after 0s [id=-1]
+data.vsphere_sso_group.shared["providers"]: Reading...
+data.vsphere_role.supervisor: Read complete after 0s [id=1035]
+data.vsphere_folder.supervisor: Read complete after 0s [id=group-v445]
+data.restful_resource.lab_group_lookup["users"]: Read complete after 0s [id=/sdk/vim25/9.1.1.0/UserDirectory/UserDirectory/RetrieveUserGroups]
+data.restful_resource.lab_group_lookup["administrators"]: Read complete after 0s [id=/sdk/vim25/9.1.1.0/UserDirectory/UserDirectory/RetrieveUserGroups]
+data.vsphere_sso_group.lab["administrators"]: Reading...
+data.vsphere_sso_group.lab["users"]: Reading...
+data.restful_resource.lab_permission_lookup["root"]: Reading...
+data.restful_resource.lab_permission_lookup["supervisor"]: Reading...
+data.restful_resource.lab_user_lookup["labuser-ns-owners"]: Read complete after 0s [id=/sdk/vim25/9.1.1.0/UserDirectory/UserDirectory/RetrieveUserGroups]
+data.restful_resource.lab_user_lookup["labadministrator"]: Read complete after 0s [id=/sdk/vim25/9.1.1.0/UserDirectory/UserDirectory/RetrieveUserGroups]
+data.restful_resource.lab_permission_lookup["supervisor"]: Read complete after 0s [id=/api/vcenter/authorization/permissions]
+data.restful_resource.lab_user_lookup["labuser-ns-edit"]: Read complete after 0s [id=/sdk/vim25/9.1.1.0/UserDirectory/UserDirectory/RetrieveUserGroups]
+data.restful_resource.lab_permission_lookup["root"]: Read complete after 0s [id=/api/vcenter/authorization/permissions]
+data.restful_resource.lab_user_lookup["labuser"]: Read complete after 0s [id=/sdk/vim25/9.1.1.0/UserDirectory/UserDirectory/RetrieveUserGroups]
+vsphere_sso_user.lab_namespace_users["labuser-ns-view"]: Refreshing state... [id=labuser-ns-view@vsphere.local]
+vsphere_sso_user.lab_namespace_users["labadministrator"]: Refreshing state... [id=labadministrator@vsphere.local]
+vsphere_sso_user.lab_namespace_users["labuser"]: Refreshing state... [id=labuser@vsphere.local]
+vsphere_sso_user.lab_namespace_users["labuser-ns-edit"]: Refreshing state... [id=labuser-ns-edit@vsphere.local]
+vsphere_sso_user.lab_namespace_users["labuser-ns-owners"]: Refreshing state... [id=labuser-ns-owners@vsphere.local]
+data.vsphere_sso_group.shared["administrators"]: Read complete after 0s [id=Administrators@vsphere.local]
+data.vsphere_sso_group.shared["providers"]: Read complete after 0s [id=SupervisorProviderAdministrators@vsphere.local]
+data.vsphere_sso_group.lab["administrators"]: Read complete after 0s [id=LabAdministrators@vsphere.local]
+data.vsphere_sso_group.lab["users"]: Read complete after 0s [id=LabUsers@vsphere.local]
+vsphere_sso_group.lab_administrators: Refreshing state... [id=LabAdministrators@vsphere.local]
+vsphere_sso_group.lab_users: Refreshing state... [id=LabUsers@vsphere.local]
+restful_resource.supervisor_permission: Refreshing state... [id=/api/vcenter/authorization/permissions/Folder:7c87c768-ead7-470b-bff4-ae5355d71038]
+restful_resource.root_permission: Refreshing state... [id=/api/vcenter/authorization/permissions/Folder:602cd1d9-61ac-41dc-b258-107eb2a0dc92]
+ephemeral.restful_resource.vcenter_session: Closing...
+ephemeral.restful_resource.vcenter_session: Closing complete after 0s
+ephemeral.restful_resource.vcenter_session: Opening...
+ephemeral.restful_resource.vcenter_session: Opening complete after 0s
+ephemeral.restful_resource.vcenter_session: Closing...
+ephemeral.restful_resource.vcenter_session: Closing complete after 0s
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # restful_resource.root_permission will be destroyed
+  - resource "restful_resource" "root_permission" {
+      - body                 = {
+          - object      = {
+              - id   = "group-d1"
+              - type = "Folder"
+            }
+          - principal   = {
+              - domain = "VSPHERE.LOCAL"
+              - name   = "LabAdministrators"
+              - type   = "GROUP"
+            }
+          - propagating = true
+          - role        = "-1"
+        } -> null
+      - create_method        = "POST" -> null
+      - delete_method        = "DELETE" -> null
+      - ephemeral_body       = (write-only attribute) -> null
+      - force_new_attrs      = [
+          - "object",
+          - "principal",
+        ] -> null
+      - id                   = "/api/vcenter/authorization/permissions/Folder:602cd1d9-61ac-41dc-b258-107eb2a0dc92" -> null
+      - merge_patch_disabled = true -> null
+      - output               = {
+          - object      = {
+              - id   = "group-d1"
+              - type = "Folder"
+            }
+          - principal   = {
+              - domain = "VSPHERE.LOCAL"
+              - name   = "LabAdministrators"
+              - type   = "GROUP"
+            }
+          - propagating = true
+          - role        = "-1"
+        } -> null
+      - path                 = "/api/vcenter/authorization/permissions" -> null
+      - read_path            = "$(path)/$(body)" -> null
+      - update_body_patches  = [
+          - {
+              - raw_json = jsonencode(
+                    {
+                      - is_propagating = true
+                      - role           = "-1"
+                    }
+                ) -> null
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - update_method        = "PATCH" -> null
+    }
+
+  # restful_resource.supervisor_permission will be destroyed
+  - resource "restful_resource" "supervisor_permission" {
+      - body                 = {
+          - object      = {
+              - id   = "group-v445"
+              - type = "Folder"
+            }
+          - principal   = {
+              - domain = "VSPHERE.LOCAL"
+              - name   = "LabAdministrators"
+              - type   = "GROUP"
+            }
+          - propagating = true
+          - role        = "1035"
+        } -> null
+      - create_method        = "POST" -> null
+      - delete_method        = "DELETE" -> null
+      - ephemeral_body       = (write-only attribute) -> null
+      - force_new_attrs      = [
+          - "object",
+          - "principal",
+        ] -> null
+      - id                   = "/api/vcenter/authorization/permissions/Folder:7c87c768-ead7-470b-bff4-ae5355d71038" -> null
+      - merge_patch_disabled = true -> null
+      - output               = {
+          - object      = {
+              - id   = "group-v445"
+              - type = "Folder"
+            }
+          - principal   = {
+              - domain = "VSPHERE.LOCAL"
+              - name   = "LabAdministrators"
+              - type   = "GROUP"
+            }
+          - propagating = true
+          - role        = "1035"
+        } -> null
+      - path                 = "/api/vcenter/authorization/permissions" -> null
+      - read_path            = "$(path)/$(body)" -> null
+      - update_body_patches  = [
+          - {
+              - raw_json = jsonencode(
+                    {
+                      - is_propagating = true
+                      - role           = "1035"
+                    }
+                ) -> null
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - update_method        = "PATCH" -> null
+    }
+
+  # vsphere_sso_group.lab_administrators will be destroyed
+  - resource "vsphere_sso_group" "lab_administrators" {
+      - domain      = "vsphere.local" -> null
+      - id          = "LabAdministrators@vsphere.local" -> null
+      - name        = "LabAdministrators" -> null
+        # (1 unchanged attribute hidden)
+
+      - member_user {
+          - domain = "vsphere.local" -> null
+          - name   = "labadministrator" -> null
+        }
+    }
+
+  # vsphere_sso_group.lab_users will be destroyed
+  - resource "vsphere_sso_group" "lab_users" {
+      - domain      = "vsphere.local" -> null
+      - id          = "LabUsers@vsphere.local" -> null
+      - name        = "LabUsers" -> null
+        # (1 unchanged attribute hidden)
+
+      - member_user {
+          - domain = "vsphere.local" -> null
+          - name   = "labuser" -> null
+        }
+      - member_user {
+          - domain = "vsphere.local" -> null
+          - name   = "labuser-ns-edit" -> null
+        }
+      - member_user {
+          - domain = "vsphere.local" -> null
+          - name   = "labuser-ns-owners" -> null
+        }
+      - member_user {
+          - domain = "vsphere.local" -> null
+          - name   = "labuser-ns-view" -> null
+        }
+    }
+
+  # vsphere_sso_user.lab_namespace_users["labadministrator"] will be destroyed
+  - resource "vsphere_sso_user" "lab_namespace_users" {
+      - domain        = "vsphere.local" -> null
+      - id            = "labadministrator@vsphere.local" -> null
+      - name          = "labadministrator" -> null
+      - password      = (sensitive value) -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # vsphere_sso_user.lab_namespace_users["labuser"] will be destroyed
+  - resource "vsphere_sso_user" "lab_namespace_users" {
+      - domain        = "vsphere.local" -> null
+      - id            = "labuser@vsphere.local" -> null
+      - name          = "labuser" -> null
+      - password      = (sensitive value) -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # vsphere_sso_user.lab_namespace_users["labuser-ns-edit"] will be destroyed
+  - resource "vsphere_sso_user" "lab_namespace_users" {
+      - domain        = "vsphere.local" -> null
+      - id            = "labuser-ns-edit@vsphere.local" -> null
+      - name          = "labuser-ns-edit" -> null
+      - password      = (sensitive value) -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # vsphere_sso_user.lab_namespace_users["labuser-ns-owners"] will be destroyed
+  - resource "vsphere_sso_user" "lab_namespace_users" {
+      - domain        = "vsphere.local" -> null
+      - id            = "labuser-ns-owners@vsphere.local" -> null
+      - name          = "labuser-ns-owners" -> null
+      - password      = (sensitive value) -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # vsphere_sso_user.lab_namespace_users["labuser-ns-view"] will be destroyed
+  - resource "vsphere_sso_user" "lab_namespace_users" {
+      - domain        = "vsphere.local" -> null
+      - id            = "labuser-ns-view@vsphere.local" -> null
+      - name          = "labuser-ns-view" -> null
+      - password      = (sensitive value) -> null
+        # (4 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 9 to destroy.
+ephemeral.restful_resource.vcenter_session: Opening...
+ephemeral.restful_resource.vcenter_session: Opening complete after 0s
+restful_resource.root_permission: Destroying... [id=/api/vcenter/authorization/permissions/Folder:602cd1d9-61ac-41dc-b258-107eb2a0dc92]
+vsphere_sso_group.lab_users: Destroying... [id=LabUsers@vsphere.local]
+restful_resource.root_permission: Destruction complete after 0s
+restful_resource.supervisor_permission: Destroying... [id=/api/vcenter/authorization/permissions/Folder:7c87c768-ead7-470b-bff4-ae5355d71038]
+restful_resource.supervisor_permission: Destruction complete after 0s
+vsphere_sso_group.lab_administrators: Destroying... [id=LabAdministrators@vsphere.local]
+vsphere_sso_group.lab_users: Destruction complete after 0s
+vsphere_sso_group.lab_administrators: Destruction complete after 0s
+vsphere_sso_user.lab_namespace_users["labadministrator"]: Destroying... [id=labadministrator@vsphere.local]
+vsphere_sso_user.lab_namespace_users["labuser-ns-view"]: Destroying... [id=labuser-ns-view@vsphere.local]
+vsphere_sso_user.lab_namespace_users["labuser-ns-owners"]: Destroying... [id=labuser-ns-owners@vsphere.local]
+vsphere_sso_user.lab_namespace_users["labuser"]: Destroying... [id=labuser@vsphere.local]
+vsphere_sso_user.lab_namespace_users["labuser-ns-edit"]: Destroying... [id=labuser-ns-edit@vsphere.local]
+vsphere_sso_user.lab_namespace_users["labuser-ns-owners"]: Destruction complete after 0s
+vsphere_sso_user.lab_namespace_users["labuser"]: Destruction complete after 0s
+vsphere_sso_user.lab_namespace_users["labuser-ns-view"]: Destruction complete after 0s
+vsphere_sso_user.lab_namespace_users["labuser-ns-edit"]: Destruction complete after 0s
+vsphere_sso_user.lab_namespace_users["labadministrator"]: Destruction complete after 0s
+ephemeral.restful_resource.vcenter_session: Closing...
+ephemeral.restful_resource.vcenter_session: Closing complete after 0s
+
+Destroy complete! Resources: 9 destroyed.

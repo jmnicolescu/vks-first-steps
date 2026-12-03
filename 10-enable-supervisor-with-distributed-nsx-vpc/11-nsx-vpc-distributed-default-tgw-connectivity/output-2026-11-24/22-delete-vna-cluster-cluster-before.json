@@ -1,0 +1,42 @@
+{
+  "password_managed_by_vcf": true,
+  "appliance_form_factor": "LARGE",
+  "advanced_configuration": {
+    "overlay_transport_zone_path": "/infra/sites/default/enforcement-points/default/transport-zones/9525f7a4-3daf-40c1-89db-4b0663354c84",
+    "high_availability_profile": "/infra/sites/default/enforcement-points/default/edge-cluster-high-availability-profiles/019a9fc9-f1ab-76b9-b515-d73348fdf2fe",
+    "ha_over_management_interface": false
+  },
+  "appliance_type": "VirtualNetworkAppliance",
+  "service_type": "VPC_SERVICES",
+  "members": [
+    {
+      "edge_transport_node_path": "/infra/sites/default/enforcement-points/default/edge-transport-nodes/f8fad2e0-69f3-46c2-9ec9-bce1a0e152a5",
+      "appliance_path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/DA56E4A7-58C4-4E37-BDED-01B1D0FC6C3E/virtual-network-appliances/965B4D69-DA45-4B8C-B7B8-8915141DAEF0",
+      "appliance_unique_id": "f8fad2e0-69f3-46c2-9ec9-bce1a0e152a5"
+    },
+    {
+      "edge_transport_node_path": "/infra/sites/default/enforcement-points/default/edge-transport-nodes/2a0a96d4-88cc-4187-beb0-4a3bf782974a",
+      "appliance_path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/DA56E4A7-58C4-4E37-BDED-01B1D0FC6C3E/virtual-network-appliances/C72CC12A-8767-4929-8475-229DDB2F4675",
+      "appliance_unique_id": "2a0a96d4-88cc-4187-beb0-4a3bf782974a"
+    }
+  ],
+  "resource_type": "VirtualNetworkApplianceCluster",
+  "id": "DA56E4A7-58C4-4E37-BDED-01B1D0FC6C3E",
+  "display_name": "vna-cl01",
+  "path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/DA56E4A7-58C4-4E37-BDED-01B1D0FC6C3E",
+  "relative_path": "DA56E4A7-58C4-4E37-BDED-01B1D0FC6C3E",
+  "parent_path": "/infra/sites/default/enforcement-points/default",
+  "remote_path": "",
+  "unique_id": "c1c41dd0-299a-4949-a3d4-2e682b85c40f",
+  "realization_id": "c1c41dd0-299a-4949-a3d4-2e682b85c40f",
+  "owner_id": "a146454b-56d7-448f-9ccf-3d623566693b",
+  "marked_for_delete": false,
+  "overridden": false,
+  "_system_owned": false,
+  "_protection": "NOT_PROTECTED",
+  "_create_time": 1795498818975,
+  "_create_user": "admin",
+  "_last_modified_time": 1795498819565,
+  "_last_modified_user": "admin",
+  "_revision": 2
+}

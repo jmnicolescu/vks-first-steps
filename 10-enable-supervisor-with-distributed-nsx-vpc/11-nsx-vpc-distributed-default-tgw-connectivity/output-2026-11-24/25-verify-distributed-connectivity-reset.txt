@@ -1,0 +1,18 @@
+Report: /Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/11-configure-distributed-default-transit-gateway-connectivity/output-2026-11-24/25-verify-distributed-connectivity-reset.txt
+Started: 2026-11-24-06-51-54
+Script 22 targets: /Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/11-configure-distributed-default-transit-gateway-connectivity/output-2026-11-24/22-delete-vna-cluster-delete-targets.json
+Script 23 targets: /Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/11-configure-distributed-default-transit-gateway-connectivity/output-2026-11-24/23-delete-vpc-ip-blocks-delete-targets.json
+Script 24 targets: /Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/11-configure-distributed-default-transit-gateway-connectivity/output-2026-11-24/24-delete-external-connection-delete-targets.json
+PASS  [21] /orgs/default/projects/default/vpc-connectivity-profiles/default (HTTP 200)
+PASS  [22] /infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/DA56E4A7-58C4-4E37-BDED-01B1D0FC6C3E/virtual-network-appliances/C72CC12A-8767-4929-8475-229DDB2F4675 (HTTP 404)
+PASS  [22] /infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/DA56E4A7-58C4-4E37-BDED-01B1D0FC6C3E/virtual-network-appliances/965B4D69-DA45-4B8C-B7B8-8915141DAEF0 (HTTP 404)
+PASS  [22] /infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/DA56E4A7-58C4-4E37-BDED-01B1D0FC6C3E (HTTP 404)
+PASS  [23] /infra/ip-blocks/mgmt-vpc-external (HTTP 404)
+PASS  [23] /infra/ip-blocks/mgmt-vpc-private-trgw (HTTP 404)
+PASS  [24] /orgs/default/projects/default/transit-gateways/default/attachments/5B4EEA32-BCE4-4601-8C55-617F9A0B1704 (HTTP 404)
+PASS  [24] /infra/distributed-vlan-connections/8C4B01D1-EAFE-4674-8E73-7ACA91B341A0 (HTTP 404)
+PASS  [22] mgmt-nsx-vna01.platformlab.vcf (HTTP 200)
+PASS  [22] mgmt-nsx-vna02.platformlab.vcf (HTTP 200)
+Summary: PASS=10 FAIL=0 ERROR=0
+Output: /Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/11-configure-distributed-default-transit-gateway-connectivity/output-2026-11-24
+Saved report: /Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/11-configure-distributed-default-transit-gateway-connectivity/output-2026-11-24/25-verify-distributed-connectivity-reset.txt

@@ -1,0 +1,16 @@
+Report: /Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-nsx-vpc-distributed-dedicated-tgw-connectivity/output-2026-11-24/26-verify-distributed-connectivity-reset.txt
+Started: 2026-11-24-19-06-44
+PASS  [21] /orgs/default/projects/default/vpc-connectivity-profiles/66773936-D597-47D4-BB17-E4A398D7B367 (HTTP 404)
+PASS  [22] /orgs/default/projects/default/transit-gateways/77CCBF71-7BB6-4912-8067-8CABBAD77A48/attachments/789DE1B6-C9B8-45A3-835F-DE0DE30494D1 (HTTP 404)
+PASS  [22] /orgs/default/projects/default/transit-gateways/77CCBF71-7BB6-4912-8067-8CABBAD77A48 (HTTP 404)
+PASS  [23] /infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/450CB292-7D97-46A1-8A5C-D34485B58F59/virtual-network-appliances/3F6A4282-F1C0-4E3F-B00D-77B8A629CADC (HTTP 404)
+PASS  [23] /infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/450CB292-7D97-46A1-8A5C-D34485B58F59/virtual-network-appliances/FAAFC2F4-6407-456D-8BCA-98DC4F04FED3 (HTTP 404)
+PASS  [23] /infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/450CB292-7D97-46A1-8A5C-D34485B58F59 (HTTP 404)
+PASS  [24] /infra/ip-blocks/mgmt-vpc-external (HTTP 404)
+PASS  [24] /infra/ip-blocks/mgmt-vpc-private-trgw (HTTP 404)
+PASS  [25] /infra/distributed-vlan-connections/FBB7A8DD-C5EE-4D7D-8CF9-315A6585E6E0 (HTTP 404)
+PASS  [23] mgmt-nsx-vna01.platformlab.vcf (HTTP 200)
+PASS  [23] mgmt-nsx-vna02.platformlab.vcf (HTTP 200)
+Summary: PASS=11 FAIL=0 ERROR=0
+Output: /Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-nsx-vpc-distributed-dedicated-tgw-connectivity/output-2026-11-24
+Saved report: /Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/12-nsx-vpc-distributed-dedicated-tgw-connectivity/output-2026-11-24/26-verify-distributed-connectivity-reset.txt

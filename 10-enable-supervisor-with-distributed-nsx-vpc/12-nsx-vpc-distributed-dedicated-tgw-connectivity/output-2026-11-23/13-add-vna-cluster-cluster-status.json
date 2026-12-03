@@ -1,0 +1,12 @@
+{
+  "display_name" : "vna-cl01",
+  "member_status" : [ {
+    "appliance_path" : "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/F0E7F048-3530-4F37-BF35-A79F313D3103/virtual-network-appliances/17B43C89-CA87-4815-A1BE-67E04E0BF7D6",
+    "status" : "NOT_AVAILABLE"
+  }, {
+    "appliance_path" : "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/F0E7F048-3530-4F37-BF35-A79F313D3103/virtual-network-appliances/6A5F554C-3DE5-485B-93C7-CCE93241C9D2",
+    "status" : "NOT_AVAILABLE"
+  } ],
+  "last_update_timestamp" : 1795470322317,
+  "status" : "UNKNOWN"
+}

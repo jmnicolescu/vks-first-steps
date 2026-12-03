@@ -1,0 +1,861 @@
+FOUNDATION LOAD BALANCER AND VDS CONFIGURATION REPORT
+
+Started         : 2026-11-26 06:56:38 GMT
+vCenter         : mgmt-vcsa.platformlab.vcf
+
++-----------------------------------------------------------------------------------------+
+| FOUNDATION LOAD BALANCER CONFIGURATION REPORT                                           |
++-----------------------------------------------------------------------------------------+
+  Script           : 04-document-foundation-load-balancer-configuration.sh
+  Generated        : 2026-11-26 06:56:38 GMT
+  vCenter          : https://mgmt-vcsa.platformlab.vcf
+  Mode             : Read-only
+  TLS verification : Disabled
+  Started          : 2026-11-26 06:56:38 GMT
+  Ended            : 2026-11-26 06:56:39 GMT
+  Load balancers   : 1
+
++-----------------------------------------------------------------------------------------+
+| FOUNDATION LOAD BALANCER - flb-lab-supervisor                                           |
++-----------------------------------------------------------------------------------------+
+  ID                       : foundation-loadbalancer-1
+  Name                     : flb-lab-supervisor
+  Owner                    : vSphere Supervisor
+  Owner ID                 : f316f1ee-e985-48de-92df-6b6af42e02f6
+  Replicas                 : 2
+  Sizing / size            : MEDIUM
+  Version                  : 9.1.1.25652163
+  Available versions       : None returned
+  Controllers 1 / address  : 192.168.195.11
+  Controllers 1 / port     : 443
+  Controller CA configured : true
+  System CA chains         : 1
+
++-----------------------------------------------------------------------------------------+
+| PLACEMENT AND NETWORKS - flb-lab-supervisor                                             |
++-----------------------------------------------------------------------------------------+
+  Placement / cluster            : domain-c9
+  Placement / folder             : group-v402
+  Placement / storage policy     : aa6d5a82-1c88-45da-85d3-3d74b91a5bad
+  Placement / res pool           : resgroup-403
+  Network / dns / servers        : 192.168.200.7, 192.168.200.8
+  Network / dns / search domains : platformlab.vcf
+  Network / extra vip subnets    : None returned
+  Network / ntp servers          : 192.168.200.7, 192.168.200.8
+
++-----------------------------------------------------------------------------------------+
+| RUNTIME AND LOGGING - flb-lab-supervisor                                                |
++-----------------------------------------------------------------------------------------+
+  Runtime / operation status        : SUCCESS
+  Runtime / deployment status       : SUCCESS
+  Runtime / utilization / memory    : GREEN
+  Runtime / utilization / cpu       : GREEN
+  Runtime / health status           : GREEN
+  Runtime / operation notifications : None returned
+  Logging / log verbosity           : INFO
+  Logging / syslog server           : Unavailable
+
++-----------------------------------------------------------------------------------------+
+| Node: flb-lab-supervisor-0                                                              |
++-----------------------------------------------------------------------------------------+
+  ID                                        : flb-lab-supervisor-0
+  Version                                   : 9.1.1.25652163
+  Interfaces 1 / device id                  : 4000
+  Interfaces 1 / ip settings 1 / prefix     : 24
+  Interfaces 1 / ip settings 1 / ip address : 192.168.197.20
+  Interfaces 1 / ip settings 1 / type       : STATIC
+  Interfaces 1 / ip settings 1 / personas   : FRONTEND
+  Interfaces 1 / ip settings 1 / gateway    : 192.168.197.1
+  Interfaces 1 / network                    : vlan197-vks-virtualserver (dvportgroup-384)
+  Interfaces 2 / device id                  : 4001
+  Interfaces 2 / ip settings 1 / prefix     : 24
+  Interfaces 2 / ip settings 1 / ip address : 192.168.195.20
+  Interfaces 2 / ip settings 1 / type       : STATIC
+  Interfaces 2 / ip settings 1 / personas   : MANAGEMENT
+  Interfaces 2 / ip settings 1 / gateway    : 192.168.195.1
+  Interfaces 2 / network                    : vlan195-vks-management (dvportgroup-382)
+  Interfaces 3 / device id                  : 4002
+  Interfaces 3 / ip settings 1 / prefix     : 24
+  Interfaces 3 / ip settings 1 / ip address : 192.168.196.15
+  Interfaces 3 / ip settings 1 / type       : STATIC
+  Interfaces 3 / ip settings 1 / personas   : BACKEND
+  Interfaces 3 / ip settings 1 / gateway    : 192.168.196.1
+  Interfaces 3 / network                    : vlan196-vks-workload (dvportgroup-383)
+  Runtime / deployment notifications        : None returned
+  Runtime / ha status                       : ACTIVE
+  Runtime / maintenance mode                : DISABLE
+  Runtime / management ip                   : 192.168.195.20
+  Runtime / vm                              : vm-408
+  Runtime / deployment status               : SUCCESS
+  Runtime / utilization / memory            : GREEN
+  Runtime / utilization / cpu               : GREEN
+  Runtime / health status                   : GREEN
+  Runtime / health notifications            : None returned
+
++-----------------------------------------------------------------------------------------+
+| Node: flb-lab-supervisor-1                                                              |
++-----------------------------------------------------------------------------------------+
+  ID                                        : flb-lab-supervisor-1
+  Version                                   : 9.1.1.25652163
+  Interfaces 1 / device id                  : 4000
+  Interfaces 1 / ip settings 1 / prefix     : 24
+  Interfaces 1 / ip settings 1 / ip address : 192.168.197.21
+  Interfaces 1 / ip settings 1 / type       : STATIC
+  Interfaces 1 / ip settings 1 / personas   : FRONTEND
+  Interfaces 1 / ip settings 1 / gateway    : 192.168.197.1
+  Interfaces 1 / network                    : vlan197-vks-virtualserver (dvportgroup-384)
+  Interfaces 2 / device id                  : 4001
+  Interfaces 2 / ip settings 1 / prefix     : 24
+  Interfaces 2 / ip settings 1 / ip address : 192.168.195.21
+  Interfaces 2 / ip settings 1 / type       : STATIC
+  Interfaces 2 / ip settings 1 / personas   : MANAGEMENT
+  Interfaces 2 / ip settings 1 / gateway    : 192.168.195.1
+  Interfaces 2 / network                    : vlan195-vks-management (dvportgroup-382)
+  Interfaces 3 / device id                  : 4002
+  Interfaces 3 / ip settings 1 / prefix     : 24
+  Interfaces 3 / ip settings 1 / ip address : 192.168.196.14
+  Interfaces 3 / ip settings 1 / type       : STATIC
+  Interfaces 3 / ip settings 1 / personas   : BACKEND
+  Interfaces 3 / ip settings 1 / gateway    : 192.168.196.1
+  Interfaces 3 / network                    : vlan196-vks-workload (dvportgroup-383)
+  Runtime / deployment notifications        : None returned
+  Runtime / ha status                       : STANDBY
+  Runtime / maintenance mode                : DISABLE
+  Runtime / management ip                   : 192.168.195.21
+  Runtime / vm                              : vm-407
+  Runtime / deployment status               : SUCCESS
+  Runtime / utilization / memory            : GREEN
+  Runtime / utilization / cpu               : GREEN
+  Runtime / health status                   : GREEN
+  Runtime / health notifications            : None returned
+
++-----------------------------------------------------------------------------------------+
+| Virtual services — Supervisor declared configuration                                  |
++-----------------------------------------------------------------------------------------+
+  Supervisor API    : https://192.168.195.11
+  Collection status : COMPLETE
+  Virtual services : 2
+
++-----------------------------------------------------------------------------------------+
+| kube-system/kube-apiserver-lb-svc                                                       |
++-----------------------------------------------------------------------------------------+
+  Namespace                         : kube-system
+  Service                           : kube-apiserver-lb-svc
+  Assigned VIPs 1 / ip              : 192.168.197.31
+  Assigned VIPs 1 / ipMode          : VIP
+  Requested VIP                     : Unavailable
+  Service ports 1 / name            : nginx
+  Service ports 1 / protocol        : TCP
+  Service ports 1 / port            : 443
+  Service ports 1 / targetPort      : 443
+  Service ports 1 / nodePort        : 30878
+  Service ports 2 / name            : kube-apiserver
+  Service ports 2 / protocol        : TCP
+  Service ports 2 / port            : 6443
+  Service ports 2 / targetPort      : 6443
+  Service ports 2 / nodePort        : 32407
+  Cluster IPs                       : 10.199.31.162
+  External IPs                      : Unavailable
+  Load balancer class               : Unavailable
+  External traffic policy           : Cluster
+  Internal traffic policy           : Cluster
+  Session affinity                  : None
+  Affinity configuration            : Unavailable
+  Source ranges                     : Unavailable
+  Health check node port            : Unavailable
+  Allocate node ports               : true
+  IP families                       : IPv4
+  IP family policy                  : SingleStack
+  Selector / component              : kube-apiserver
+  Conditions 1 / type               : flb.vmware.com/Realized
+  Conditions 1 / status             : True
+  Conditions 1 / lastTransitionTime : 2026-11-26T06:08:41Z
+  Conditions 1 / reason             : ServiceRealized
+  Conditions 1 / message            : Unavailable
+  Backend slices                    : 1
+
++-----------------------------------------------------------------------------------------+
+| BACKEND SLICE - kube-apiserver-lb-svc-sdsg7                                             |
++-----------------------------------------------------------------------------------------+
+  Address type       : IPv4
+  Ports 1 / name     : kube-apiserver
+  Ports 1 / protocol : TCP
+  Ports 1 / port     : 6443
+  Ports 2 / name     : nginx
+  Ports 2 / protocol : TCP
+  Ports 2 / port     : 443
+  Addresses          : 192.168.196.12
+  Ready              : true
+  Serving            : true
+  Terminating        : false
+  Node               : 421fe8ec1e2c388a9076dd75f511aee5
+  Zone               : Unavailable
+  Target / kind      : Pod
+  Target / namespace : kube-system
+  Target / name      : kube-apiserver-421fe8ec1e2c388a9076dd75f511aee5
+  Target / uid       : 596f20bd-dcf6-4d5a-8c4d-08268c113854
+  Hostname           : Unavailable
+  Hints              : Unavailable
+  Addresses          : 192.168.196.11
+  Ready              : true
+  Serving            : true
+  Terminating        : false
+  Node               : 421f8fcd1b72de5bf317d61ccc1d2f51
+  Zone               : Unavailable
+  Target / kind      : Pod
+  Target / namespace : kube-system
+  Target / name      : kube-apiserver-421f8fcd1b72de5bf317d61ccc1d2f51
+  Target / uid       : 35717c9d-fa09-45e8-88ee-8047d1626bed
+  Hostname           : Unavailable
+  Hints              : Unavailable
+  Addresses          : 192.168.196.13
+  Ready              : true
+  Serving            : true
+  Terminating        : false
+  Node               : 421f3a93d94611de38c05fbe96d88f51
+  Zone               : Unavailable
+  Target / kind      : Pod
+  Target / namespace : kube-system
+  Target / name      : kube-apiserver-421f3a93d94611de38c05fbe96d88f51
+  Target / uid       : 78750856-fbc9-4f60-ac65-a1029a1930b2
+  Hostname           : Unavailable
+  Hints              : Unavailable
+
+
++-----------------------------------------------------------------------------------------+
+| kube-system/mgmt-image-proxy                                                            |
++-----------------------------------------------------------------------------------------+
+  Namespace                         : kube-system
+  Service                           : mgmt-image-proxy
+  Assigned VIPs 1 / ip              : 192.168.197.30
+  Assigned VIPs 1 / ipMode          : VIP
+  Requested VIP                     : Unavailable
+  Service ports 1 / protocol        : TCP
+  Service ports 1 / port            : 443
+  Service ports 1 / targetPort      : 5000
+  Service ports 1 / nodePort        : 30657
+  Cluster IPs                       : 10.199.194.59
+  External IPs                      : Unavailable
+  Load balancer class               : Unavailable
+  External traffic policy           : Cluster
+  Internal traffic policy           : Cluster
+  Session affinity                  : None
+  Affinity configuration            : Unavailable
+  Source ranges                     : Unavailable
+  Health check node port            : Unavailable
+  Allocate node ports               : true
+  IP families                       : IPv4
+  IP family policy                  : SingleStack
+  Selector / component              : kubectl-plugin-vsphere
+  Conditions 1 / type               : flb.vmware.com/Realized
+  Conditions 1 / status             : True
+  Conditions 1 / lastTransitionTime : 2026-11-26T06:09:01Z
+  Conditions 1 / reason             : ServiceRealized
+  Conditions 1 / message            : Unavailable
+  Backend slices                    : 1
+
++-----------------------------------------------------------------------------------------+
+| BACKEND SLICE - mgmt-image-proxy-gdpkf                                                  |
++-----------------------------------------------------------------------------------------+
+  Address type       : IPv4
+  Ports 1 / name     : Unavailable
+  Ports 1 / protocol : TCP
+  Ports 1 / port     : 5000
+  Addresses          : 192.168.196.11
+  Ready              : true
+  Serving            : true
+  Terminating        : false
+  Node               : 421f8fcd1b72de5bf317d61ccc1d2f51
+  Zone               : Unavailable
+  Target / kind      : Pod
+  Target / namespace : kube-system
+  Target / name      : kubectl-plugin-vsphere-421f8fcd1b72de5bf317d61ccc1d2f51
+  Target / uid       : c3e7b0bf-4ed8-4042-b408-ee13b582e9e1
+  Hostname           : Unavailable
+  Hints              : Unavailable
+  Addresses          : 192.168.196.13
+  Ready              : true
+  Serving            : true
+  Terminating        : false
+  Node               : 421f3a93d94611de38c05fbe96d88f51
+  Zone               : Unavailable
+  Target / kind      : Pod
+  Target / namespace : kube-system
+  Target / name      : kubectl-plugin-vsphere-421f3a93d94611de38c05fbe96d88f51
+  Target / uid       : 9173b546-5e34-470e-92fd-f4a9083f29cd
+  Hostname           : Unavailable
+  Hints              : Unavailable
+  Addresses          : 192.168.196.12
+  Ready              : true
+  Serving            : true
+  Terminating        : false
+  Node               : 421fe8ec1e2c388a9076dd75f511aee5
+  Zone               : Unavailable
+  Target / kind      : Pod
+  Target / namespace : kube-system
+  Target / name      : kubectl-plugin-vsphere-421fe8ec1e2c388a9076dd75f511aee5
+  Target / uid       : 6679374a-56fe-4206-a0ac-320e0a9cbd89
+  Hostname           : Unavailable
+  Hints              : Unavailable
+
+
++-----------------------------------------------------------------------------------------+
+| VDS CONFIGURATION                                                                       |
++-----------------------------------------------------------------------------------------+
+
++-----------------------------------------------------------------------------------------+
+| DISTRIBUTED SWITCH - platformlab-cl01-vds01                                             |
++-----------------------------------------------------------------------------------------+
+  Name                           : platformlab-cl01-vds01
+  ID                             : dvs-20
+  UUID                           : 50 1f 8e 84 b5 bd fe f0-19 31 58 3a 70 41 a6 3f
+  Version                        : 9.1.0
+  MTU                            : 9000
+  Uplink ports                   : uplink0, uplink1
+  Network I/O control            : true
+  Discovery protocol /  typeName : LinkDiscoveryProtocolConfig
+  Discovery protocol / protocol  : lldp
+  Discovery protocol / operation : both
+  Host members                   : host-12, host-26, host-28, host-30
+
++-----------------------------------------------------------------------------------------+
+| PORT GROUP - vlan197-vks-virtualserver                                                  |
++-----------------------------------------------------------------------------------------+
+  Name                                                             : vlan197-vks-virtualserver
+  ID                                                               : dvportgroup-384
+  Switch                                                           : platformlab-cl01-vds01
+  Binding                                                          : earlyBinding
+  Ports                                                            : 8
+  Auto expand                                                      : true
+  VLAN /  typeName                                                 : VmwareDistributedVirtualSwitchVlanIdSpec
+  VLAN / inherited                                                 : false
+  VLAN / vlanId                                                    : 197
+  Security policy /  typeName                                      : DVSSecurityPolicy
+  Security policy / inherited                                      : true
+  Security policy / allowPromiscuous /  typeName                   : BoolPolicy
+  Security policy / allowPromiscuous / inherited                   : true
+  Security policy / allowPromiscuous / value                       : false
+  Security policy / macChanges /  typeName                         : BoolPolicy
+  Security policy / macChanges / inherited                         : true
+  Security policy / macChanges / value                             : false
+  Security policy / forgedTransmits /  typeName                    : BoolPolicy
+  Security policy / forgedTransmits / inherited                    : true
+  Security policy / forgedTransmits / value                        : false
+  Teaming policy /  typeName                                       : VmwareUplinkPortTeamingPolicy
+  Teaming policy / inherited                                       : true
+  Teaming policy / policy /  typeName                              : StringPolicy
+  Teaming policy / policy / inherited                              : true
+  Teaming policy / policy / value                                  : loadbalance_srcid
+  Teaming policy / reversePolicy /  typeName                       : BoolPolicy
+  Teaming policy / reversePolicy / inherited                       : true
+  Teaming policy / reversePolicy / value                           : true
+  Teaming policy / notifySwitches /  typeName                      : BoolPolicy
+  Teaming policy / notifySwitches / inherited                      : true
+  Teaming policy / notifySwitches / value                          : true
+  Teaming policy / rollingOrder /  typeName                        : BoolPolicy
+  Teaming policy / rollingOrder / inherited                        : true
+  Teaming policy / rollingOrder / value                            : false
+  Teaming policy / failureCriteria /  typeName                     : DVSFailureCriteria
+  Teaming policy / failureCriteria / inherited                     : true
+  Teaming policy / failureCriteria / checkSpeed /  typeName        : StringPolicy
+  Teaming policy / failureCriteria / checkSpeed / inherited        : true
+  Teaming policy / failureCriteria / checkSpeed / value            : minimum
+  Teaming policy / failureCriteria / speed /  typeName             : IntPolicy
+  Teaming policy / failureCriteria / speed / inherited             : true
+  Teaming policy / failureCriteria / speed / value                 : 10
+  Teaming policy / failureCriteria / checkDuplex /  typeName       : BoolPolicy
+  Teaming policy / failureCriteria / checkDuplex / inherited       : true
+  Teaming policy / failureCriteria / checkDuplex / value           : false
+  Teaming policy / failureCriteria / fullDuplex /  typeName        : BoolPolicy
+  Teaming policy / failureCriteria / fullDuplex / inherited        : true
+  Teaming policy / failureCriteria / fullDuplex / value            : false
+  Teaming policy / failureCriteria / checkErrorPercent /  typeName : BoolPolicy
+  Teaming policy / failureCriteria / checkErrorPercent / inherited : true
+  Teaming policy / failureCriteria / checkErrorPercent / value     : false
+  Teaming policy / failureCriteria / percentage /  typeName        : IntPolicy
+  Teaming policy / failureCriteria / percentage / inherited        : true
+  Teaming policy / failureCriteria / percentage / value            : 0
+  Teaming policy / failureCriteria / checkBeacon /  typeName       : BoolPolicy
+  Teaming policy / failureCriteria / checkBeacon / inherited       : true
+  Teaming policy / failureCriteria / checkBeacon / value           : false
+  Teaming policy / uplinkPortOrder /  typeName                     : VMwareUplinkPortOrderPolicy
+  Teaming policy / uplinkPortOrder / inherited                     : true
+  Teaming policy / uplinkPortOrder / activeUplinkPort              : uplink0, uplink1
+  Blocked policy /  typeName                                       : BoolPolicy
+  Blocked policy / inherited                                       : true
+  Blocked policy / value                                           : false
+
++-----------------------------------------------------------------------------------------+
+| PORT GROUP - vlan196-vks-workload                                                       |
++-----------------------------------------------------------------------------------------+
+  Name                                                             : vlan196-vks-workload
+  ID                                                               : dvportgroup-383
+  Switch                                                           : platformlab-cl01-vds01
+  Binding                                                          : earlyBinding
+  Ports                                                            : 8
+  Auto expand                                                      : true
+  VLAN /  typeName                                                 : VmwareDistributedVirtualSwitchVlanIdSpec
+  VLAN / inherited                                                 : false
+  VLAN / vlanId                                                    : 196
+  Security policy /  typeName                                      : DVSSecurityPolicy
+  Security policy / inherited                                      : true
+  Security policy / allowPromiscuous /  typeName                   : BoolPolicy
+  Security policy / allowPromiscuous / inherited                   : true
+  Security policy / allowPromiscuous / value                       : false
+  Security policy / macChanges /  typeName                         : BoolPolicy
+  Security policy / macChanges / inherited                         : true
+  Security policy / macChanges / value                             : false
+  Security policy / forgedTransmits /  typeName                    : BoolPolicy
+  Security policy / forgedTransmits / inherited                    : true
+  Security policy / forgedTransmits / value                        : false
+  Teaming policy /  typeName                                       : VmwareUplinkPortTeamingPolicy
+  Teaming policy / inherited                                       : true
+  Teaming policy / policy /  typeName                              : StringPolicy
+  Teaming policy / policy / inherited                              : true
+  Teaming policy / policy / value                                  : loadbalance_srcid
+  Teaming policy / reversePolicy /  typeName                       : BoolPolicy
+  Teaming policy / reversePolicy / inherited                       : true
+  Teaming policy / reversePolicy / value                           : true
+  Teaming policy / notifySwitches /  typeName                      : BoolPolicy
+  Teaming policy / notifySwitches / inherited                      : true
+  Teaming policy / notifySwitches / value                          : true
+  Teaming policy / rollingOrder /  typeName                        : BoolPolicy
+  Teaming policy / rollingOrder / inherited                        : true
+  Teaming policy / rollingOrder / value                            : false
+  Teaming policy / failureCriteria /  typeName                     : DVSFailureCriteria
+  Teaming policy / failureCriteria / inherited                     : true
+  Teaming policy / failureCriteria / checkSpeed /  typeName        : StringPolicy
+  Teaming policy / failureCriteria / checkSpeed / inherited        : true
+  Teaming policy / failureCriteria / checkSpeed / value            : minimum
+  Teaming policy / failureCriteria / speed /  typeName             : IntPolicy
+  Teaming policy / failureCriteria / speed / inherited             : true
+  Teaming policy / failureCriteria / speed / value                 : 10
+  Teaming policy / failureCriteria / checkDuplex /  typeName       : BoolPolicy
+  Teaming policy / failureCriteria / checkDuplex / inherited       : true
+  Teaming policy / failureCriteria / checkDuplex / value           : false
+  Teaming policy / failureCriteria / fullDuplex /  typeName        : BoolPolicy
+  Teaming policy / failureCriteria / fullDuplex / inherited        : true
+  Teaming policy / failureCriteria / fullDuplex / value            : false
+  Teaming policy / failureCriteria / checkErrorPercent /  typeName : BoolPolicy
+  Teaming policy / failureCriteria / checkErrorPercent / inherited : true
+  Teaming policy / failureCriteria / checkErrorPercent / value     : false
+  Teaming policy / failureCriteria / percentage /  typeName        : IntPolicy
+  Teaming policy / failureCriteria / percentage / inherited        : true
+  Teaming policy / failureCriteria / percentage / value            : 0
+  Teaming policy / failureCriteria / checkBeacon /  typeName       : BoolPolicy
+  Teaming policy / failureCriteria / checkBeacon / inherited       : true
+  Teaming policy / failureCriteria / checkBeacon / value           : false
+  Teaming policy / uplinkPortOrder /  typeName                     : VMwareUplinkPortOrderPolicy
+  Teaming policy / uplinkPortOrder / inherited                     : true
+  Teaming policy / uplinkPortOrder / activeUplinkPort              : uplink0, uplink1
+  Blocked policy /  typeName                                       : BoolPolicy
+  Blocked policy / inherited                                       : true
+  Blocked policy / value                                           : false
+
++-----------------------------------------------------------------------------------------+
+| PORT GROUP - vlan195-vks-management                                                     |
++-----------------------------------------------------------------------------------------+
+  Name                                                             : vlan195-vks-management
+  ID                                                               : dvportgroup-382
+  Switch                                                           : platformlab-cl01-vds01
+  Binding                                                          : earlyBinding
+  Ports                                                            : 8
+  Auto expand                                                      : true
+  VLAN /  typeName                                                 : VmwareDistributedVirtualSwitchVlanIdSpec
+  VLAN / inherited                                                 : false
+  VLAN / vlanId                                                    : 195
+  Security policy /  typeName                                      : DVSSecurityPolicy
+  Security policy / inherited                                      : true
+  Security policy / allowPromiscuous /  typeName                   : BoolPolicy
+  Security policy / allowPromiscuous / inherited                   : true
+  Security policy / allowPromiscuous / value                       : false
+  Security policy / macChanges /  typeName                         : BoolPolicy
+  Security policy / macChanges / inherited                         : true
+  Security policy / macChanges / value                             : false
+  Security policy / forgedTransmits /  typeName                    : BoolPolicy
+  Security policy / forgedTransmits / inherited                    : true
+  Security policy / forgedTransmits / value                        : false
+  Teaming policy /  typeName                                       : VmwareUplinkPortTeamingPolicy
+  Teaming policy / inherited                                       : true
+  Teaming policy / policy /  typeName                              : StringPolicy
+  Teaming policy / policy / inherited                              : true
+  Teaming policy / policy / value                                  : loadbalance_srcid
+  Teaming policy / reversePolicy /  typeName                       : BoolPolicy
+  Teaming policy / reversePolicy / inherited                       : true
+  Teaming policy / reversePolicy / value                           : true
+  Teaming policy / notifySwitches /  typeName                      : BoolPolicy
+  Teaming policy / notifySwitches / inherited                      : true
+  Teaming policy / notifySwitches / value                          : true
+  Teaming policy / rollingOrder /  typeName                        : BoolPolicy
+  Teaming policy / rollingOrder / inherited                        : true
+  Teaming policy / rollingOrder / value                            : false
+  Teaming policy / failureCriteria /  typeName                     : DVSFailureCriteria
+  Teaming policy / failureCriteria / inherited                     : true
+  Teaming policy / failureCriteria / checkSpeed /  typeName        : StringPolicy
+  Teaming policy / failureCriteria / checkSpeed / inherited        : true
+  Teaming policy / failureCriteria / checkSpeed / value            : minimum
+  Teaming policy / failureCriteria / speed /  typeName             : IntPolicy
+  Teaming policy / failureCriteria / speed / inherited             : true
+  Teaming policy / failureCriteria / speed / value                 : 10
+  Teaming policy / failureCriteria / checkDuplex /  typeName       : BoolPolicy
+  Teaming policy / failureCriteria / checkDuplex / inherited       : true
+  Teaming policy / failureCriteria / checkDuplex / value           : false
+  Teaming policy / failureCriteria / fullDuplex /  typeName        : BoolPolicy
+  Teaming policy / failureCriteria / fullDuplex / inherited        : true
+  Teaming policy / failureCriteria / fullDuplex / value            : false
+  Teaming policy / failureCriteria / checkErrorPercent /  typeName : BoolPolicy
+  Teaming policy / failureCriteria / checkErrorPercent / inherited : true
+  Teaming policy / failureCriteria / checkErrorPercent / value     : false
+  Teaming policy / failureCriteria / percentage /  typeName        : IntPolicy
+  Teaming policy / failureCriteria / percentage / inherited        : true
+  Teaming policy / failureCriteria / percentage / value            : 0
+  Teaming policy / failureCriteria / checkBeacon /  typeName       : BoolPolicy
+  Teaming policy / failureCriteria / checkBeacon / inherited       : true
+  Teaming policy / failureCriteria / checkBeacon / value           : false
+  Teaming policy / uplinkPortOrder /  typeName                     : VMwareUplinkPortOrderPolicy
+  Teaming policy / uplinkPortOrder / inherited                     : true
+  Teaming policy / uplinkPortOrder / activeUplinkPort              : uplink0, uplink1
+  Blocked policy /  typeName                                       : BoolPolicy
+  Blocked policy / inherited                                       : true
+  Blocked policy / value                                           : false
+
++-----------------------------------------------------------------------------------------+
+| PORT GROUP - SDDC-DPortGroup-VM-Mgmt                                                    |
++-----------------------------------------------------------------------------------------+
+  Name                                                             : SDDC-DPortGroup-VM-Mgmt
+  ID                                                               : dvportgroup-25
+  Switch                                                           : platformlab-cl01-vds01
+  Binding                                                          : ephemeral
+  Ports                                                            : 10
+  Auto expand                                                      : false
+  VLAN /  typeName                                                 : VmwareDistributedVirtualSwitchVlanIdSpec
+  VLAN / inherited                                                 : false
+  VLAN / vlanId                                                    : 200
+  Security policy /  typeName                                      : DVSSecurityPolicy
+  Security policy / inherited                                      : true
+  Security policy / allowPromiscuous /  typeName                   : BoolPolicy
+  Security policy / allowPromiscuous / inherited                   : true
+  Security policy / allowPromiscuous / value                       : false
+  Security policy / macChanges /  typeName                         : BoolPolicy
+  Security policy / macChanges / inherited                         : true
+  Security policy / macChanges / value                             : false
+  Security policy / forgedTransmits /  typeName                    : BoolPolicy
+  Security policy / forgedTransmits / inherited                    : true
+  Security policy / forgedTransmits / value                        : false
+  Teaming policy /  typeName                                       : VmwareUplinkPortTeamingPolicy
+  Teaming policy / inherited                                       : false
+  Teaming policy / policy /  typeName                              : StringPolicy
+  Teaming policy / policy / inherited                              : false
+  Teaming policy / policy / value                                  : loadbalance_loadbased
+  Teaming policy / reversePolicy /  typeName                       : BoolPolicy
+  Teaming policy / reversePolicy / inherited                       : true
+  Teaming policy / reversePolicy / value                           : true
+  Teaming policy / notifySwitches /  typeName                      : BoolPolicy
+  Teaming policy / notifySwitches / inherited                      : true
+  Teaming policy / notifySwitches / value                          : true
+  Teaming policy / rollingOrder /  typeName                        : BoolPolicy
+  Teaming policy / rollingOrder / inherited                        : true
+  Teaming policy / rollingOrder / value                            : false
+  Teaming policy / failureCriteria /  typeName                     : DVSFailureCriteria
+  Teaming policy / failureCriteria / inherited                     : true
+  Teaming policy / failureCriteria / checkSpeed /  typeName        : StringPolicy
+  Teaming policy / failureCriteria / checkSpeed / inherited        : true
+  Teaming policy / failureCriteria / checkSpeed / value            : minimum
+  Teaming policy / failureCriteria / speed /  typeName             : IntPolicy
+  Teaming policy / failureCriteria / speed / inherited             : true
+  Teaming policy / failureCriteria / speed / value                 : 10
+  Teaming policy / failureCriteria / checkDuplex /  typeName       : BoolPolicy
+  Teaming policy / failureCriteria / checkDuplex / inherited       : true
+  Teaming policy / failureCriteria / checkDuplex / value           : false
+  Teaming policy / failureCriteria / fullDuplex /  typeName        : BoolPolicy
+  Teaming policy / failureCriteria / fullDuplex / inherited        : true
+  Teaming policy / failureCriteria / fullDuplex / value            : false
+  Teaming policy / failureCriteria / checkErrorPercent /  typeName : BoolPolicy
+  Teaming policy / failureCriteria / checkErrorPercent / inherited : true
+  Teaming policy / failureCriteria / checkErrorPercent / value     : false
+  Teaming policy / failureCriteria / percentage /  typeName        : IntPolicy
+  Teaming policy / failureCriteria / percentage / inherited        : true
+  Teaming policy / failureCriteria / percentage / value            : 0
+  Teaming policy / failureCriteria / checkBeacon /  typeName       : BoolPolicy
+  Teaming policy / failureCriteria / checkBeacon / inherited       : true
+  Teaming policy / failureCriteria / checkBeacon / value           : false
+  Teaming policy / uplinkPortOrder /  typeName                     : VMwareUplinkPortOrderPolicy
+  Teaming policy / uplinkPortOrder / inherited                     : false
+  Teaming policy / uplinkPortOrder / activeUplinkPort              : uplink0, uplink1
+  Blocked policy /  typeName                                       : BoolPolicy
+  Blocked policy / inherited                                       : true
+  Blocked policy / value                                           : false
+
++-----------------------------------------------------------------------------------------+
+| PORT GROUP - platformlab-cl01-vds01-pg-vsan                                             |
++-----------------------------------------------------------------------------------------+
+  Name                                                             : platformlab-cl01-vds01-pg-vsan
+  ID                                                               : dvportgroup-24
+  Switch                                                           : platformlab-cl01-vds01
+  Binding                                                          : earlyBinding
+  Ports                                                            : 8
+  Auto expand                                                      : true
+  VLAN /  typeName                                                 : VmwareDistributedVirtualSwitchVlanIdSpec
+  VLAN / inherited                                                 : false
+  VLAN / vlanId                                                    : 203
+  Security policy /  typeName                                      : DVSSecurityPolicy
+  Security policy / inherited                                      : true
+  Security policy / allowPromiscuous /  typeName                   : BoolPolicy
+  Security policy / allowPromiscuous / inherited                   : true
+  Security policy / allowPromiscuous / value                       : false
+  Security policy / macChanges /  typeName                         : BoolPolicy
+  Security policy / macChanges / inherited                         : true
+  Security policy / macChanges / value                             : false
+  Security policy / forgedTransmits /  typeName                    : BoolPolicy
+  Security policy / forgedTransmits / inherited                    : true
+  Security policy / forgedTransmits / value                        : false
+  Teaming policy /  typeName                                       : VmwareUplinkPortTeamingPolicy
+  Teaming policy / inherited                                       : false
+  Teaming policy / policy /  typeName                              : StringPolicy
+  Teaming policy / policy / inherited                              : false
+  Teaming policy / policy / value                                  : loadbalance_loadbased
+  Teaming policy / reversePolicy /  typeName                       : BoolPolicy
+  Teaming policy / reversePolicy / inherited                       : true
+  Teaming policy / reversePolicy / value                           : true
+  Teaming policy / notifySwitches /  typeName                      : BoolPolicy
+  Teaming policy / notifySwitches / inherited                      : true
+  Teaming policy / notifySwitches / value                          : true
+  Teaming policy / rollingOrder /  typeName                        : BoolPolicy
+  Teaming policy / rollingOrder / inherited                        : true
+  Teaming policy / rollingOrder / value                            : false
+  Teaming policy / failureCriteria /  typeName                     : DVSFailureCriteria
+  Teaming policy / failureCriteria / inherited                     : true
+  Teaming policy / failureCriteria / checkSpeed /  typeName        : StringPolicy
+  Teaming policy / failureCriteria / checkSpeed / inherited        : true
+  Teaming policy / failureCriteria / checkSpeed / value            : minimum
+  Teaming policy / failureCriteria / speed /  typeName             : IntPolicy
+  Teaming policy / failureCriteria / speed / inherited             : true
+  Teaming policy / failureCriteria / speed / value                 : 10
+  Teaming policy / failureCriteria / checkDuplex /  typeName       : BoolPolicy
+  Teaming policy / failureCriteria / checkDuplex / inherited       : true
+  Teaming policy / failureCriteria / checkDuplex / value           : false
+  Teaming policy / failureCriteria / fullDuplex /  typeName        : BoolPolicy
+  Teaming policy / failureCriteria / fullDuplex / inherited        : true
+  Teaming policy / failureCriteria / fullDuplex / value            : false
+  Teaming policy / failureCriteria / checkErrorPercent /  typeName : BoolPolicy
+  Teaming policy / failureCriteria / checkErrorPercent / inherited : true
+  Teaming policy / failureCriteria / checkErrorPercent / value     : false
+  Teaming policy / failureCriteria / percentage /  typeName        : IntPolicy
+  Teaming policy / failureCriteria / percentage / inherited        : true
+  Teaming policy / failureCriteria / percentage / value            : 0
+  Teaming policy / failureCriteria / checkBeacon /  typeName       : BoolPolicy
+  Teaming policy / failureCriteria / checkBeacon / inherited       : true
+  Teaming policy / failureCriteria / checkBeacon / value           : false
+  Teaming policy / uplinkPortOrder /  typeName                     : VMwareUplinkPortOrderPolicy
+  Teaming policy / uplinkPortOrder / inherited                     : false
+  Teaming policy / uplinkPortOrder / activeUplinkPort              : uplink0, uplink1
+  Blocked policy /  typeName                                       : BoolPolicy
+  Blocked policy / inherited                                       : true
+  Blocked policy / value                                           : false
+
++-----------------------------------------------------------------------------------------+
+| PORT GROUP - platformlab-cl01-vds01-pg-vmotion                                          |
++-----------------------------------------------------------------------------------------+
+  Name                                                             : platformlab-cl01-vds01-pg-vmotion
+  ID                                                               : dvportgroup-23
+  Switch                                                           : platformlab-cl01-vds01
+  Binding                                                          : earlyBinding
+  Ports                                                            : 8
+  Auto expand                                                      : true
+  VLAN /  typeName                                                 : VmwareDistributedVirtualSwitchVlanIdSpec
+  VLAN / inherited                                                 : false
+  VLAN / vlanId                                                    : 202
+  Security policy /  typeName                                      : DVSSecurityPolicy
+  Security policy / inherited                                      : true
+  Security policy / allowPromiscuous /  typeName                   : BoolPolicy
+  Security policy / allowPromiscuous / inherited                   : true
+  Security policy / allowPromiscuous / value                       : false
+  Security policy / macChanges /  typeName                         : BoolPolicy
+  Security policy / macChanges / inherited                         : true
+  Security policy / macChanges / value                             : false
+  Security policy / forgedTransmits /  typeName                    : BoolPolicy
+  Security policy / forgedTransmits / inherited                    : true
+  Security policy / forgedTransmits / value                        : false
+  Teaming policy /  typeName                                       : VmwareUplinkPortTeamingPolicy
+  Teaming policy / inherited                                       : false
+  Teaming policy / policy /  typeName                              : StringPolicy
+  Teaming policy / policy / inherited                              : false
+  Teaming policy / policy / value                                  : loadbalance_loadbased
+  Teaming policy / reversePolicy /  typeName                       : BoolPolicy
+  Teaming policy / reversePolicy / inherited                       : true
+  Teaming policy / reversePolicy / value                           : true
+  Teaming policy / notifySwitches /  typeName                      : BoolPolicy
+  Teaming policy / notifySwitches / inherited                      : true
+  Teaming policy / notifySwitches / value                          : true
+  Teaming policy / rollingOrder /  typeName                        : BoolPolicy
+  Teaming policy / rollingOrder / inherited                        : true
+  Teaming policy / rollingOrder / value                            : false
+  Teaming policy / failureCriteria /  typeName                     : DVSFailureCriteria
+  Teaming policy / failureCriteria / inherited                     : true
+  Teaming policy / failureCriteria / checkSpeed /  typeName        : StringPolicy
+  Teaming policy / failureCriteria / checkSpeed / inherited        : true
+  Teaming policy / failureCriteria / checkSpeed / value            : minimum
+  Teaming policy / failureCriteria / speed /  typeName             : IntPolicy
+  Teaming policy / failureCriteria / speed / inherited             : true
+  Teaming policy / failureCriteria / speed / value                 : 10
+  Teaming policy / failureCriteria / checkDuplex /  typeName       : BoolPolicy
+  Teaming policy / failureCriteria / checkDuplex / inherited       : true
+  Teaming policy / failureCriteria / checkDuplex / value           : false
+  Teaming policy / failureCriteria / fullDuplex /  typeName        : BoolPolicy
+  Teaming policy / failureCriteria / fullDuplex / inherited        : true
+  Teaming policy / failureCriteria / fullDuplex / value            : false
+  Teaming policy / failureCriteria / checkErrorPercent /  typeName : BoolPolicy
+  Teaming policy / failureCriteria / checkErrorPercent / inherited : true
+  Teaming policy / failureCriteria / checkErrorPercent / value     : false
+  Teaming policy / failureCriteria / percentage /  typeName        : IntPolicy
+  Teaming policy / failureCriteria / percentage / inherited        : true
+  Teaming policy / failureCriteria / percentage / value            : 0
+  Teaming policy / failureCriteria / checkBeacon /  typeName       : BoolPolicy
+  Teaming policy / failureCriteria / checkBeacon / inherited       : true
+  Teaming policy / failureCriteria / checkBeacon / value           : false
+  Teaming policy / uplinkPortOrder /  typeName                     : VMwareUplinkPortOrderPolicy
+  Teaming policy / uplinkPortOrder / inherited                     : false
+  Teaming policy / uplinkPortOrder / activeUplinkPort              : uplink0, uplink1
+  Blocked policy /  typeName                                       : BoolPolicy
+  Blocked policy / inherited                                       : true
+  Blocked policy / value                                           : false
+
++-----------------------------------------------------------------------------------------+
+| PORT GROUP - platformlab-cl01-vds01-pg-esx-mgmt                                         |
++-----------------------------------------------------------------------------------------+
+  Name                                                             : platformlab-cl01-vds01-pg-esx-mgmt
+  ID                                                               : dvportgroup-22
+  Switch                                                           : platformlab-cl01-vds01
+  Binding                                                          : ephemeral
+  Ports                                                            : 4
+  Auto expand                                                      : false
+  VLAN /  typeName                                                 : VmwareDistributedVirtualSwitchVlanIdSpec
+  VLAN / inherited                                                 : false
+  VLAN / vlanId                                                    : 200
+  Security policy /  typeName                                      : DVSSecurityPolicy
+  Security policy / inherited                                      : true
+  Security policy / allowPromiscuous /  typeName                   : BoolPolicy
+  Security policy / allowPromiscuous / inherited                   : true
+  Security policy / allowPromiscuous / value                       : false
+  Security policy / macChanges /  typeName                         : BoolPolicy
+  Security policy / macChanges / inherited                         : true
+  Security policy / macChanges / value                             : false
+  Security policy / forgedTransmits /  typeName                    : BoolPolicy
+  Security policy / forgedTransmits / inherited                    : true
+  Security policy / forgedTransmits / value                        : false
+  Teaming policy /  typeName                                       : VmwareUplinkPortTeamingPolicy
+  Teaming policy / inherited                                       : false
+  Teaming policy / policy /  typeName                              : StringPolicy
+  Teaming policy / policy / inherited                              : false
+  Teaming policy / policy / value                                  : loadbalance_loadbased
+  Teaming policy / reversePolicy /  typeName                       : BoolPolicy
+  Teaming policy / reversePolicy / inherited                       : true
+  Teaming policy / reversePolicy / value                           : true
+  Teaming policy / notifySwitches /  typeName                      : BoolPolicy
+  Teaming policy / notifySwitches / inherited                      : true
+  Teaming policy / notifySwitches / value                          : true
+  Teaming policy / rollingOrder /  typeName                        : BoolPolicy
+  Teaming policy / rollingOrder / inherited                        : true
+  Teaming policy / rollingOrder / value                            : false
+  Teaming policy / failureCriteria /  typeName                     : DVSFailureCriteria
+  Teaming policy / failureCriteria / inherited                     : true
+  Teaming policy / failureCriteria / checkSpeed /  typeName        : StringPolicy
+  Teaming policy / failureCriteria / checkSpeed / inherited        : true
+  Teaming policy / failureCriteria / checkSpeed / value            : minimum
+  Teaming policy / failureCriteria / speed /  typeName             : IntPolicy
+  Teaming policy / failureCriteria / speed / inherited             : true
+  Teaming policy / failureCriteria / speed / value                 : 10
+  Teaming policy / failureCriteria / checkDuplex /  typeName       : BoolPolicy
+  Teaming policy / failureCriteria / checkDuplex / inherited       : true
+  Teaming policy / failureCriteria / checkDuplex / value           : false
+  Teaming policy / failureCriteria / fullDuplex /  typeName        : BoolPolicy
+  Teaming policy / failureCriteria / fullDuplex / inherited        : true
+  Teaming policy / failureCriteria / fullDuplex / value            : false
+  Teaming policy / failureCriteria / checkErrorPercent /  typeName : BoolPolicy
+  Teaming policy / failureCriteria / checkErrorPercent / inherited : true
+  Teaming policy / failureCriteria / checkErrorPercent / value     : false
+  Teaming policy / failureCriteria / percentage /  typeName        : IntPolicy
+  Teaming policy / failureCriteria / percentage / inherited        : true
+  Teaming policy / failureCriteria / percentage / value            : 0
+  Teaming policy / failureCriteria / checkBeacon /  typeName       : BoolPolicy
+  Teaming policy / failureCriteria / checkBeacon / inherited       : true
+  Teaming policy / failureCriteria / checkBeacon / value           : false
+  Teaming policy / uplinkPortOrder /  typeName                     : VMwareUplinkPortOrderPolicy
+  Teaming policy / uplinkPortOrder / inherited                     : false
+  Teaming policy / uplinkPortOrder / activeUplinkPort              : uplink0, uplink1
+  Blocked policy /  typeName                                       : BoolPolicy
+  Blocked policy / inherited                                       : true
+  Blocked policy / value                                           : false
+
++-----------------------------------------------------------------------------------------+
+| PORT GROUP - platformlab-cl01-DVUplinks-20                                              |
++-----------------------------------------------------------------------------------------+
+  Name                                                             : platformlab-cl01-DVUplinks-20
+  ID                                                               : dvportgroup-21
+  Switch                                                           : platformlab-cl01-vds01
+  Binding                                                          : earlyBinding
+  Ports                                                            : 8
+  Auto expand                                                      : false
+  VLAN /  typeName                                                 : VmwareDistributedVirtualSwitchTrunkVlanSpec
+  VLAN / inherited                                                 : false
+  VLAN / vlanId 1 /  typeName                                      : NumericRange
+  VLAN / vlanId 1 / start                                          : 0
+  VLAN / vlanId 1 / end                                            : 4094
+  Security policy /  typeName                                      : DVSSecurityPolicy
+  Security policy / inherited                                      : false
+  Security policy / allowPromiscuous /  typeName                   : BoolPolicy
+  Security policy / allowPromiscuous / inherited                   : false
+  Security policy / allowPromiscuous / value                       : false
+  Security policy / macChanges /  typeName                         : BoolPolicy
+  Security policy / macChanges / inherited                         : false
+  Security policy / macChanges / value                             : false
+  Security policy / forgedTransmits /  typeName                    : BoolPolicy
+  Security policy / forgedTransmits / inherited                    : false
+  Security policy / forgedTransmits / value                        : true
+  Teaming policy /  typeName                                       : VmwareUplinkPortTeamingPolicy
+  Teaming policy / inherited                                       : false
+  Teaming policy / policy /  typeName                              : StringPolicy
+  Teaming policy / policy / inherited                              : false
+  Teaming policy / policy / value                                  : loadbalance_srcid
+  Teaming policy / reversePolicy /  typeName                       : BoolPolicy
+  Teaming policy / reversePolicy / inherited                       : false
+  Teaming policy / reversePolicy / value                           : true
+  Teaming policy / notifySwitches /  typeName                      : BoolPolicy
+  Teaming policy / notifySwitches / inherited                      : false
+  Teaming policy / notifySwitches / value                          : true
+  Teaming policy / rollingOrder /  typeName                        : BoolPolicy
+  Teaming policy / rollingOrder / inherited                        : false
+  Teaming policy / rollingOrder / value                            : false
+  Teaming policy / failureCriteria /  typeName                     : DVSFailureCriteria
+  Teaming policy / failureCriteria / inherited                     : false
+  Teaming policy / failureCriteria / checkSpeed /  typeName        : StringPolicy
+  Teaming policy / failureCriteria / checkSpeed / inherited        : false
+  Teaming policy / failureCriteria / checkSpeed / value            : minimum
+  Teaming policy / failureCriteria / speed /  typeName             : IntPolicy
+  Teaming policy / failureCriteria / speed / inherited             : false
+  Teaming policy / failureCriteria / speed / value                 : 10
+  Teaming policy / failureCriteria / checkDuplex /  typeName       : BoolPolicy
+  Teaming policy / failureCriteria / checkDuplex / inherited       : false
+  Teaming policy / failureCriteria / checkDuplex / value           : false
+  Teaming policy / failureCriteria / fullDuplex /  typeName        : BoolPolicy
+  Teaming policy / failureCriteria / fullDuplex / inherited        : false
+  Teaming policy / failureCriteria / fullDuplex / value            : false
+  Teaming policy / failureCriteria / checkErrorPercent /  typeName : BoolPolicy
+  Teaming policy / failureCriteria / checkErrorPercent / inherited : false
+  Teaming policy / failureCriteria / checkErrorPercent / value     : false
+  Teaming policy / failureCriteria / percentage /  typeName        : IntPolicy
+  Teaming policy / failureCriteria / percentage / inherited        : false
+  Teaming policy / failureCriteria / percentage / value            : 0
+  Teaming policy / failureCriteria / checkBeacon /  typeName       : BoolPolicy
+  Teaming policy / failureCriteria / checkBeacon / inherited       : false
+  Teaming policy / failureCriteria / checkBeacon / value           : false
+  Teaming policy / uplinkPortOrder /  typeName                     : VMwareUplinkPortOrderPolicy
+  Teaming policy / uplinkPortOrder / inherited                     : false
+  Blocked policy /  typeName                                       : BoolPolicy
+  Blocked policy / inherited                                       : false
+  Blocked policy / value                                           : false
+
++-----------------------------------------------------------------------------------------+
+| REPORT STATUS                                                                           |
++-----------------------------------------------------------------------------------------+
+Completed.

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "vlan195-vks-management",
+    "vlan_id": 195,
+    "observed": [],
+    "status": "MISSING"
+  },
+  {
+    "name": "vlan196-vks-workload",
+    "vlan_id": 196,
+    "observed": [],
+    "status": "MISSING"
+  },
+  {
+    "name": "vlan197-vks-virtualserver",
+    "vlan_id": 197,
+    "observed": [],
+    "status": "MISSING"
+  }
+]

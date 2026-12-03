@@ -1,0 +1,11 @@
+DELETE /orgs/default/projects/default/vpc-connectivity-profiles/mgmt-vpc-centralized
+
+200
+{
+  "resource_type": "VpcConnectivityProfile",
+  "external_ip_blocks": [],
+  "private_tgw_ip_blocks": []
+}
+
+HTTP 200
+Named profile removed; lab block references cleared from the preserved default profile.

@@ -1,0 +1,770 @@
+{
+  "version": 4,
+  "terraform_version": "1.16.6",
+  "serial": 49,
+  "lineage": "892a2f60-cd96-3ab5-2302-ed79b8124180",
+  "outputs": {},
+  "resources": [
+    {
+      "mode": "data",
+      "type": "nsxt_compute_manager",
+      "name": "vcenter",
+      "provider": "provider[\"registry.terraform.io/vmware/nsxt\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "description": "",
+            "display_name": "mgmt-vcsa.platformlab.vcf",
+            "id": "0824d935-5bbb-4f3d-8106-e168513ea707",
+            "server": "mgmt-vcsa.platformlab.vcf"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "nsxt_policy_edge_high_availability_profile",
+      "name": "vna",
+      "provider": "provider[\"registry.terraform.io/vmware/nsxt\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "description": "",
+            "display_name": "default-vna-cluster-high-availability-profile",
+            "id": "019a9fc9-f1ab-76b9-b515-d73348fdf2fe",
+            "path": "/infra/sites/default/enforcement-points/default/edge-cluster-high-availability-profiles/019a9fc9-f1ab-76b9-b515-d73348fdf2fe",
+            "site_path": "/infra/sites/default",
+            "unique_id": "019a9fc9-f1ab-76b9-b515-d73348fdf2fe"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "nsxt_policy_network_span",
+      "name": "gateway",
+      "provider": "provider[\"registry.terraform.io/vmware/nsxt\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "description": "System default span includes both vc clusters and standalone hosts",
+            "display_name": "Default Span",
+            "id": "default--a146454b-56d7-448f-9ccf-3d623566693b",
+            "is_default": true,
+            "path": "/infra/network-spans/default--a146454b-56d7-448f-9ccf-3d623566693b"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "nsxt_policy_project",
+      "name": "gateway",
+      "provider": "provider[\"registry.terraform.io/vmware/nsxt\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "description": "Default space for the administrator to manage networking and security configurations. It also allows to create configurations applying to user defined Projects.",
+            "display_name": "Default",
+            "external_ipv4_blocks": [],
+            "id": "default",
+            "path": "/orgs/default/projects/default",
+            "short_id": null,
+            "site_info": [],
+            "tier0_gateway_paths": []
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "nsxt_policy_transport_zone",
+      "name": "overlay",
+      "provider": "provider[\"registry.terraform.io/vmware/nsxt\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "description": "",
+            "display_name": "LAB-TZ-OVERLAY",
+            "id": "9525f7a4-3daf-40c1-89db-4b0663354c84",
+            "is_default": true,
+            "path": "/infra/sites/default/enforcement-points/default/transport-zones/9525f7a4-3daf-40c1-89db-4b0663354c84",
+            "realized_id": "2b5e2162-273b-4968-9793-0780f875f15d",
+            "site_path": null,
+            "transport_type": "OVERLAY_BACKED"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "nsxt_policy_virtual_network_appliance_realization",
+      "name": "node",
+      "provider": "provider[\"registry.terraform.io/vmware/nsxt\"]",
+      "instances": [
+        {
+          "index_key": "mgmt-nsx-vna01.platformlab.vcf",
+          "schema_version": 0,
+          "attributes": {
+            "delay": 1,
+            "id": "d7035044-a172-43ba-b658-9a91741e30a2",
+            "path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances/3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a",
+            "state": "SUCCESS",
+            "timeout": 1800
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        },
+        {
+          "index_key": "mgmt-nsx-vna02.platformlab.vcf",
+          "schema_version": 0,
+          "attributes": {
+            "delay": 1,
+            "id": "fe1113d8-a87c-4b07-92a2-48d1bee2d018",
+            "path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances/514b0b07-d429-5652-97ae-ad76213dfb75",
+            "state": "SUCCESS",
+            "timeout": 1800
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "vsphere_compute_cluster",
+      "name": "placement",
+      "provider": "provider[\"registry.terraform.io/vmware/vsphere\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "datacenter_id": "datacenter-3",
+            "id": "domain-c9",
+            "name": "platformlab-cl01",
+            "resource_pool_id": "resgroup-10"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "vsphere_datacenter",
+      "name": "placement",
+      "provider": "provider[\"registry.terraform.io/vmware/vsphere\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "datacenter-3",
+            "name": "platformlab-dc01",
+            "virtual_machines": [
+              "beta",
+              "license",
+              "mgmt-nsx01",
+              "mgmt-vcsa",
+              "ops",
+              "ops-cp",
+              "sddc",
+              "vcf-services-runtime-template-9.1.1.0.25714471",
+              "vcfsr-4nl44",
+              "vcfsr-g7dq8",
+              "vcfsr-r54pw"
+            ]
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "vsphere_datastore",
+      "name": "placement",
+      "provider": "provider[\"registry.terraform.io/vmware/vsphere\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "datacenter_id": "datacenter-3",
+            "id": "datastore-16",
+            "name": "platformlab-cl01-ds-vsan01",
+            "stats": {
+              "capacity": "8001310162944",
+              "free": "6512519357948"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "vsphere_network",
+      "name": "management",
+      "provider": "provider[\"registry.terraform.io/vmware/vsphere\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "datacenter_id": "datacenter-3",
+            "distributed_virtual_switch_uuid": null,
+            "filter": null,
+            "id": "dvportgroup-25",
+            "name": "SDDC-DPortGroup-VM-Mgmt",
+            "retry_interval": 500,
+            "retry_timeout": 0,
+            "type": "DistributedVirtualPortgroup",
+            "vpc_id": null,
+            "vpc_project_id": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "nsxt_policy_distributed_vlan_connection",
+      "name": "external",
+      "provider": "provider[\"registry.terraform.io/vmware/nsxt\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "associated_ip_block_paths": null,
+            "description": "",
+            "display_name": "distributed-vlan-connection-208",
+            "gateway_addresses": [
+              "192.168.208.1/24"
+            ],
+            "id": "9dc1104a-8f3b-417c-b95f-138d84d3ff9c",
+            "nsx_id": "9dc1104a-8f3b-417c-b95f-138d84d3ff9c",
+            "path": "/infra/distributed-vlan-connections/9dc1104a-8f3b-417c-b95f-138d84d3ff9c",
+            "revision": 0,
+            "subnet_extension_connection": "DISABLED",
+            "tag": [],
+            "vlan_id": 208
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "nsxt_policy_ip_block",
+      "name": "external",
+      "provider": "provider[\"registry.terraform.io/vmware/nsxt\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "cidr": null,
+            "cidrs": [
+              "192.168.208.0/24"
+            ],
+            "context": [],
+            "description": "",
+            "display_name": "mgmt-vpc-external",
+            "excluded_ips": [],
+            "id": "mgmt-vpc-external",
+            "nsx_id": "mgmt-vpc-external",
+            "path": "/infra/ip-blocks/mgmt-vpc-external",
+            "range": [],
+            "revision": 0,
+            "subnet_exclusive": false,
+            "tag": [],
+            "visibility": "EXTERNAL"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "nsxt_policy_ip_block",
+      "name": "private",
+      "provider": "provider[\"registry.terraform.io/vmware/nsxt\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "cidr": null,
+            "cidrs": [
+              "172.21.0.0/16"
+            ],
+            "context": [],
+            "description": "",
+            "display_name": "mgmt-vpc-private-trgw",
+            "excluded_ips": [],
+            "id": "mgmt-vpc-private-trgw",
+            "nsx_id": "mgmt-vpc-private-trgw",
+            "path": "/infra/ip-blocks/mgmt-vpc-private-trgw",
+            "range": [],
+            "revision": 0,
+            "subnet_exclusive": false,
+            "tag": [],
+            "visibility": "PRIVATE"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "nsxt_policy_transit_gateway",
+      "name": "distributed",
+      "provider": "provider[\"registry.terraform.io/vmware/nsxt\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "centralized_config": [],
+            "context": [
+              {
+                "project_id": "default"
+              }
+            ],
+            "description": "",
+            "display_name": "Distributed TGW",
+            "id": "5406b5de-1255-44bf-a893-23483934b0f6",
+            "nsx_id": "5406b5de-1255-44bf-a893-23483934b0f6",
+            "path": "/orgs/default/projects/default/transit-gateways/5406b5de-1255-44bf-a893-23483934b0f6",
+            "revision": 0,
+            "span": [
+              {
+                "cluster_based_span": [
+                  {
+                    "span_path": "/infra/network-spans/default--a146454b-56d7-448f-9ccf-3d623566693b"
+                  }
+                ],
+                "zone_based_span": []
+              }
+            ],
+            "tag": [],
+            "transit_subnets": [
+              "100.64.0.0/21"
+            ]
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "data.nsxt_policy_network_span.gateway",
+            "data.nsxt_policy_project.gateway"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "nsxt_policy_transit_gateway_attachment",
+      "name": "external",
+      "provider": "provider[\"registry.terraform.io/vmware/nsxt\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "connection_path": "/infra/distributed-vlan-connections/9dc1104a-8f3b-417c-b95f-138d84d3ff9c",
+            "description": "",
+            "display_name": "distributed-vlan-connection-208",
+            "id": "fc4564aa-c68b-46e0-82f1-39f90be04fd6",
+            "nsx_id": "fc4564aa-c68b-46e0-82f1-39f90be04fd6",
+            "parent_path": "/orgs/default/projects/default/transit-gateways/5406b5de-1255-44bf-a893-23483934b0f6",
+            "path": "/orgs/default/projects/default/transit-gateways/5406b5de-1255-44bf-a893-23483934b0f6/attachments/fc4564aa-c68b-46e0-82f1-39f90be04fd6",
+            "revision": 0,
+            "tag": []
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "data.nsxt_policy_network_span.gateway",
+            "data.nsxt_policy_project.gateway",
+            "nsxt_policy_distributed_vlan_connection.external",
+            "nsxt_policy_transit_gateway.distributed"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "nsxt_policy_virtual_network_appliance_cluster",
+      "name": "vna",
+      "provider": "provider[\"registry.terraform.io/vmware/nsxt\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "advanced_configuration": [
+              {
+                "core_allocation_profile": "",
+                "high_availability_profile": "/infra/sites/default/enforcement-points/default/edge-cluster-high-availability-profiles/019a9fc9-f1ab-76b9-b515-d73348fdf2fe",
+                "overlay_transport_zone_path": "/infra/sites/default/enforcement-points/default/transport-zones/9525f7a4-3daf-40c1-89db-4b0663354c84"
+              }
+            ],
+            "appliance_form_factor": "LARGE",
+            "appliance_type": "VirtualNetworkAppliance",
+            "description": "",
+            "display_name": "vna-cl01",
+            "enforcement_point": "default",
+            "id": "314bcfb5-89fd-41c4-96de-cdc291602c39",
+            "nsx_id": "314bcfb5-89fd-41c4-96de-cdc291602c39",
+            "password_managed_by_vcf": true,
+            "path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39",
+            "revision": 0,
+            "service_type": "VPC_SERVICES",
+            "site_path": "/infra/sites/default",
+            "tag": []
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "data.nsxt_policy_edge_high_availability_profile.vna",
+            "data.nsxt_policy_transport_zone.overlay"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "restapi_object",
+      "name": "distributed_profile",
+      "provider": "provider[\"registry.terraform.io/mastercard/restapi\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "api_data": {
+              "_create_time": "1.795544583583e+12",
+              "_create_user": "admin",
+              "_last_modified_time": "1.795544583583e+12",
+              "_last_modified_user": "admin",
+              "_protection": "NOT_PROTECTED",
+              "_revision": "0",
+              "_system_owned": "false",
+              "display_name": "distributed-tgw-connectivity-profile",
+              "external_ip_blocks": "[/infra/ip-blocks/mgmt-vpc-external]",
+              "id": "distributed-tgw-connectivity-profile",
+              "is_default": "false",
+              "marked_for_delete": "false",
+              "overridden": "false",
+              "owner_id": "a146454b-56d7-448f-9ccf-3d623566693b",
+              "parent_path": "/orgs/default/projects/default",
+              "path": "/orgs/default/projects/default/vpc-connectivity-profiles/distributed-tgw-connectivity-profile",
+              "private_tgw_ip_blocks": "[/infra/ip-blocks/mgmt-vpc-private-trgw]",
+              "realization_id": "53f4672a-fbed-460d-9d63-fbd70e3c165c",
+              "relative_path": "distributed-tgw-connectivity-profile",
+              "remote_path": "",
+              "resource_type": "VpcConnectivityProfile",
+              "service_gateway": "map[edge_cluster_paths:[/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39] enable:true nat_config:map[auto_snat_ip_block:/infra/ip-blocks/mgmt-vpc-external enable_default_snat:true]]",
+              "transit_gateway_path": "/orgs/default/projects/default/transit-gateways/5406b5de-1255-44bf-a893-23483934b0f6",
+              "unique_id": "53f4672a-fbed-460d-9d63-fbd70e3c165c"
+            },
+            "api_response": "{\n  \"is_default\" : false,\n  \"transit_gateway_path\" : \"/orgs/default/projects/default/transit-gateways/5406b5de-1255-44bf-a893-23483934b0f6\",\n  \"external_ip_blocks\" : [ \"/infra/ip-blocks/mgmt-vpc-external\" ],\n  \"private_tgw_ip_blocks\" : [ \"/infra/ip-blocks/mgmt-vpc-private-trgw\" ],\n  \"service_gateway\" : {\n    \"enable\" : true,\n    \"nat_config\" : {\n      \"enable_default_snat\" : true,\n      \"auto_snat_ip_block\" : \"/infra/ip-blocks/mgmt-vpc-external\"\n    },\n    \"edge_cluster_paths\" : [ \"/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39\" ]\n  },\n  \"resource_type\" : \"VpcConnectivityProfile\",\n  \"id\" : \"distributed-tgw-connectivity-profile\",\n  \"display_name\" : \"distributed-tgw-connectivity-profile\",\n  \"path\" : \"/orgs/default/projects/default/vpc-connectivity-profiles/distributed-tgw-connectivity-profile\",\n  \"relative_path\" : \"distributed-tgw-connectivity-profile\",\n  \"parent_path\" : \"/orgs/default/projects/default\",\n  \"remote_path\" : \"\",\n  \"unique_id\" : \"53f4672a-fbed-460d-9d63-fbd70e3c165c\",\n  \"realization_id\" : \"53f4672a-fbed-460d-9d63-fbd70e3c165c\",\n  \"owner_id\" : \"a146454b-56d7-448f-9ccf-3d623566693b\",\n  \"marked_for_delete\" : false,\n  \"overridden\" : false,\n  \"_system_owned\" : false,\n  \"_protection\" : \"NOT_PROTECTED\",\n  \"_create_time\" : 1795544583583,\n  \"_create_user\" : \"admin\",\n  \"_last_modified_time\" : 1795544583583,\n  \"_last_modified_user\" : \"admin\",\n  \"_revision\" : 0\n}",
+            "create_method": "PATCH",
+            "create_path": "/orgs/default/projects/default/vpc-connectivity-profiles/{id}",
+            "create_response": "{\n  \"is_default\" : false,\n  \"transit_gateway_path\" : \"/orgs/default/projects/default/transit-gateways/5406b5de-1255-44bf-a893-23483934b0f6\",\n  \"external_ip_blocks\" : [ \"/infra/ip-blocks/mgmt-vpc-external\" ],\n  \"private_tgw_ip_blocks\" : [ \"/infra/ip-blocks/mgmt-vpc-private-trgw\" ],\n  \"service_gateway\" : {\n    \"enable\" : true,\n    \"nat_config\" : {\n      \"enable_default_snat\" : true,\n      \"auto_snat_ip_block\" : \"/infra/ip-blocks/mgmt-vpc-external\"\n    },\n    \"edge_cluster_paths\" : [ \"/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39\" ]\n  },\n  \"resource_type\" : \"VpcConnectivityProfile\",\n  \"id\" : \"distributed-tgw-connectivity-profile\",\n  \"display_name\" : \"distributed-tgw-connectivity-profile\",\n  \"path\" : \"/orgs/default/projects/default/vpc-connectivity-profiles/distributed-tgw-connectivity-profile\",\n  \"relative_path\" : \"distributed-tgw-connectivity-profile\",\n  \"parent_path\" : \"/orgs/default/projects/default\",\n  \"remote_path\" : \"\",\n  \"unique_id\" : \"53f4672a-fbed-460d-9d63-fbd70e3c165c\",\n  \"realization_id\" : \"53f4672a-fbed-460d-9d63-fbd70e3c165c\",\n  \"owner_id\" : \"a146454b-56d7-448f-9ccf-3d623566693b\",\n  \"marked_for_delete\" : false,\n  \"overridden\" : false,\n  \"_system_owned\" : false,\n  \"_protection\" : \"NOT_PROTECTED\",\n  \"_create_time\" : 1795544583583,\n  \"_create_user\" : \"admin\",\n  \"_last_modified_time\" : 1795544583583,\n  \"_last_modified_user\" : \"admin\",\n  \"_revision\" : 0\n}",
+            "data": "{\"display_name\":\"distributed-tgw-connectivity-profile\",\"external_ip_blocks\":[\"/infra/ip-blocks/mgmt-vpc-external\"],\"id\":\"distributed-tgw-connectivity-profile\",\"private_tgw_ip_blocks\":[\"/infra/ip-blocks/mgmt-vpc-private-trgw\"],\"resource_type\":\"VpcConnectivityProfile\",\"service_gateway\":{\"edge_cluster_paths\":[\"/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39\"],\"enable\":true,\"nat_config\":{\"auto_snat_ip_block\":\"/infra/ip-blocks/mgmt-vpc-external\",\"enable_default_snat\":true}},\"transit_gateway_path\":\"/orgs/default/projects/default/transit-gateways/5406b5de-1255-44bf-a893-23483934b0f6\"}",
+            "debug": null,
+            "destroy_data": null,
+            "destroy_method": null,
+            "destroy_path": null,
+            "force_new": null,
+            "id": "distributed-tgw-connectivity-profile",
+            "id_attribute": null,
+            "ignore_all_server_changes": false,
+            "ignore_changes_to": null,
+            "object_id": "distributed-tgw-connectivity-profile",
+            "path": "/orgs/default/projects/default/vpc-connectivity-profiles",
+            "query_string": null,
+            "read_data": null,
+            "read_method": null,
+            "read_path": null,
+            "read_search": null,
+            "update_data": null,
+            "update_method": "PATCH",
+            "update_path": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "data.nsxt_compute_manager.vcenter",
+            "data.nsxt_policy_edge_high_availability_profile.vna",
+            "data.nsxt_policy_network_span.gateway",
+            "data.nsxt_policy_project.gateway",
+            "data.nsxt_policy_transport_zone.overlay",
+            "data.nsxt_policy_virtual_network_appliance_realization.node",
+            "data.vsphere_compute_cluster.placement",
+            "data.vsphere_datacenter.placement",
+            "data.vsphere_datastore.placement",
+            "data.vsphere_network.management",
+            "nsxt_policy_distributed_vlan_connection.external",
+            "nsxt_policy_ip_block.external",
+            "nsxt_policy_ip_block.private",
+            "nsxt_policy_transit_gateway.distributed",
+            "nsxt_policy_transit_gateway_attachment.external",
+            "nsxt_policy_virtual_network_appliance_cluster.vna",
+            "restapi_object.node",
+            "terraform_data.node_id"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "restapi_object",
+      "name": "node",
+      "provider": "provider[\"registry.terraform.io/mastercard/restapi\"]",
+      "instances": [
+        {
+          "index_key": "mgmt-nsx-vna01.platformlab.vcf",
+          "schema_version": 0,
+          "attributes": {
+            "api_data": {
+              "_create_time": "1.795544205668e+12",
+              "_create_user": "admin",
+              "_last_modified_time": "1.795544205668e+12",
+              "_last_modified_user": "admin",
+              "_protection": "NOT_PROTECTED",
+              "_revision": "0",
+              "_system_owned": "false",
+              "credentials": "map[audit_username:audit cli_username:admin]",
+              "display_name": "mgmt-nsx-vna01",
+              "failure_domain_path": "/infra/sites/default/enforcement-points/default/failure-domains/4fc1e3b0-1cd4-4339-86c8-f76baddbaafb",
+              "hostname": "mgmt-nsx-vna01.platformlab.vcf",
+              "id": "3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a",
+              "management_interface": "map[ip_assignment_specs:[map[default_gateway:[192.168.200.1] ip_assignment_type:StaticIpv4 management_port_subnets:[map[ip_addresses:[192.168.200.47] prefix_length:24]]]] network_id:dvportgroup-25]",
+              "marked_for_delete": "false",
+              "overridden": "false",
+              "owner_id": "a146454b-56d7-448f-9ccf-3d623566693b",
+              "parent_path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39",
+              "path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances/3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a",
+              "realization_id": "950bac02-338d-4a50-bae0-ad32e72df0a9",
+              "relative_path": "3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a",
+              "remote_path": "",
+              "resource_type": "VirtualNetworkAppliance",
+              "unique_id": "950bac02-338d-4a50-bae0-ad32e72df0a9",
+              "vm_deployment_config": "map[cluster_or_resource_pool_id:domain-c9 compute_manager_id:0824d935-5bbb-4f3d-8106-e168513ea707 datastore_id:datastore-16 reservation_info:map[cpu_reservation:map[reservation_in_shares:HIGH_PRIORITY] memory_reservation:map[reservation_percentage:100]]]"
+            },
+            "api_response": "{\n  \"failure_domain_path\" : \"/infra/sites/default/enforcement-points/default/failure-domains/4fc1e3b0-1cd4-4339-86c8-f76baddbaafb\",\n  \"hostname\" : \"mgmt-nsx-vna01.platformlab.vcf\",\n  \"vm_deployment_config\" : {\n    \"compute_manager_id\" : \"0824d935-5bbb-4f3d-8106-e168513ea707\",\n    \"cluster_or_resource_pool_id\" : \"domain-c9\",\n    \"datastore_id\" : \"datastore-16\",\n    \"reservation_info\" : {\n      \"memory_reservation\" : {\n        \"reservation_percentage\" : 100\n      },\n      \"cpu_reservation\" : {\n        \"reservation_in_shares\" : \"HIGH_PRIORITY\"\n      }\n    }\n  },\n  \"management_interface\" : {\n    \"ip_assignment_specs\" : [ {\n      \"management_port_subnets\" : [ {\n        \"ip_addresses\" : [ \"192.168.200.47\" ],\n        \"prefix_length\" : 24\n      } ],\n      \"default_gateway\" : [ \"192.168.200.1\" ],\n      \"ip_assignment_type\" : \"StaticIpv4\"\n    } ],\n    \"network_id\" : \"dvportgroup-25\"\n  },\n  \"credentials\" : {\n    \"cli_username\" : \"admin\",\n    \"audit_username\" : \"audit\"\n  },\n  \"resource_type\" : \"VirtualNetworkAppliance\",\n  \"id\" : \"3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a\",\n  \"display_name\" : \"mgmt-nsx-vna01\",\n  \"path\" : \"/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances/3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a\",\n  \"relative_path\" : \"3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a\",\n  \"parent_path\" : \"/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39\",\n  \"remote_path\" : \"\",\n  \"unique_id\" : \"950bac02-338d-4a50-bae0-ad32e72df0a9\",\n  \"realization_id\" : \"950bac02-338d-4a50-bae0-ad32e72df0a9\",\n  \"owner_id\" : \"a146454b-56d7-448f-9ccf-3d623566693b\",\n  \"marked_for_delete\" : false,\n  \"overridden\" : false,\n  \"_system_owned\" : false,\n  \"_protection\" : \"NOT_PROTECTED\",\n  \"_create_time\" : 1795544205668,\n  \"_create_user\" : \"admin\",\n  \"_last_modified_time\" : 1795544205668,\n  \"_last_modified_user\" : \"admin\",\n  \"_revision\" : 0\n}",
+            "create_method": "PATCH",
+            "create_path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances/{id}",
+            "create_response": "{\n  \"failure_domain_path\" : \"/infra/sites/default/enforcement-points/default/failure-domains/4fc1e3b0-1cd4-4339-86c8-f76baddbaafb\",\n  \"hostname\" : \"mgmt-nsx-vna01.platformlab.vcf\",\n  \"vm_deployment_config\" : {\n    \"compute_manager_id\" : \"0824d935-5bbb-4f3d-8106-e168513ea707\",\n    \"cluster_or_resource_pool_id\" : \"domain-c9\",\n    \"datastore_id\" : \"datastore-16\",\n    \"reservation_info\" : {\n      \"memory_reservation\" : {\n        \"reservation_percentage\" : 100\n      },\n      \"cpu_reservation\" : {\n        \"reservation_in_shares\" : \"HIGH_PRIORITY\"\n      }\n    }\n  },\n  \"management_interface\" : {\n    \"ip_assignment_specs\" : [ {\n      \"management_port_subnets\" : [ {\n        \"ip_addresses\" : [ \"192.168.200.47\" ],\n        \"prefix_length\" : 24\n      } ],\n      \"default_gateway\" : [ \"192.168.200.1\" ],\n      \"ip_assignment_type\" : \"StaticIpv4\"\n    } ],\n    \"network_id\" : \"dvportgroup-25\"\n  },\n  \"credentials\" : {\n    \"cli_username\" : \"admin\",\n    \"audit_username\" : \"audit\"\n  },\n  \"resource_type\" : \"VirtualNetworkAppliance\",\n  \"id\" : \"3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a\",\n  \"display_name\" : \"mgmt-nsx-vna01\",\n  \"path\" : \"/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances/3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a\",\n  \"relative_path\" : \"3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a\",\n  \"parent_path\" : \"/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39\",\n  \"remote_path\" : \"\",\n  \"unique_id\" : \"950bac02-338d-4a50-bae0-ad32e72df0a9\",\n  \"realization_id\" : \"950bac02-338d-4a50-bae0-ad32e72df0a9\",\n  \"owner_id\" : \"a146454b-56d7-448f-9ccf-3d623566693b\",\n  \"marked_for_delete\" : false,\n  \"overridden\" : false,\n  \"_system_owned\" : false,\n  \"_protection\" : \"NOT_PROTECTED\",\n  \"_create_time\" : 1795544205668,\n  \"_create_user\" : \"admin\",\n  \"_last_modified_time\" : 1795544205668,\n  \"_last_modified_user\" : \"admin\",\n  \"_revision\" : 0\n}",
+            "data": "{\"display_name\":\"mgmt-nsx-vna01\",\"hostname\":\"mgmt-nsx-vna01.platformlab.vcf\",\"id\":\"3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a\",\"management_interface\":{\"ip_assignment_specs\":[{\"default_gateway\":[\"192.168.200.1\"],\"ip_assignment_type\":\"StaticIpv4\",\"management_port_subnets\":[{\"ip_addresses\":[\"192.168.200.47\"],\"prefix_length\":24}]}],\"network_id\":\"dvportgroup-25\"},\"resource_type\":\"VirtualNetworkAppliance\",\"vm_deployment_config\":{\"cluster_or_resource_pool_id\":\"domain-c9\",\"compute_manager_id\":\"0824d935-5bbb-4f3d-8106-e168513ea707\",\"datastore_id\":\"datastore-16\",\"reservation_info\":{\"cpu_reservation\":{\"reservation_in_shares\":\"HIGH_PRIORITY\"},\"memory_reservation\":{\"reservation_percentage\":100}}}}",
+            "debug": null,
+            "destroy_data": null,
+            "destroy_method": null,
+            "destroy_path": null,
+            "force_new": null,
+            "id": "3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a",
+            "id_attribute": null,
+            "ignore_all_server_changes": false,
+            "ignore_changes_to": null,
+            "object_id": "3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a",
+            "path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances",
+            "query_string": null,
+            "read_data": null,
+            "read_method": null,
+            "read_path": null,
+            "read_search": null,
+            "update_data": null,
+            "update_method": "PATCH",
+            "update_path": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "data.nsxt_compute_manager.vcenter",
+            "data.nsxt_policy_edge_high_availability_profile.vna",
+            "data.nsxt_policy_transport_zone.overlay",
+            "data.vsphere_compute_cluster.placement",
+            "data.vsphere_datacenter.placement",
+            "data.vsphere_datastore.placement",
+            "data.vsphere_network.management",
+            "nsxt_policy_virtual_network_appliance_cluster.vna",
+            "terraform_data.node_id"
+          ]
+        },
+        {
+          "index_key": "mgmt-nsx-vna02.platformlab.vcf",
+          "schema_version": 0,
+          "attributes": {
+            "api_data": {
+              "_create_time": "1.795544206293e+12",
+              "_create_user": "admin",
+              "_last_modified_time": "1.795544206293e+12",
+              "_last_modified_user": "admin",
+              "_protection": "NOT_PROTECTED",
+              "_revision": "0",
+              "_system_owned": "false",
+              "credentials": "map[audit_username:audit cli_username:admin]",
+              "display_name": "mgmt-nsx-vna02",
+              "failure_domain_path": "/infra/sites/default/enforcement-points/default/failure-domains/4fc1e3b0-1cd4-4339-86c8-f76baddbaafb",
+              "hostname": "mgmt-nsx-vna02.platformlab.vcf",
+              "id": "514b0b07-d429-5652-97ae-ad76213dfb75",
+              "management_interface": "map[ip_assignment_specs:[map[default_gateway:[192.168.200.1] ip_assignment_type:StaticIpv4 management_port_subnets:[map[ip_addresses:[192.168.200.48] prefix_length:24]]]] network_id:dvportgroup-25]",
+              "marked_for_delete": "false",
+              "overridden": "false",
+              "owner_id": "a146454b-56d7-448f-9ccf-3d623566693b",
+              "parent_path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39",
+              "path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances/514b0b07-d429-5652-97ae-ad76213dfb75",
+              "realization_id": "b13c0a34-2395-4d57-b951-375baed1358c",
+              "relative_path": "514b0b07-d429-5652-97ae-ad76213dfb75",
+              "remote_path": "",
+              "resource_type": "VirtualNetworkAppliance",
+              "unique_id": "b13c0a34-2395-4d57-b951-375baed1358c",
+              "vm_deployment_config": "map[cluster_or_resource_pool_id:domain-c9 compute_manager_id:0824d935-5bbb-4f3d-8106-e168513ea707 datastore_id:datastore-16 reservation_info:map[cpu_reservation:map[reservation_in_shares:HIGH_PRIORITY] memory_reservation:map[reservation_percentage:100]]]"
+            },
+            "api_response": "{\n  \"failure_domain_path\" : \"/infra/sites/default/enforcement-points/default/failure-domains/4fc1e3b0-1cd4-4339-86c8-f76baddbaafb\",\n  \"hostname\" : \"mgmt-nsx-vna02.platformlab.vcf\",\n  \"vm_deployment_config\" : {\n    \"compute_manager_id\" : \"0824d935-5bbb-4f3d-8106-e168513ea707\",\n    \"cluster_or_resource_pool_id\" : \"domain-c9\",\n    \"datastore_id\" : \"datastore-16\",\n    \"reservation_info\" : {\n      \"memory_reservation\" : {\n        \"reservation_percentage\" : 100\n      },\n      \"cpu_reservation\" : {\n        \"reservation_in_shares\" : \"HIGH_PRIORITY\"\n      }\n    }\n  },\n  \"management_interface\" : {\n    \"ip_assignment_specs\" : [ {\n      \"management_port_subnets\" : [ {\n        \"ip_addresses\" : [ \"192.168.200.48\" ],\n        \"prefix_length\" : 24\n      } ],\n      \"default_gateway\" : [ \"192.168.200.1\" ],\n      \"ip_assignment_type\" : \"StaticIpv4\"\n    } ],\n    \"network_id\" : \"dvportgroup-25\"\n  },\n  \"credentials\" : {\n    \"cli_username\" : \"admin\",\n    \"audit_username\" : \"audit\"\n  },\n  \"resource_type\" : \"VirtualNetworkAppliance\",\n  \"id\" : \"514b0b07-d429-5652-97ae-ad76213dfb75\",\n  \"display_name\" : \"mgmt-nsx-vna02\",\n  \"path\" : \"/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances/514b0b07-d429-5652-97ae-ad76213dfb75\",\n  \"relative_path\" : \"514b0b07-d429-5652-97ae-ad76213dfb75\",\n  \"parent_path\" : \"/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39\",\n  \"remote_path\" : \"\",\n  \"unique_id\" : \"b13c0a34-2395-4d57-b951-375baed1358c\",\n  \"realization_id\" : \"b13c0a34-2395-4d57-b951-375baed1358c\",\n  \"owner_id\" : \"a146454b-56d7-448f-9ccf-3d623566693b\",\n  \"marked_for_delete\" : false,\n  \"overridden\" : false,\n  \"_system_owned\" : false,\n  \"_protection\" : \"NOT_PROTECTED\",\n  \"_create_time\" : 1795544206293,\n  \"_create_user\" : \"admin\",\n  \"_last_modified_time\" : 1795544206293,\n  \"_last_modified_user\" : \"admin\",\n  \"_revision\" : 0\n}",
+            "create_method": "PATCH",
+            "create_path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances/{id}",
+            "create_response": "{\n  \"failure_domain_path\" : \"/infra/sites/default/enforcement-points/default/failure-domains/4fc1e3b0-1cd4-4339-86c8-f76baddbaafb\",\n  \"hostname\" : \"mgmt-nsx-vna02.platformlab.vcf\",\n  \"vm_deployment_config\" : {\n    \"compute_manager_id\" : \"0824d935-5bbb-4f3d-8106-e168513ea707\",\n    \"cluster_or_resource_pool_id\" : \"domain-c9\",\n    \"datastore_id\" : \"datastore-16\",\n    \"reservation_info\" : {\n      \"memory_reservation\" : {\n        \"reservation_percentage\" : 100\n      },\n      \"cpu_reservation\" : {\n        \"reservation_in_shares\" : \"HIGH_PRIORITY\"\n      }\n    }\n  },\n  \"management_interface\" : {\n    \"ip_assignment_specs\" : [ {\n      \"management_port_subnets\" : [ {\n        \"ip_addresses\" : [ \"192.168.200.48\" ],\n        \"prefix_length\" : 24\n      } ],\n      \"default_gateway\" : [ \"192.168.200.1\" ],\n      \"ip_assignment_type\" : \"StaticIpv4\"\n    } ],\n    \"network_id\" : \"dvportgroup-25\"\n  },\n  \"credentials\" : {\n    \"cli_username\" : \"admin\",\n    \"audit_username\" : \"audit\"\n  },\n  \"resource_type\" : \"VirtualNetworkAppliance\",\n  \"id\" : \"514b0b07-d429-5652-97ae-ad76213dfb75\",\n  \"display_name\" : \"mgmt-nsx-vna02\",\n  \"path\" : \"/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances/514b0b07-d429-5652-97ae-ad76213dfb75\",\n  \"relative_path\" : \"514b0b07-d429-5652-97ae-ad76213dfb75\",\n  \"parent_path\" : \"/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39\",\n  \"remote_path\" : \"\",\n  \"unique_id\" : \"b13c0a34-2395-4d57-b951-375baed1358c\",\n  \"realization_id\" : \"b13c0a34-2395-4d57-b951-375baed1358c\",\n  \"owner_id\" : \"a146454b-56d7-448f-9ccf-3d623566693b\",\n  \"marked_for_delete\" : false,\n  \"overridden\" : false,\n  \"_system_owned\" : false,\n  \"_protection\" : \"NOT_PROTECTED\",\n  \"_create_time\" : 1795544206293,\n  \"_create_user\" : \"admin\",\n  \"_last_modified_time\" : 1795544206293,\n  \"_last_modified_user\" : \"admin\",\n  \"_revision\" : 0\n}",
+            "data": "{\"display_name\":\"mgmt-nsx-vna02\",\"hostname\":\"mgmt-nsx-vna02.platformlab.vcf\",\"id\":\"514b0b07-d429-5652-97ae-ad76213dfb75\",\"management_interface\":{\"ip_assignment_specs\":[{\"default_gateway\":[\"192.168.200.1\"],\"ip_assignment_type\":\"StaticIpv4\",\"management_port_subnets\":[{\"ip_addresses\":[\"192.168.200.48\"],\"prefix_length\":24}]}],\"network_id\":\"dvportgroup-25\"},\"resource_type\":\"VirtualNetworkAppliance\",\"vm_deployment_config\":{\"cluster_or_resource_pool_id\":\"domain-c9\",\"compute_manager_id\":\"0824d935-5bbb-4f3d-8106-e168513ea707\",\"datastore_id\":\"datastore-16\",\"reservation_info\":{\"cpu_reservation\":{\"reservation_in_shares\":\"HIGH_PRIORITY\"},\"memory_reservation\":{\"reservation_percentage\":100}}}}",
+            "debug": null,
+            "destroy_data": null,
+            "destroy_method": null,
+            "destroy_path": null,
+            "force_new": null,
+            "id": "514b0b07-d429-5652-97ae-ad76213dfb75",
+            "id_attribute": null,
+            "ignore_all_server_changes": false,
+            "ignore_changes_to": null,
+            "object_id": "514b0b07-d429-5652-97ae-ad76213dfb75",
+            "path": "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/314bcfb5-89fd-41c4-96de-cdc291602c39/virtual-network-appliances",
+            "query_string": null,
+            "read_data": null,
+            "read_method": null,
+            "read_path": null,
+            "read_search": null,
+            "update_data": null,
+            "update_method": "PATCH",
+            "update_path": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "data.nsxt_compute_manager.vcenter",
+            "data.nsxt_policy_edge_high_availability_profile.vna",
+            "data.nsxt_policy_transport_zone.overlay",
+            "data.vsphere_compute_cluster.placement",
+            "data.vsphere_datacenter.placement",
+            "data.vsphere_datastore.placement",
+            "data.vsphere_network.management",
+            "nsxt_policy_virtual_network_appliance_cluster.vna",
+            "terraform_data.node_id"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "terraform_data",
+      "name": "node_id",
+      "provider": "provider[\"terraform.io/builtin/terraform\"]",
+      "instances": [
+        {
+          "index_key": "mgmt-nsx-vna01.platformlab.vcf",
+          "schema_version": 0,
+          "attributes": {
+            "id": "3f587dbd-3dd3-ddc8-19ca-d0e1d44b836a",
+            "input": null,
+            "output": null,
+            "store": null,
+            "triggers_replace": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        },
+        {
+          "index_key": "mgmt-nsx-vna02.platformlab.vcf",
+          "schema_version": 0,
+          "attributes": {
+            "id": "514b0b07-d429-5652-97ae-ad76213dfb75",
+            "input": null,
+            "output": null,
+            "store": null,
+            "triggers_replace": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    }
+  ],
+  "check_results": [
+    {
+      "object_kind": "resource",
+      "config_addr": "data.nsxt_policy_edge_high_availability_profile.vna",
+      "status": "unknown",
+      "objects": [
+        {
+          "object_addr": "data.nsxt_policy_edge_high_availability_profile.vna",
+          "status": "unknown"
+        }
+      ]
+    },
+    {
+      "object_kind": "resource",
+      "config_addr": "data.nsxt_compute_manager.vcenter",
+      "status": "unknown",
+      "objects": [
+        {
+          "object_addr": "data.nsxt_compute_manager.vcenter",
+          "status": "unknown"
+        }
+      ]
+    },
+    {
+      "object_kind": "resource",
+      "config_addr": "data.nsxt_policy_network_span.gateway",
+      "status": "unknown",
+      "objects": [
+        {
+          "object_addr": "data.nsxt_policy_network_span.gateway",
+          "status": "unknown"
+        }
+      ]
+    },
+    {
+      "object_kind": "resource",
+      "config_addr": "data.nsxt_policy_project.gateway",
+      "status": "unknown",
+      "objects": [
+        {
+          "object_addr": "data.nsxt_policy_project.gateway",
+          "status": "unknown"
+        }
+      ]
+    }
+  ]
+}
+

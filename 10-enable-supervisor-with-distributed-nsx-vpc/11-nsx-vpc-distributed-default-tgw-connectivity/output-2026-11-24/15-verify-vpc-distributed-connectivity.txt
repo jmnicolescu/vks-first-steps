@@ -1,0 +1,22 @@
+Distributed VPC checks: scripts 11-14
+Started: 2026-11-24-06-46-17
+PASS  11 External connection
+PASS  11 Transit gateway attachment
+PASS  12 External IP block
+PASS  12 Private IP block
+PASS  13 VNA cluster
+PASS  13 Overlay zone
+PASS  13 High availability profile
+PASS  13 Cluster realization
+PASS  13 Cluster health
+PASS  13 Node membership
+PASS  13 Node mgmt-nsx-vna01.platformlab.vcf
+PASS  13 Node readiness mgmt-nsx-vna01.platformlab.vcf
+PASS  13 Node mgmt-nsx-vna02.platformlab.vcf
+PASS  13 Node readiness mgmt-nsx-vna02.platformlab.vcf
+PASS  14 Default connectivity profile
+PASS  14 Default transit gateway
+PASS  14 Profile realization
+PASS  14 Transit gateway realization
+Summary: PASS=18 FAIL=0 ERROR=0
+Saved report: /Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/11-configure-distributed-default-transit-gateway-connectivity/output-2026-11-24/15-verify-vpc-distributed-connectivity.txt

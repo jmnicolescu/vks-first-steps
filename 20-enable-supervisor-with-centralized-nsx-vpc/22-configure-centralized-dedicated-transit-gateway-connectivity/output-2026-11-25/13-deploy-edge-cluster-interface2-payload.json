@@ -1,0 +1,16 @@
+{
+  "resource_type": "Tier0Interface",
+  "display_name": "edge2-uplink",
+  "type": "EXTERNAL",
+  "segment_path": "/infra/segments/mgmt-nsx-eg-uplink-vlan206",
+  "edge_path": "/infra/sites/default/enforcement-points/default/edge-clusters/mgmt-nsx-eg-cl01/edge-nodes/1",
+  "mtu": 9000,
+  "subnets": [
+    {
+      "ip_addresses": [
+        "192.168.206.12"
+      ],
+      "prefix_len": 24
+    }
+  ]
+}

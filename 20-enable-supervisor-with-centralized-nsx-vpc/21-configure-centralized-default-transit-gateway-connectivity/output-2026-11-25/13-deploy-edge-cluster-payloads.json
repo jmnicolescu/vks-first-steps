@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "script": "13-deploy-edge-cluster.sh",
+  "created": "2026-11-25-14-32-01",
+  "complete": true,
+  "targets": {
+    "nsx_manager": "mgmt-nsx.platformlab.vcf",
+    "vcenter": "mgmt-vcsa.platformlab.vcf"
+  },
+  "context": {
+    "compute_name": "platformlab-cl01",
+    "datastore_name": "platformlab-cl01-ds-vsan01",
+    "management_network_name": "SDDC-DPortGroup-VM-Mgmt"
+  },
+  "requests": [
+    {
+      "name": "13 UPLINK_PROFILE",
+      "payload_file": "13-deploy-edge-cluster-uplink-profile.json",
+      "service": "nsx",
+      "request_path": "/infra/host-switch-profiles/mgmt-nsx-eg-cl01-uplinks",
+      "path": "/infra/host-switch-profiles/mgmt-nsx-eg-cl01-uplinks"
+    },
+    {
+      "name": "13 EDGE1_PAYLOAD",
+      "payload_file": "13-deploy-edge-cluster-edge1-payload.json",
+      "service": "nsx",
+      "request_path": "/infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg01",
+      "path": "/infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg01"
+    },
+    {
+      "name": "13 EDGE2_PAYLOAD",
+      "payload_file": "13-deploy-edge-cluster-edge2-payload.json",
+      "service": "nsx",
+      "request_path": "/infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg02",
+      "path": "/infra/sites/default/enforcement-points/default/edge-transport-nodes/mgmt-nsx-eg02"
+    },
+    {
+      "name": "13 CLUSTER_PAYLOAD",
+      "payload_file": "13-deploy-edge-cluster-cluster-payload.json",
+      "service": "nsx",
+      "request_path": "/infra/sites/default/enforcement-points/default/edge-clusters/mgmt-nsx-eg-cl01",
+      "path": "/infra/sites/default/enforcement-points/default/edge-clusters/mgmt-nsx-eg-cl01"
+    },
+    {
+      "name": "13 SEGMENT_PAYLOAD",
+      "payload_file": "13-deploy-edge-cluster-segment-payload.json",
+      "service": "nsx",
+      "request_path": "/infra/segments/mgmt-nsx-eg-uplink-vlan206",
+      "path": "/infra/segments/mgmt-nsx-eg-uplink-vlan206"
+    },
+    {
+      "name": "13 TIER0_PAYLOAD",
+      "payload_file": "13-deploy-edge-cluster-tier0-payload.json",
+      "service": "nsx",
+      "request_path": "/infra/tier-0s/T0-MGMT",
+      "path": "/infra/tier-0s/T0-MGMT"
+    },
+    {
+      "name": "13 LOCALE_PAYLOAD",
+      "payload_file": "13-deploy-edge-cluster-locale-payload.json",
+      "service": "nsx",
+      "request_path": "/infra/tier-0s/T0-MGMT/locale-services/default",
+      "path": "/infra/tier-0s/T0-MGMT/locale-services/default"
+    },
+    {
+      "name": "13 INTERFACE1_PAYLOAD",
+      "payload_file": "13-deploy-edge-cluster-interface1-payload.json",
+      "service": "nsx",
+      "request_path": "/infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge1-uplink",
+      "path": "/infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge1-uplink"
+    },
+    {
+      "name": "13 INTERFACE2_PAYLOAD",
+      "payload_file": "13-deploy-edge-cluster-interface2-payload.json",
+      "service": "nsx",
+      "request_path": "/infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge2-uplink",
+      "path": "/infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge2-uplink"
+    },
+    {
+      "name": "13 BGP_PAYLOAD",
+      "payload_file": "13-deploy-edge-cluster-bgp-payload.json",
+      "service": "nsx",
+      "request_path": "/infra/tier-0s/T0-MGMT/locale-services/default/bgp",
+      "path": "/infra/tier-0s/T0-MGMT/locale-services/default/bgp"
+    },
+    {
+      "name": "13 NEIGHBOR_PAYLOAD",
+      "payload_file": "13-deploy-edge-cluster-neighbor-payload.json",
+      "service": "nsx",
+      "request_path": "/infra/tier-0s/T0-MGMT/locale-services/default/bgp/neighbors/upstream-vlan206",
+      "path": "/infra/tier-0s/T0-MGMT/locale-services/default/bgp/neighbors/upstream-vlan206"
+    },
+    {
+      "name": "13 CONNECTION_PAYLOAD",
+      "payload_file": "13-deploy-edge-cluster-connection-payload.json",
+      "service": "nsx",
+      "request_path": "/infra/gateway-connections/T0-MGMT",
+      "path": "/infra/gateway-connections/T0-MGMT"
+    },
+    {
+      "name": "13 CENTRALIZED_PAYLOAD",
+      "payload_file": "13-deploy-edge-cluster-centralized-payload.json",
+      "service": "nsx",
+      "request_path": "/orgs/default/projects/default/transit-gateways/default/centralized-configs/default",
+      "path": "/orgs/default/projects/default/transit-gateways/default/centralized-configs/default"
+    },
+    {
+      "name": "13 ATTACHMENT_PAYLOAD",
+      "payload_file": "13-deploy-edge-cluster-attachment-payload.json",
+      "service": "nsx",
+      "request_path": "/orgs/default/projects/default/transit-gateways/default/attachments/T0-MGMT",
+      "path": "/orgs/default/projects/default/transit-gateways/default/attachments/T0-MGMT"
+    },
+    {
+      "name": "13 VPC_PROFILE_PAYLOAD",
+      "payload_file": "13-deploy-edge-cluster-vpc-profile-payload.json",
+      "service": "nsx",
+      "request_path": "/orgs/default/projects/default/vpc-connectivity-profiles/default",
+      "path": "/orgs/default/projects/default/vpc-connectivity-profiles/default"
+    }
+  ]
+}

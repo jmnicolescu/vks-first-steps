@@ -1,0 +1,19 @@
+{
+  "display_name" : "vna-cl01",
+  "members_state" : [ {
+    "appliance_path" : "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/450CB292-7D97-46A1-8A5C-D34485B58F59/virtual-network-appliances/3F6A4282-F1C0-4E3F-B00D-77B8A629CADC",
+    "configuration_state" : {
+      "consolidated_status" : "UNINITIALIZED"
+    }
+  }, {
+    "appliance_path" : "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/450CB292-7D97-46A1-8A5C-D34485B58F59/virtual-network-appliances/FAAFC2F4-6407-456D-8BCA-98DC4F04FED3",
+    "configuration_state" : {
+      "consolidated_status" : "UNINITIALIZED"
+    }
+  } ],
+  "publish_state" : {
+    "state" : "IN_PROGRESS",
+    "failure_message" : "There are no transport nodes in the span."
+  },
+  "consolidated_status" : "IN_PROGRESS"
+}

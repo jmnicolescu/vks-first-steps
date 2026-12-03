@@ -1,0 +1,229 @@
+data.vsphere_datacenter.management: Reading...
+data.vsphere_storage_policy.supervisor: Reading...
+data.vsphere_datacenter.management: Read complete after 0s [id=datacenter-3]
+data.vsphere_compute_cluster.management: Reading...
+data.vsphere_network.workload: Reading...
+data.vsphere_network.flb_management: Reading...
+data.vsphere_network.management: Reading...
+data.vsphere_network.flb_frontend: Reading...
+data.vsphere_storage_policy.supervisor: Read complete after 0s [id=aa6d5a82-1c88-45da-85d3-3d74b91a5bad]
+data.vsphere_compute_cluster.management: Read complete after 0s [id=domain-c9]
+data.vsphere_network.management: Read complete after 0s [id=dvportgroup-419]
+data.vsphere_network.flb_frontend: Read complete after 0s [id=dvportgroup-420]
+data.vsphere_network.workload: Read complete after 0s [id=dvportgroup-421]
+data.vsphere_network.flb_management: Read complete after 0s [id=dvportgroup-419]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # vsphere_supervisor_v2.supervisor will be created
+  + resource "vsphere_supervisor_v2" "supervisor" {
+      + cluster = "domain-c9"
+      + id      = (known after apply)
+      + name    = "lab-supervisor"
+
+      + control_plane {
+          + count          = 3
+          + size           = "MEDIUM"
+          + storage_policy = "aa6d5a82-1c88-45da-85d3-3d74b91a5bad"
+
+          + network {
+              + backing {
+                  + segments = [
+                      + "dvportgroup-419",
+                    ]
+                }
+              + ip_management {
+                  + dhcp_enabled    = false
+                  + gateway_address = "192.168.195.1/24"
+
+                  + ip_assignment {
+                      + assignee = "NODE"
+
+                      + range {
+                          + address = "192.168.195.11"
+                          + count   = 9
+                        }
+                    }
+                }
+              + services {
+                  + dns {
+                      + search_domains = [
+                          + "platformlab.vcf",
+                        ]
+                      + servers        = [
+                          + "192.168.200.7",
+                          + "192.168.200.8",
+                        ]
+                    }
+                  + ntp {
+                      + servers = [
+                          + "192.168.200.7",
+                          + "192.168.200.8",
+                        ]
+                    }
+                }
+            }
+        }
+
+      + workloads {
+          + edge {
+              + id = "flb-lab-supervisor"
+
+              + foundation {
+                  + deployment_target {
+                      + availability    = "ACTIVE_PASSIVE"
+                      + deployment_size = "MEDIUM"
+                      + storage_policy  = "aa6d5a82-1c88-45da-85d3-3d74b91a5bad"
+                    }
+                  + interface {
+                      + personas = [
+                          + "MANAGEMENT",
+                        ]
+
+                      + network {
+                          + network_type = "DVPG"
+
+                          + dvpg_network {
+                              + ipam    = "STATIC"
+                              + name    = "flb-vlan195-vks-management"
+                              + network = "dvportgroup-419"
+
+                              + ip_config {
+                                  + gateway = "192.168.195.1/24"
+
+                                  + ip_range {
+                                      + address = "192.168.195.20"
+                                      + count   = 180
+                                    }
+                                }
+                            }
+                        }
+                    }
+                  + interface {
+                      + personas = [
+                          + "FRONTEND",
+                        ]
+
+                      + network {
+                          + network_type = "DVPG"
+
+                          + dvpg_network {
+                              + ipam    = "STATIC"
+                              + name    = "flb-vlan197-vks-virtualserver"
+                              + network = "dvportgroup-420"
+
+                              + ip_config {
+                                  + gateway = "192.168.197.1/24"
+
+                                  + ip_range {
+                                      + address = "192.168.197.20"
+                                      + count   = 10
+                                    }
+                                }
+                            }
+                        }
+                    }
+                  + interface {
+                      + personas = [
+                          + "WORKLOAD",
+                        ]
+
+                      + network {
+                          + network_type = "PRIMARY_WORKLOAD"
+                        }
+                    }
+                  + network_services {
+                      + dns {
+                          + search_domains = [
+                              + "platformlab.vcf",
+                            ]
+                          + servers        = [
+                              + "192.168.200.7",
+                              + "192.168.200.8",
+                            ]
+                        }
+                      + ntp {
+                          + servers = [
+                              + "192.168.200.7",
+                              + "192.168.200.8",
+                            ]
+                        }
+                    }
+                }
+
+              + lb_address_range {
+                  + address = "192.168.197.30"
+                  + count   = 170
+                }
+            }
+          + kube_api_server_options {
+              + security {
+                  + certificate_dns_names = [
+                      + "supervisor.platformlab.vcf",
+                    ]
+                }
+            }
+          + network {
+              + ip_management {
+                  + dhcp_enabled    = false
+                  + gateway_address = "192.168.196.1/24"
+
+                  + ip_assignment {
+                      + assignee = "NODE"
+
+                      + range {
+                          + address = "192.168.196.11"
+                          + count   = 189
+                        }
+                    }
+                  + ip_assignment {
+                      + assignee = "SERVICE"
+
+                      + range {
+                          + address = "10.199.0.0"
+                          + count   = 65536
+                        }
+                    }
+                }
+              + services {
+                  + dns {
+                      + search_domains = [
+                          + "platformlab.vcf",
+                        ]
+                      + servers        = [
+                          + "192.168.200.7",
+                          + "192.168.200.8",
+                        ]
+                    }
+                  + ntp {
+                      + servers = [
+                          + "192.168.200.7",
+                          + "192.168.200.8",
+                        ]
+                    }
+                }
+              + vsphere {
+                  + dvpg = "dvportgroup-421"
+                }
+            }
+          + storage {
+              + ephemeral_storage_policy = "aa6d5a82-1c88-45da-85d3-3d74b91a5bad"
+              + image_storage_policy     = "aa6d5a82-1c88-45da-85d3-3d74b91a5bad"
+            }
+        }
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + cluster_id    = "domain-c9"
+  + supervisor_id = (known after apply)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

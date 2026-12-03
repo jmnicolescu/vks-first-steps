@@ -1,0 +1,113 @@
+
+['terraform', 'import', '-input=false', '-no-color', 'terraform_data.node_id["mgmt-nsx-vna01.platformlab.vcf"]', 'f04749e3-7e5e-46b8-8a10-012e1ee19741']
+terraform_data.node_id["mgmt-nsx-vna01.platformlab.vcf"]: Importing from ID "f04749e3-7e5e-46b8-8a10-012e1ee19741"...
+terraform_data.node_id["mgmt-nsx-vna01.platformlab.vcf"]: Import prepared!
+  Prepared terraform_data for import
+terraform_data.node_id["mgmt-nsx-vna01.platformlab.vcf"]: Refreshing state... [id=f04749e3-7e5e-46b8-8a10-012e1ee19741]
+data.vsphere_datacenter.placement: Reading...
+data.vsphere_datacenter.placement: Read complete after 0s [id=datacenter-3]
+data.vsphere_datastore.placement: Reading...
+data.vsphere_network.management: Reading...
+data.vsphere_compute_cluster.placement: Reading...
+data.vsphere_network.management: Read complete after 0s [id=dvportgroup-25]
+data.vsphere_datastore.placement: Read complete after 0s [id=datastore-16]
+data.vsphere_compute_cluster.placement: Read complete after 0s [id=domain-c9]
+data.nsxt_compute_manager.vcenter: Reading...
+data.nsxt_policy_project.gateway: Reading...
+data.nsxt_policy_transport_zone.overlay: Reading...
+data.nsxt_policy_network_span.gateway: Reading...
+data.nsxt_policy_project.gateway: Read complete after 0s [id=default]
+data.nsxt_compute_manager.vcenter: Read complete after 0s [id=0824d935-5bbb-4f3d-8106-e168513ea707]
+data.nsxt_policy_transport_zone.overlay: Read complete after 0s [id=9525f7a4-3daf-40c1-89db-4b0663354c84]
+data.nsxt_policy_edge_high_availability_profile.vna: Reading...
+data.nsxt_policy_edge_high_availability_profile.vna: Read complete after 0s [id=019a9fc9-f1ab-76b9-b515-d73348fdf2fe]
+data.nsxt_policy_network_span.gateway: Read complete after 0s [id=default--a146454b-56d7-448f-9ccf-3d623566693b]
+
+Import successful!
+
+The resources that were imported are shown above. These resources are now in
+your Terraform state and will henceforth be managed by Terraform.
+
+
+['terraform', 'import', '-input=false', '-no-color', 'terraform_data.node_id["mgmt-nsx-vna02.platformlab.vcf"]', '32bf67a0-730a-4f11-aacb-459973a7c03c']
+terraform_data.node_id["mgmt-nsx-vna02.platformlab.vcf"]: Importing from ID "32bf67a0-730a-4f11-aacb-459973a7c03c"...
+terraform_data.node_id["mgmt-nsx-vna02.platformlab.vcf"]: Import prepared!
+  Prepared terraform_data for import
+terraform_data.node_id["mgmt-nsx-vna02.platformlab.vcf"]: Refreshing state... [id=32bf67a0-730a-4f11-aacb-459973a7c03c]
+data.vsphere_datacenter.placement: Reading...
+data.vsphere_datacenter.placement: Read complete after 0s [id=datacenter-3]
+data.vsphere_datastore.placement: Reading...
+data.vsphere_compute_cluster.placement: Reading...
+data.vsphere_network.management: Reading...
+data.vsphere_datastore.placement: Read complete after 0s [id=datastore-16]
+data.vsphere_network.management: Read complete after 0s [id=dvportgroup-25]
+data.vsphere_compute_cluster.placement: Read complete after 0s [id=domain-c9]
+data.nsxt_policy_network_span.gateway: Reading...
+data.nsxt_policy_transport_zone.overlay: Reading...
+data.nsxt_compute_manager.vcenter: Reading...
+data.nsxt_policy_project.gateway: Reading...
+data.nsxt_compute_manager.vcenter: Read complete after 0s [id=0824d935-5bbb-4f3d-8106-e168513ea707]
+data.nsxt_policy_network_span.gateway: Read complete after 0s [id=default--a146454b-56d7-448f-9ccf-3d623566693b]
+data.nsxt_policy_transport_zone.overlay: Read complete after 0s [id=9525f7a4-3daf-40c1-89db-4b0663354c84]
+data.nsxt_policy_project.gateway: Read complete after 0s [id=default]
+data.nsxt_policy_edge_high_availability_profile.vna: Reading...
+data.nsxt_policy_edge_high_availability_profile.vna: Read complete after 0s [id=019a9fc9-f1ab-76b9-b515-d73348fdf2fe]
+
+Import successful!
+
+The resources that were imported are shown above. These resources are now in
+your Terraform state and will henceforth be managed by Terraform.
+
+
+['terraform', 'state', 'rm', 'nsxt_policy_virtual_network_appliance.node']
+Removed nsxt_policy_virtual_network_appliance.node["mgmt-nsx-vna01.platformlab.vcf"]
+Removed nsxt_policy_virtual_network_appliance.node["mgmt-nsx-vna02.platformlab.vcf"]
+Successfully removed 2 resource instance(s).
+
+['terraform', 'import', '-input=false', '-no-color', 'restapi_object.node["mgmt-nsx-vna01.platformlab.vcf"]', '/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/93b2f844-4b20-4c89-b1b9-922fb81fdffa/virtual-network-appliances/f04749e3-7e5e-46b8-8a10-012e1ee19741']
+data.vsphere_datacenter.placement: Reading...
+data.vsphere_datacenter.placement: Read complete after 0s [id=datacenter-3]
+data.vsphere_network.management: Reading...
+data.vsphere_compute_cluster.placement: Reading...
+data.vsphere_datastore.placement: Reading...
+data.vsphere_network.management: Read complete after 0s [id=dvportgroup-25]
+data.vsphere_datastore.placement: Read complete after 0s [id=datastore-16]
+data.vsphere_compute_cluster.placement: Read complete after 0s [id=domain-c9]
+data.nsxt_policy_transport_zone.overlay: Reading...
+data.nsxt_compute_manager.vcenter: Reading...
+data.nsxt_policy_project.gateway: Reading...
+data.nsxt_policy_network_span.gateway: Reading...
+data.nsxt_compute_manager.vcenter: Read complete after 0s [id=0824d935-5bbb-4f3d-8106-e168513ea707]
+data.nsxt_policy_transport_zone.overlay: Read complete after 0s [id=9525f7a4-3daf-40c1-89db-4b0663354c84]
+data.nsxt_policy_project.gateway: Read complete after 0s [id=default]
+data.nsxt_policy_edge_high_availability_profile.vna: Reading...
+data.nsxt_policy_network_span.gateway: Read complete after 0s [id=default--a146454b-56d7-448f-9ccf-3d623566693b]
+data.nsxt_policy_edge_high_availability_profile.vna: Read complete after 0s [id=019a9fc9-f1ab-76b9-b515-d73348fdf2fe]
+restapi_object.node["mgmt-nsx-vna01.platformlab.vcf"]: Importing from ID "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/93b2f844-4b20-4c89-b1b9-922fb81fdffa/virtual-network-appliances/f04749e3-7e5e-46b8-8a10-012e1ee19741"...
+restapi_object.node["mgmt-nsx-vna01.platformlab.vcf"]: Import prepared!
+  Prepared restapi_object for import
+restapi_object.node["mgmt-nsx-vna01.platformlab.vcf"]: Refreshing state... [id=f04749e3-7e5e-46b8-8a10-012e1ee19741]
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Reading...
+data.nsxt_policy_virtual_network_appliance_realization.node["mgmt-nsx-vna01.platformlab.vcf"]: Read complete after 1s [id=83ce1a5a-0b86-4e60-9210-38954ee77fb5]
+
+Error: Invalid index
+
+  on /Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/terraform-nsx-vpc-distributed-dedicated-tgw-connectivity/main.tf line 204, in data "nsxt_policy_virtual_network_appliance_realization" "node":
+ 204:   path     = "${restapi_object.node[each.key].path}/${restapi_object.node[each.key].id}"
+    ├────────────────
+    │ each.key is "mgmt-nsx-vna02.platformlab.vcf"
+    │ restapi_object.node is object with 1 attribute "mgmt-nsx-vna01.platformlab.vcf"
+
+The given key does not identify an element in this collection value.
+
+
+Error: Invalid index
+
+  on /Users/juliusn/Documents/Projects/vcf-journey/10-enable-supervisor-with-distributed-nsx-vpc/terraform-nsx-vpc-distributed-dedicated-tgw-connectivity/main.tf line 204, in data "nsxt_policy_virtual_network_appliance_realization" "node":
+ 204:   path     = "${restapi_object.node[each.key].path}/${restapi_object.node[each.key].id}"
+    ├────────────────
+    │ each.key is "mgmt-nsx-vna02.platformlab.vcf"
+    │ restapi_object.node is object with 1 attribute "mgmt-nsx-vna01.platformlab.vcf"
+
+The given key does not identify an element in this collection value.
+

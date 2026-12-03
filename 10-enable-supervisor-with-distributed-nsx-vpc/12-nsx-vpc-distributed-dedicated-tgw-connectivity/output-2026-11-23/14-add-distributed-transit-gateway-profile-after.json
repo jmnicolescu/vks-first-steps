@@ -1,0 +1,33 @@
+{
+  "is_default" : false,
+  "transit_gateway_path" : "/orgs/default/projects/default/transit-gateways/2B15C87E-D851-468E-A72D-53631392CF33",
+  "external_ip_blocks" : [ "/infra/ip-blocks/mgmt-vpc-external" ],
+  "private_tgw_ip_blocks" : [ "/infra/ip-blocks/mgmt-vpc-private-trgw" ],
+  "service_gateway" : {
+    "enable" : true,
+    "nat_config" : {
+      "enable_default_snat" : true,
+      "auto_snat_ip_block" : "/infra/ip-blocks/mgmt-vpc-external"
+    },
+    "edge_cluster_paths" : [ "/infra/sites/default/enforcement-points/default/virtual-network-appliance-clusters/388CC1E2-0093-4422-93B8-513A9960D9E4" ]
+  },
+  "resource_type" : "VpcConnectivityProfile",
+  "id" : "84FD7E70-3734-4495-AD6C-989C97E0D5E9",
+  "display_name" : "Distributed TGW Connectivity Profile",
+  "path" : "/orgs/default/projects/default/vpc-connectivity-profiles/84FD7E70-3734-4495-AD6C-989C97E0D5E9",
+  "relative_path" : "84FD7E70-3734-4495-AD6C-989C97E0D5E9",
+  "parent_path" : "/orgs/default/projects/default",
+  "remote_path" : "",
+  "unique_id" : "de6bc393-d44b-4345-a39a-a30ee44dc6ca",
+  "realization_id" : "de6bc393-d44b-4345-a39a-a30ee44dc6ca",
+  "owner_id" : "a146454b-56d7-448f-9ccf-3d623566693b",
+  "marked_for_delete" : false,
+  "overridden" : false,
+  "_system_owned" : false,
+  "_protection" : "NOT_PROTECTED",
+  "_create_time" : 1795466516103,
+  "_create_user" : "admin",
+  "_last_modified_time" : 1795466516103,
+  "_last_modified_user" : "admin",
+  "_revision" : 0
+}

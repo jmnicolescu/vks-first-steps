@@ -1,0 +1,79 @@
+{
+  "results": [
+    {
+      "extended_attributes": [
+        {
+          "data_type": "STRING",
+          "multivalue": false,
+          "values": [
+            "00:50:56:9f:1a:de"
+          ],
+          "key": "MacAddress"
+        }
+      ],
+      "entity_type": "RealizedLogicalRouterPort",
+      "intent_paths": [
+        "/infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge1-uplink"
+      ],
+      "resource_type": "GenericPolicyRealizedResource",
+      "id": "T0-MGMT-edge1-uplink-ulrp",
+      "display_name": "edge1-uplink",
+      "path": "/infra/realized-state/enforcement-points/default/logical-ports/T0-MGMT-edge1-uplink-ulrp",
+      "relative_path": "T0-MGMT-edge1-uplink-ulrp",
+      "parent_path": "/infra/realized-state/enforcement-points/default",
+      "remote_path": "",
+      "unique_id": "38f6cea9-d926-40df-aa85-4c7ce242797e",
+      "realization_id": "38f6cea9-d926-40df-aa85-4c7ce242797e",
+      "owner_id": "a146454b-56d7-448f-9ccf-3d623566693b",
+      "intent_reference": [
+        "/infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge1-uplink"
+      ],
+      "realization_specific_identifier": "12452aaa-f0c4-43c0-9a6c-3993a0394245",
+      "realization_api": "/api/v1/logical-router-ports/12452aaa-f0c4-43c0-9a6c-3993a0394245",
+      "state": "REALIZED",
+      "alarms": [],
+      "runtime_status": "UNINITIALIZED",
+      "publish_status": "UNINITIALIZED",
+      "_system_owned": false,
+      "_protection": "NOT_PROTECTED",
+      "_create_time": 1795613527263,
+      "_create_user": "system",
+      "_last_modified_time": 1795613796274,
+      "_last_modified_user": "system",
+      "_revision": 5
+    },
+    {
+      "entity_type": "RealizedLogicalPort",
+      "intent_paths": [
+        "/infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge1-uplink"
+      ],
+      "resource_type": "GenericPolicyRealizedResource",
+      "id": "T0-MGMT-edge1-uplink-ulp",
+      "display_name": "T0-MGMT-edge1-uplink-ulp",
+      "path": "/infra/realized-state/enforcement-points/default/logical-ports/T0-MGMT-edge1-uplink-ulp",
+      "relative_path": "T0-MGMT-edge1-uplink-ulp",
+      "parent_path": "/infra/realized-state/enforcement-points/default",
+      "remote_path": "",
+      "unique_id": "c90c1bfc-5d46-48df-bc2b-4eb432af2cfa",
+      "realization_id": "c90c1bfc-5d46-48df-bc2b-4eb432af2cfa",
+      "owner_id": "a146454b-56d7-448f-9ccf-3d623566693b",
+      "intent_reference": [
+        "/infra/tier-0s/T0-MGMT/locale-services/default/interfaces/edge1-uplink"
+      ],
+      "realization_specific_identifier": "cd7c257d-6abd-45fa-ace2-920e02f9b4fc",
+      "realization_api": "/api/v1/logical-ports/cd7c257d-6abd-45fa-ace2-920e02f9b4fc",
+      "state": "REALIZED",
+      "alarms": [],
+      "runtime_status": "UNINITIALIZED",
+      "publish_status": "UNINITIALIZED",
+      "_system_owned": false,
+      "_protection": "NOT_PROTECTED",
+      "_create_time": 1795613796233,
+      "_create_user": "system",
+      "_last_modified_time": 1795613796251,
+      "_last_modified_user": "system",
+      "_revision": 1
+    }
+  ],
+  "result_count": 2
+}

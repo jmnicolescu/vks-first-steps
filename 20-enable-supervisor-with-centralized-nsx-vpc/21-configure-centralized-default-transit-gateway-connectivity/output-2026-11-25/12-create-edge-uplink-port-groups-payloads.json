@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "script": "12-create-edge-uplink-port-groups.sh",
+  "created": "2026-11-25-14-31-51",
+  "complete": true,
+  "targets": {
+    "vcenter": "mgmt-vcsa.platformlab.vcf",
+    "api_release": "9.1.1.0"
+  },
+  "context": {
+    "vds_id": "dvs-20",
+    "vds_name": "platformlab-cl01-vds01",
+    "session_manager_id": "SessionManager"
+  },
+  "requests": [
+    {
+      "name": "12 PORTGROUP1_PAYLOAD",
+      "payload_file": "12-create-edge-uplink-port-groups-portgroup1-payload.json",
+      "service": "vcenter",
+      "request_path": "/DistributedVirtualSwitch/dvs-20/CreateDVPortgroup_Task",
+      "path": "/DistributedVirtualPortgroup/dvportgroup-341/config"
+    },
+    {
+      "name": "12 PORTGROUP2_PAYLOAD",
+      "payload_file": "12-create-edge-uplink-port-groups-portgroup2-payload.json",
+      "service": "vcenter",
+      "request_path": "/DistributedVirtualSwitch/dvs-20/CreateDVPortgroup_Task",
+      "path": "/DistributedVirtualPortgroup/dvportgroup-342/config"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "supervisor": "a7096c9d-a549-4809-8232-3b958e4fbf87",
+  "name": "lab-supervisor",
+  "config_status": "RUNNING"
+}
+
+HTTP 204
+Supervisor removal accepted: lab-supervisor. Removal is asynchronous; monitor Supervisor Management.
+Zone and cluster association retained. Use 12-delete-supervisor-zone.sh for zone deletion.
+Saved requests: /Users/juliusn/Documents/Projects/vcf-journey/30-enable-supervisor-with-vds-networking/31-supervisor-vds-networking-enablement/output-2026-11-26

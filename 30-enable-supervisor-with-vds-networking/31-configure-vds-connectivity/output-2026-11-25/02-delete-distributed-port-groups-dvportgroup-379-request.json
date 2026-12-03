@@ -1,0 +1,5 @@
+{
+  "name": "vlan195-vks-management",
+  "method": "POST",
+  "url": "https://mgmt-vcsa.platformlab.vcf/sdk/vim25/9.1.1.0/DistributedVirtualPortgroup/dvportgroup-379/Destroy_Task"
+}

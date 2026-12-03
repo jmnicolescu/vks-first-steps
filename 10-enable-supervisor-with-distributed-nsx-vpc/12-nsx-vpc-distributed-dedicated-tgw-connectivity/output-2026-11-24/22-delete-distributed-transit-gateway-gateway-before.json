@@ -1,0 +1,28 @@
+{
+  "transit_subnets" : [ "100.64.0.0/21" ],
+  "is_default" : false,
+  "span" : {
+    "span_path" : "/infra/network-spans/default--a146454b-56d7-448f-9ccf-3d623566693b",
+    "type" : "ClusterBasedSpan"
+  },
+  "external_ip_signaling_mode" : "NONE",
+  "resource_type" : "TransitGateway",
+  "id" : "77CCBF71-7BB6-4912-8067-8CABBAD77A48",
+  "display_name" : "Distributed TGW",
+  "path" : "/orgs/default/projects/default/transit-gateways/77CCBF71-7BB6-4912-8067-8CABBAD77A48",
+  "relative_path" : "77CCBF71-7BB6-4912-8067-8CABBAD77A48",
+  "parent_path" : "/orgs/default/projects/default",
+  "remote_path" : "",
+  "unique_id" : "cb71d750-8c98-4291-9d2d-f8611b8989a7",
+  "realization_id" : "cb71d750-8c98-4291-9d2d-f8611b8989a7",
+  "owner_id" : "a146454b-56d7-448f-9ccf-3d623566693b",
+  "marked_for_delete" : false,
+  "overridden" : false,
+  "_system_owned" : false,
+  "_protection" : "NOT_PROTECTED",
+  "_create_time" : 1795500019899,
+  "_create_user" : "admin",
+  "_last_modified_time" : 1795500019899,
+  "_last_modified_user" : "admin",
+  "_revision" : 0
+}

@@ -1,0 +1,169 @@
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl config use-context dev-cluster-01:dev-cluster-01                                                                                               |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+Switched to context "dev-cluster-01:dev-cluster-01".
+Application namespace: dev-assembly-lb | Cluster: dev-cluster-01 | Date: 2026-11-30
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl describe namespace dev-assembly-lb                                                                                                             |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+Name:         dev-assembly-lb
+Labels:       kubernetes.io/metadata.name=dev-assembly-lb
+              pod-security.kubernetes.io/audit=privileged
+              pod-security.kubernetes.io/enforce=privileged
+              pod-security.kubernetes.io/warn=privileged
+Annotations:  <none>
+Status:       Active
+
+No resource quota.
+
+No LimitRange resource.
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get all -n dev-assembly-lb -o wide                                                                                                             |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME                                       READY   STATUS    RESTARTS   AGE   IP          NODE                                                   NOMINATED NODE   READINESS GATES
+pod/assembly-deployment-769955c7fd-llj62   1/1     Running   0          27s   10.95.2.2   dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-9xhjj   <none>           <none>
+pod/assembly-deployment-769955c7fd-rnc2w   1/1     Running   0          27s   10.95.3.2   dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-ld9b6   <none>           <none>
+pod/assembly-deployment-769955c7fd-zrvfd   1/1     Running   0          27s   10.95.1.2   dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-qxp4l   <none>           <none>
+
+NAME                       TYPE           CLUSTER-IP      EXTERNAL-IP      PORT(S)          AGE   SELECTOR
+service/assembly-service   LoadBalancer   10.108.69.110   192.168.208.10   8080:31838/TCP   27s   app=assembly-webapp
+
+NAME                                  READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS        IMAGES                               SELECTOR
+deployment.apps/assembly-deployment   3/3     3            3           27s   assembly-webapp   jmnicolescu/assembly-webapp:latest   app=assembly-webapp
+
+NAME                                             DESIRED   CURRENT   READY   AGE   CONTAINERS        IMAGES                               SELECTOR
+replicaset.apps/assembly-deployment-769955c7fd   3         3         3       27s   assembly-webapp   jmnicolescu/assembly-webapp:latest   app=assembly-webapp,pod-template-hash=769955c7fd
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get pods -n dev-assembly-lb -o custom-columns='POD:.metadata.name,IMAGES:.spec.containers[*].image'                                            |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+POD                                    IMAGES
+assembly-deployment-769955c7fd-llj62   jmnicolescu/assembly-webapp:latest
+assembly-deployment-769955c7fd-rnc2w   jmnicolescu/assembly-webapp:latest
+assembly-deployment-769955c7fd-zrvfd   jmnicolescu/assembly-webapp:latest
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get pods -n dev-assembly-lb -o custom-columns='POD:.metadata.name,IMAGE_IDS:.status.containerStatuses[*].imageID'                              |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+POD                                    IMAGE_IDS
+assembly-deployment-769955c7fd-llj62   docker.io/jmnicolescu/assembly-webapp@sha256:28972f9e62abc547258cf1334cd72bf55f9753eb1d01f3af4d79861f2dfc657c
+assembly-deployment-769955c7fd-rnc2w   docker.io/jmnicolescu/assembly-webapp@sha256:28972f9e62abc547258cf1334cd72bf55f9753eb1d01f3af4d79861f2dfc657c
+assembly-deployment-769955c7fd-zrvfd   docker.io/jmnicolescu/assembly-webapp@sha256:28972f9e62abc547258cf1334cd72bf55f9753eb1d01f3af4d79861f2dfc657c
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get services -n dev-assembly-lb -o yaml                                                                                                        |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app":"assembly-webapp"},"name":"assembly-service","namespace":"dev-assembly-lb"},"spec":{"ports":[{"port":8080,"protocol":"TCP","targetPort":8080}],"selector":{"app":"assembly-webapp"},"type":"LoadBalancer"}}
+    creationTimestamp: "2026-11-30T22:49:41Z"
+    finalizers:
+    - service.kubernetes.io/load-balancer-cleanup
+    labels:
+      app: assembly-webapp
+    name: assembly-service
+    namespace: dev-assembly-lb
+    resourceVersion: "9817"
+    uid: 8558870e-6369-4c39-a4e6-e4136798271f
+  spec:
+    allocateLoadBalancerNodePorts: true
+    clusterIP: 10.108.69.110
+    clusterIPs:
+    - 10.108.69.110
+    externalTrafficPolicy: Cluster
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - nodePort: 31838
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: assembly-webapp
+    sessionAffinity: None
+    type: LoadBalancer
+  status:
+    loadBalancer:
+      ingress:
+      - ip: 192.168.208.10
+        ipMode: VIP
+kind: List
+metadata:
+  resourceVersion: ""
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get endpointslices -n dev-assembly-lb -o wide                                                                                                  |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME                     ADDRESSTYPE   PORTS   ENDPOINTS                       AGE
+assembly-service-zfqft   IPv4          8080    10.95.3.2,10.95.2.2,10.95.1.2   27s
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get ingresses,networkpolicies -n dev-assembly-lb -o wide                                                                                       |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+No resources found in dev-assembly-lb namespace.
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get persistentvolumeclaims,horizontalpodautoscalers,poddisruptionbudgets -n dev-assembly-lb -o wide                                            |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+No resources found in dev-assembly-lb namespace.
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get configmaps,secrets -n dev-assembly-lb                                                                                                      |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME                         DATA   AGE
+configmap/kube-root-ca.crt   1      27s
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get serviceaccounts,roles,rolebindings -n dev-assembly-lb                                                                                      |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+NAME                     AGE
+serviceaccount/default   28s
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+| kubectl get events -n dev-assembly-lb --sort-by=.metadata.creationTimestamp                                                                            |
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+LAST SEEN   TYPE      REASON                   OBJECT                                      MESSAGE
+28s         Normal    Scheduled                pod/assembly-deployment-769955c7fd-zrvfd    Successfully assigned dev-assembly-lb/assembly-deployment-769955c7fd-zrvfd to dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-qxp4l
+28s         Normal    SuccessfulCreate         replicaset/assembly-deployment-769955c7fd   Created pod: assembly-deployment-769955c7fd-rnc2w
+23s         Warning   SyncLoadBalancerFailed   service/assembly-service                    Error syncing load balancer: failed to ensure load balancer: VirtualMachineService IP not found
+13s         Normal    EnsuringLoadBalancer     service/assembly-service                    Ensuring load balancer
+28s         Normal    ScalingReplicaSet        deployment/assembly-deployment              Scaled up replica set assembly-deployment-769955c7fd from 0 to 3
+28s         Normal    Scheduled                pod/assembly-deployment-769955c7fd-rnc2w    Successfully assigned dev-assembly-lb/assembly-deployment-769955c7fd-rnc2w to dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-ld9b6
+28s         Normal    Pulling                  pod/assembly-deployment-769955c7fd-rnc2w    Pulling image "jmnicolescu/assembly-webapp:latest"
+28s         Normal    SuccessfulCreate         replicaset/assembly-deployment-769955c7fd   Created pod: assembly-deployment-769955c7fd-llj62
+28s         Normal    Scheduled                pod/assembly-deployment-769955c7fd-llj62    Successfully assigned dev-assembly-lb/assembly-deployment-769955c7fd-llj62 to dev-cluster-01-dev-cluster-01-np01-2k4rv-4x9t8-9xhjj
+28s         Normal    SuccessfulCreate         replicaset/assembly-deployment-769955c7fd   Created pod: assembly-deployment-769955c7fd-zrvfd
+27s         Normal    Pulling                  pod/assembly-deployment-769955c7fd-llj62    Pulling image "jmnicolescu/assembly-webapp:latest"
+27s         Normal    Pulling                  pod/assembly-deployment-769955c7fd-zrvfd    Pulling image "jmnicolescu/assembly-webapp:latest"
+14s         Normal    Started                  pod/assembly-deployment-769955c7fd-rnc2w    Container started
+14s         Normal    Created                  pod/assembly-deployment-769955c7fd-zrvfd    Container created
+14s         Normal    Started                  pod/assembly-deployment-769955c7fd-zrvfd    Container started
+14s         Normal    Pulled                   pod/assembly-deployment-769955c7fd-zrvfd    Successfully pulled image "jmnicolescu/assembly-webapp:latest" in 13.619s (13.619s including waiting). Image size: 156960349 bytes.
+14s         Normal    Created                  pod/assembly-deployment-769955c7fd-rnc2w    Container created
+14s         Normal    Pulled                   pod/assembly-deployment-769955c7fd-rnc2w    Successfully pulled image "jmnicolescu/assembly-webapp:latest" in 13.095s (13.095s including waiting). Image size: 156960349 bytes.
+14s         Normal    Started                  pod/assembly-deployment-769955c7fd-llj62    Container started
+14s         Normal    Created                  pod/assembly-deployment-769955c7fd-llj62    Container created
+14s         Normal    Pulled                   pod/assembly-deployment-769955c7fd-llj62    Successfully pulled image "jmnicolescu/assembly-webapp:latest" in 13.324s (13.324s including waiting). Image size: 156960349 bytes.
+13s         Normal    EnsuredLoadBalancer      service/assembly-service                    Ensured load balancer

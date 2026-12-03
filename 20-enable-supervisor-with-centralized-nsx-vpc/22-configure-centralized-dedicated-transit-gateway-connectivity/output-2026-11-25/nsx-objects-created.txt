@@ -1,0 +1,26 @@
+## NSX Objects Created
+
+Deployment verified on 2026-11-25. A later check confirmed cleanup of the recorded targets.
+
++--------------------------------------------+----------------------------------------------------+----------------------------------------------------------+----------+
+| NSX Object                                 | Name                                               | Details                                                  | Script   |
++--------------------------------------------+----------------------------------------------------+----------------------------------------------------------+----------+
+| IP Address Block                           | mgmt-vpc-external                                  | External, 10.55.16.0/20                                  | 11       |
+| IP Address Block                           | mgmt-vpc-private-trgw                              | Private transit gateway block, 172.21.0.0/16             | 11       |
+| Edge Uplink Profile                        | mgmt-nsx-eg-cl01-uplinks                           | TEP VLAN 204, MTU 9000, two active uplinks               | 13       |
+| Edge Transport Node                        | mgmt-nsx-eg01                                      | Large, management IP 192.168.200.45/24                   | 13       |
+| Edge Transport Node                        | mgmt-nsx-eg02                                      | Large, management IP 192.168.200.46/24                   | 13       |
+| Edge Cluster                               | mgmt-nsx-eg-cl01                                   | Members mgmt-nsx-eg01 and mgmt-nsx-eg02                  | 13       |
+| VLAN Segment                               | mgmt-nsx-eg-uplink-vlan206                         | VLAN 206 for Tier-0 external uplinks                     | 13       |
+| Tier-0 Gateway                             | T0-MGMT                                            | Active/standby gateway for upstream routing              | 13       |
+| Tier-0 Locale Service                      | default                                            | On mgmt-nsx-eg-cl01, redistributes TGW static routes     | 13       |
+| Tier-0 External Interface                  | edge1-uplink                                       | Edge 1, 192.168.206.11/24, VLAN 206, MTU 9000            | 13       |
+| Tier-0 External Interface                  | edge2-uplink                                       | Edge 2, 192.168.206.12/24, VLAN 206, MTU 9000            | 13       |
+| Tier-0 BGP Configuration                   | bgp                                                | T0-MGMT, local AS 65033, ECMP disabled                   | 13       |
+| BGP Neighbor                               | upstream-vlan206                                   | 192.168.206.1, remote AS 65035, BFD enabled              | 13       |
+| Gateway Connection                         | T0-MGMT                                            | Allows mgmt-vpc-external for outbound advertisement      | 13       |
+| Transit Gateway                            | Centralized TGW                                    | Dedicated, ID mgmt-vpc-centralized-tgw                   | 13       |
+| Transit Gateway Centralized Configuration  | default                                            | Active/standby on Edge cluster mgmt-nsx-eg-cl01          | 13       |
+| Transit Gateway Attachment                 | T0-MGMT                                            | Attaches the Tier-0 connection to Centralized TGW        | 13       |
+| VPC Connectivity Profile                   | mgmt-vpc-centralized                               | Both IP blocks, service gateway and default SNAT on      | 14       |
++--------------------------------------------+----------------------------------------------------+----------------------------------------------------------+----------+

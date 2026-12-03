@@ -1,0 +1,6 @@
+{
+  "resource_type": "BgpRoutingConfig",
+  "enabled": true,
+  "local_as_num": "65033",
+  "ecmp": false
+}

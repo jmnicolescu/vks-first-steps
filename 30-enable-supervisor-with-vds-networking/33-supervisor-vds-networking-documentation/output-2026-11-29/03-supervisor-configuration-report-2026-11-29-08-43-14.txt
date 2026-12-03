@@ -1,0 +1,366 @@
+SUPERVISOR CONFIGURATION REPORT
+
+Started         : 2026-11-29 07:43:14 GMT
+NSX             : mgmt-nsx.platformlab.vcf
+vCenter         : mgmt-vcsa.platformlab.vcf
+NSX version     : 9.1.1.0.25691509
+vCenter version : 9.1.1 (build 25712839)
+
++-----------------------------------------------------------------------------------------+
+| SUPERVISOR SUMMARY                                                                      |
++-----------------------------------------------------------------------------------------+
+INDEX  SUPERVISOR      CONFIGURATION  KUBERNETES  API ENDPOINT
+1      lab-supervisor  RUNNING        READY       192.168.197.30
+
++-----------------------------------------------------------------------------------------+
+| 1.1 SUPERVISOR OVERVIEW - lab-supervisor                                                |
++-----------------------------------------------------------------------------------------+
+Supervisor                   : lab-supervisor
+Software version             : v1.34.9+vmware.1-vsc9.1.1.0-25712839
+Upgrade state                : READY
+Configuration status         : RUNNING
+Kubernetes status            : READY
+API endpoint                 : 192.168.197.30
+
++-----------------------------------------------------------------------------------------+
+| 1.2 CONTROL PLANE AND NETWORKING - lab-supervisor                                       |
++-----------------------------------------------------------------------------------------+
+VM size                      : MEDIUM
+VM count                     : 3
+Storage policy               : vSAN Default Storage Policy
+Management networks          : vlan195-vks-management
+API certificate DNS names    : <none>
+Management settings / network segments info / port groups  : dvportgroup-419
+Management settings / network segments info / dns / servers  : 192.168.200.7, 192.168.200.8
+Management settings / network segments info / dns / search domains  : platformlab.vcf
+Management settings / network segments info / ntp / servers  : 192.168.200.7, 192.168.200.8
+Management settings / backing  : NETWORK_SEGMENTS
+Workload settings / client IP preservation enabled  : false
+DNS / servers                : 192.168.200.7, 192.168.200.8
+DNS / search domains         : platformlab.vcf
+NTP / servers                : 192.168.200.7, 192.168.200.8
+Client IP preservation       : false
+
++-----------------------------------------------------------------------------------------+
+| 1.3 ZONES AND BACKING CLUSTERS - lab-supervisor                                         |
++-----------------------------------------------------------------------------------------+
+Zone                         : domain-c9
+Zone description             : <empty>
+Type / status                : MANAGEMENT
+Backing clusters             : platformlab-cl01
+Marked for removal           : false
+Namespaces                   : svc-cci-ns-vjn2f, svc-tkg-ol1qa, svc-velero-awc1e
+
++-----------------------------------------------------------------------------------------+
+| 1.4 INSTALLED SERVICES - lab-supervisor                                                 |
++-----------------------------------------------------------------------------------------+
+Service                      : Velero vSphere Operator
+Version / status             : 1.9.0-embedded+25647146 / CONFIGURED
+Namespace                    : svc-velero-awc1e
+WARNING                      : Reason: ReconcileSucceeded. Message: Reconcile succeeded.
+
+Service                      : Local Consumption Interface
+Version / status             : 9.1.2-embedded+fe6ddfd1 / CONFIGURED
+Namespace                    : svc-cci-ns-vjn2f
+WARNING                      : Reason: ReconcileSucceeded. Message: Reconcile succeeded.
+
+Service                      : Kubernetes Service
+Version / status             : 3.7.0-embedded+v1.36 / CONFIGURED
+Namespace                    : svc-tkg-ol1qa
+WARNING                      : Reason: ReconcileSucceeded. Message: Reconcile succeeded.
+
+
++-----------------------------------------------------------------------------------------+
+| 1.5 NAMESPACE STORAGE ACCESS - lab-supervisor                                           |
++-----------------------------------------------------------------------------------------+
+Storage set                  : 1
+Storage policy               : Management Storage Policy - Large
+Storage policy               : Management Storage Policy - Regular
+Storage policy               : Management Storage Policy - Single Node
+Storage policy               : Management Storage Policy - Stretched
+Storage policy               : Management Storage Policy - Stretched ESA
+Storage policy               : Management Storage Policy - Stretched Lite
+Storage policy               : Management Storage policy - Encryption
+Storage policy               : Management Storage policy - Thin
+Storage policy               : VM Encryption Policy
+Storage policy               : platformlab-cl01 - Optimal Datastore Default Policy - AutoRAID
+Storage policy               : vSAN Default Storage Policy
+Storage policy               : vSAN ESA Auto RAID Policy
+Storage policy               : vSAN ESA Default Policy - RAID5
+Storage policy               : vSAN ESA Default Policy - RAID6
+Storage policy               : vSAN Object Store Policy
+Storage policy               : vSAN Stretched ESA Default Policy
+Storage policy               : vSAN Stretched ESA Default Policy - RAID5
+Storage policy               : vSAN Stretched ESA Default Policy - RAID6
+
+
++-----------------------------------------------------------------------------------------+
+| 1.6 NAMESPACES - lab-supervisor                                                         |
++-----------------------------------------------------------------------------------------+
+Namespace                    : svc-cci-ns-vjn2f
+Status                       : RUNNING
+Zones                        : domain-c9
+Self-service                 : false
+Network provider             : VSPHERE_NETWORK
+vSphere network / networks / config status  : ACTIVE
+vSphere network / networks / network  : workload-f0af6dd0-ebb9-11f1-90a5-000c29b186ad
+vSphere network / default workload network  : workload-f0af6dd0-ebb9-11f1-90a5-000c29b186ad
+Storage set                  : 1
+
+Namespace                    : svc-tkg-ol1qa
+Status                       : RUNNING
+Zones                        : domain-c9
+Self-service                 : false
+Network provider             : VSPHERE_NETWORK
+vSphere network / networks / config status  : ACTIVE
+vSphere network / networks / network  : workload-f0af6dd0-ebb9-11f1-90a5-000c29b186ad
+vSphere network / default workload network  : workload-f0af6dd0-ebb9-11f1-90a5-000c29b186ad
+Storage set                  : 1
+
+Namespace                    : svc-velero-awc1e
+Status                       : RUNNING
+Zones                        : domain-c9
+Self-service                 : false
+Network provider             : VSPHERE_NETWORK
+vSphere network / networks / config status  : ACTIVE
+vSphere network / networks / network  : workload-f0af6dd0-ebb9-11f1-90a5-000c29b186ad
+vSphere network / default workload network  : workload-f0af6dd0-ebb9-11f1-90a5-000c29b186ad
+Storage set                  : 1
+
+
++-----------------------------------------------------------------------------------------+
+| BACKING CLUSTER CONFIGURATION - platformlab-cl01                                        |
++-----------------------------------------------------------------------------------------+
+Cluster                      : platformlab-cl01
+Configuration / Kubernetes   : RUNNING / READY
+Network provider             : VSPHERE_NETWORK
+Management API endpoint      : 192.168.195.11
+Workload API endpoint        : 192.168.197.30
+Control-plane IPs            : 192.168.195.14, 192.168.196.13, 192.168.195.12, 192.168.195.11, 192.168.196.11, 192.168.195.13, 192.168.196.12
+Management network           : vlan195-vks-management
+IP assignment                : STATICRANGE
+Management IP start          : 192.168.195.11
+Management IP count          : 9
+Management subnet mask       : 255.255.255.0
+Management gateway           : 192.168.195.1
+Control-plane DNS            : 192.168.200.7, 192.168.200.8
+DNS search domains           : platformlab.vcf
+Control-plane NTP            : 192.168.200.7, 192.168.200.8
+Workload DNS                 : 192.168.200.7, 192.168.200.8
+Workload NTP                 : 192.168.200.7, 192.168.200.8
+Service CIDR                 : 10.199.0.0/16
+Control-plane storage        : vSAN Default Storage Policy
+Ephemeral storage            : vSAN Default Storage Policy
+Image storage                : vSAN Default Storage Policy
+Content library / supervisor services  : kubernetes.vmware.com
+Content library / content library  : fbcc0f43-8ce2-4b54-b4a8-841fd452a125
+Image source                 : EMBEDDED
+vSphere Pods enabled         : true
+Supervisor services enabled  : true
+
+
++-----------------------------------------------------------------------------------------+
+| COLLECTION SUMMARY                                                                      |
++-----------------------------------------------------------------------------------------+
+Supervisors                  : 1
+Installed services           : 3
+Namespaces                   : 3
+Scope: vCenter Supervisor configuration; use script 02 for VPC internals.
+
++-----------------------------------------------------------------------------------------+
+| 1.7 SUPERVISOR CONDITIONS - lab-supervisor                                              |
++-----------------------------------------------------------------------------------------+
+CONDITION                  STATUS  SEVERITY  LAST TRANSITION           REASON
+InfrastructureInitialized  TRUE    <none>    2026-11-29T05:58:51.145Z  <none>
+ControlPlaneVMsDeployed    TRUE    <none>    2026-11-29T06:04:47.734Z  <none>
+ControlPlaneVMsConfigured  TRUE    <none>    2026-11-29T06:29:03.878Z  <none>
+CoreServicesConfigured     TRUE    <none>    2026-11-29T06:19:21.376Z  <none>
+LoadbalancerConfigured     TRUE    <none>    2026-11-29T06:13:51.350Z  <none>
+
+InfrastructureInitialized: Initialized vSphere resources
+
+ControlPlaneVMsDeployed: Deployed Control Plane VMs
+
+ControlPlaneVMsConfigured: Configured Control Plane VMs
+
+CoreServicesConfigured: Configured Core Supervisor Services
+
+LoadbalancerConfigured: Configured Load Balancer fronting the kubernetes API Server
+
++-----------------------------------------------------------------------------------------+
+| 1.8 CONTROL-PLANE CERTIFICATES - lab-supervisor                                         |
++-----------------------------------------------------------------------------------------+
+
+Endpoint: VIP
+Subject                      : OU=mgmt-vcsa.platformlab.vcf, CN=kube-apiserver-8b4bcac8-c7d7-4188-a8b1-7f2f36307e8a
+Issuer                       : CN=CA, DC=vsphere, DC=local, C=US, ST=California, O=mgmt-vcsa.platformlab.vcf, OU=VMware Engineering
+Valid from                   : Nov 29 06:03:51 2026 GMT
+Valid until                  : Nov 29 06:03:51 2027 GMT
+Serial number                : ED868B74464FEF85
+SHA-256 fingerprint          : D7:D9:9B:F3:1E:DD:C5:C9:75:7D:56:15:00:A2:31:3D:F0:26:6A:89:82:3E:15:61:AB:D5:BB:78:E0:0E:C7:67
+Chain certificates           : 1
+Expired                      : No
+
++-----------------------------------------------------------------------------------------+
+| 1.9 SUPERVISOR BACKUP INVENTORY - lab-supervisor                                        |
++-----------------------------------------------------------------------------------------+
+No backup archives returned for this Supervisor on the vCenter appliance.
+
++-----------------------------------------------------------------------------------------+
+| 1.10 SUPERVISOR CAPABILITIES - lab-supervisor                                           |
++-----------------------------------------------------------------------------------------+
+Supervisor version: v1.34.9+vmware.1-vsc9.1.1.0-25712839
+STATUS                   COUNT
+SUPPORTED                91
+SUPPORTED_NOT_ACTIVATED  4
+UNSUPPORTED              3
+
+CAPABILITY                                         STATUS
+Add_NSX_Day2_M1_Supported                          UNSUPPORTED
+CSI_Detach_Supported                               SUPPORTED
+Control_Plane_Backup_Restore_Supported             SUPPORTED
+Foundation_Load_Balancer_Supported                 SUPPORTED
+Fronting_CPVM_Services_Via_LB_Supported            UNSUPPORTED
+Import_OVF_In_Namespace_CL_Supported               SUPPORTED
+Load_Balancer_Supported                            SUPPORTED
+MultipleCL_For_TKG_Supported                       SUPPORTED
+Only_Generate_Http_Proxy_Secret                    SUPPORTED
+PodVM_On_DHCP_VDS_Supported                        SUPPORTED
+PodVM_On_Stretched_Supervisor_Supported            SUPPORTED
+PodVM_On_VDS_Supported                             SUPPORTED
+Resume_Failed_Supervisor_Upgrade_Supported         SUPPORTED
+Supervisor_New_Folder_Hierarchy_Supported          SUPPORTED
+TKG_SupervisorService_Supported                    SUPPORTED
+Tanzu_Topology_CR_Supported                        SUPPORTED
+VMImage_ResourceNamingStrategy_Supported           SUPPORTED
+VPC_Supported                                      SUPPORTED
+Vdpp_On_Stretched_Supervisor                       SUPPORTED
+Workload_Domain_Isolation_Supported                SUPPORTED
+supports_AVIVCF_integration                        SUPPORTED
+supports_BYOK_encryption                           SUPPORTED
+supports_FCD_linked_clone                          SUPPORTED
+supports_FCD_transaction                           SUPPORTED
+supports_FDS_integration                           SUPPORTED
+supports_LocalConsumptionInterface_CoreService     SUPPORTED
+supports_Supervisor_Service_allow_list             SUPPORTED
+supports_Supervisor_Service_namespace_generation   SUPPORTED
+supports_VIDB_authentication                       SUPPORTED
+supports_VM_service_ISO_deployment                 SUPPORTED
+supports_VM_service_VM_affinity_during_execution   SUPPORTED
+supports_VM_service_VM_groups                      SUPPORTED
+supports_VM_service_VM_placement_policies          SUPPORTED
+supports_VM_service_VM_snapshots                   SUPPORTED
+supports_VM_service_WFFC_PVC                       SUPPORTED
+supports_VM_service_immutable_VM_classes           UNSUPPORTED
+supports_VM_service_mutable_networks               SUPPORTED
+supports_VM_service_register_VM_subnet_mappings    SUPPORTED
+supports_VM_service_resize_CPU_memory              SUPPORTED
+supports_account_per_service_install               SUPPORTED
+supports_ako_vks_integration                       SUPPORTED
+supports_antrea_netops_integration                 SUPPORTED
+supports_apiserver_to_webhook_authentication       SUPPORTED
+supports_automated_VKS_monitoring                  SUPPORTED_NOT_ACTIVATED
+supports_carvel_packages                           SUPPORTED
+supports_container_image_registries                SUPPORTED
+supports_default_network_using_shared_subnets      SUPPORTED_NOT_ACTIVATED
+supports_dns_names_update                          SUPPORTED
+supports_easy_sv_wldi                              SUPPORTED
+supports_embedded_Supervisor_Service_ConfigMap     SUPPORTED
+supports_external_identity_providers               SUPPORTED
+supports_file_volumes_with_VM_service_VMs          SUPPORTED
+supports_foundation_load_balancer                  SUPPORTED
+supports_gatewayapi_in_supervisor                  SUPPORTED
+supports_go_authproxy                              SUPPORTED
+supports_guest_customization_vcd_parity            SUPPORTED
+supports_iaas_compute_policies                     SUPPORTED
+supports_import_ovf_in_namespace_cl                SUPPORTED
+supports_instance_storage                          SUPPORTED_NOT_ACTIVATED
+supports_inventory_content_library                 SUPPORTED
+supports_log_agent_configuration                   SUPPORTED
+supports_max_concurrent_dns_forwards               SUPPORTED
+supports_mobility_non_disruptive_import            SUPPORTED
+supports_monitoring_config_improvements            SUPPORTED
+supports_multiple_cl_for_tkg                       SUPPORTED
+supports_multiple_clusters_per_zone                SUPPORTED
+supports_multiple_vds_networks                     SUPPORTED
+supports_namespace_API_fairness                    SUPPORTED
+supports_namespace_zone_rp_crud                    SUPPORTED
+supports_pinniped_identity_transformation          SUPPORTED
+supports_privileged_metadata_webhook               SUPPORTED
+supports_proxy_configuration                       SUPPORTED
+supports_resource_utilization_monitoring           SUPPORTED
+supports_resume_failed_supervisor_upgrade          SUPPORTED
+supports_secure_Supervisor_Service_platform        SUPPORTED
+supports_service_compat_check_mtls                 SUPPORTED
+supports_shared_disks_with_VM_service_VMs          SUPPORTED
+supports_shared_subnets_with_namespace             SUPPORTED_NOT_ACTIVATED
+supports_supervisor_FIPS_modules_report            SUPPORTED
+supports_supervisor_VCFOps_integration             SUPPORTED
+supports_supervisor_async_upgrade                  SUPPORTED
+supports_supervisor_certs_custom_key_size          SUPPORTED
+supports_supervisor_clientip_preservation          SUPPORTED
+supports_supervisor_management_proxy               SUPPORTED
+supports_supervisor_new_folder_hierarchy           SUPPORTED
+supports_supervisor_privileged_labels              SUPPORTED
+supports_supervisor_services                       SUPPORTED
+supports_supervisor_services_installation          SUPPORTED
+supports_vc_events                                 SUPPORTED
+supports_vks_multi_networks                        SUPPORTED
+supports_vm_class_as_config                        SUPPORTED
+supports_vm_image_service                          SUPPORTED
+supports_vm_service_all_disks_are_pvcs             SUPPORTED
+supports_vol_from_snapshot_on_target_ds            SUPPORTED
+supports_vpc_namespace_no_lb_no_nat_configuration  SUPPORTED
+supports_vspherepod_log_streaming                  SUPPORTED
+supports_workload_CLI                              SUPPORTED
+supports_workload_domain_isolation                 SUPPORTED
+
++-----------------------------------------------------------------------------------------+
+| VNA VCENTER PLACEMENT                                                                   |
++-----------------------------------------------------------------------------------------+
+
++-----------------------------------------------------------------------------------------+
+| VCENTER DATACENTER AND CLUSTER PLACEMENT                                                |
++-----------------------------------------------------------------------------------------+
+platformlab-dc01  platformlab-cl01
+
+Additional namespaces deployed on the Supervisors are documented below.
+Each section shows the namespace network allocations and shared VPC resources.
+
++-----------------------------------------------------------------------------------------+
+| 10. NETWORK CIDR and IP SUMMARY - Namespace: svc-cci-ns-vjn2f                           |
++-----------------------------------------------------------------------------------------+
+No NSX VPC reference returned for this namespace. NSX VPC rows are not applicable.
+NETWORK                CIDR / IP / RANGE  SCOPE
+VPC private CIDRs      <none>             namespace address space
+Ingress / LB VIPs      <none>             assigned VPC listeners
+Egress SNAT addresses  <none>             configured VPC SNAT rules
+Shared pools are available to attached VPCs; they are not allocated wholly to this namespace.
+Ingress VIPs and SNAT IPs are assignments, not separately inferred CIDRs.
+
++-----------------------------------------------------------------------------------------+
+| 11. NETWORK CIDR and IP SUMMARY - Namespace: svc-tkg-ol1qa                              |
++-----------------------------------------------------------------------------------------+
+No NSX VPC reference returned for this namespace. NSX VPC rows are not applicable.
+NETWORK                CIDR / IP / RANGE  SCOPE
+VPC private CIDRs      <none>             namespace address space
+Ingress / LB VIPs      <none>             assigned VPC listeners
+Egress SNAT addresses  <none>             configured VPC SNAT rules
+Shared pools are available to attached VPCs; they are not allocated wholly to this namespace.
+Ingress VIPs and SNAT IPs are assignments, not separately inferred CIDRs.
+
++-----------------------------------------------------------------------------------------+
+| 12. NETWORK CIDR and IP SUMMARY - Namespace: svc-velero-awc1e                           |
++-----------------------------------------------------------------------------------------+
+No NSX VPC reference returned for this namespace. NSX VPC rows are not applicable.
+NETWORK                CIDR / IP / RANGE  SCOPE
+VPC private CIDRs      <none>             namespace address space
+Ingress / LB VIPs      <none>             assigned VPC listeners
+Egress SNAT addresses  <none>             configured VPC SNAT rules
+Shared pools are available to attached VPCs; they are not allocated wholly to this namespace.
+Ingress VIPs and SNAT IPs are assignments, not separately inferred CIDRs.
+
++-----------------------------------------------------------------------------------------+
+| REPORT STATUS                                                                           |
++-----------------------------------------------------------------------------------------+
+Completed.

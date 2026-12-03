@@ -1,0 +1,7 @@
+DELETE /infra/ip-blocks/mgmt-vpc-external
+
+200
+DELETE /infra/ip-blocks/mgmt-vpc-private-trgw
+
+200
+Both lab VPC IP blocks are absent from the Policy API.
